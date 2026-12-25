@@ -81,12 +81,36 @@
       <button type="submit">Beregn boliglån</button>
     </form>
     <div id="ut-boliglan" class="result" role="status" aria-live="polite" hidden></div>
-    <section class="cta-blokk result" id="kjop-privat" aria-labelledby="h-kjop-privat">
+    <section class="cta-blokk result kjop-pakke" id="kjop-privat" aria-labelledby="h-kjop-privat">
+      <p class="kjop-dyn" id="kjop-dyn-bolig">Regn ut lånet ditt over. Da viser denne linjen terminbeløpet og rentene dine, og hva Excel-pakken kan regne videre på.</p>
       <h2 id="h-kjop-privat">Privatøkonomi og Boliglån 2027</h2>
-      <p><strong>299 kr</strong> · engangsbetaling, direkte nedlasting: komplett norsk Excel/LibreOffice-pakke + PDF-guide — budsjett, kontantstrøm, ekstraavdrag vs. fondssparing etter skatt, strøm/bil og foreldrepermisjon.</p>
+      <p class="kjop-pris"><strong>299 kr</strong> · engangsbetaling, ingen abonnement</p>
+      <h3>Dette får du i pakken</h3>
+      <p>ZIP-filen <code>Privatokonomi_og_Boliglan_2027_ROSASEN.zip</code> med tre filer:</p>
+      <ul class="kjop-filer">
+        <li><code>Privatokonomi_og_Boliglan_2027_ROSASEN.xlsx</code> – arbeidsbok med seks faner:
+          <ul>
+            <li><code>Dashboard</code> – seks nøkkeltallskort og tre grafer</li>
+            <li><code>Forutsetninger</code> – husstandens inntekt og norske satser for 2026/2027 med kilder</li>
+            <li><code>Boliglan_vs_Sparing</code> – nedbetalingsplan for inntil 40 år; sammenligner ekstra avdrag med aksjefond og sparekonto ved likt netto innskudd etter 22 % rentefradrag</li>
+            <li><code>Foreldrepermisjon</code> – 80 % mot 100 % dekningsgrad</li>
+            <li><code>Kontantstrom_2027</code> – husholdningsbudsjett måned for måned, januar–desember 2027</li>
+            <li><code>Strom_og_Bil</code> – Norgespris mot spotpris med strømstøtte, og elbil mot fossilbil</li>
+          </ul>
+        </li>
+        <li><code>Bruksanvisning_Privatokonomi_og_Boliglan_2027.pdf</code> – bruksanvisning på 2 sider</li>
+        <li><code>README.md</code> – kort bruksanvisning</li>
+      </ul>
+      <p class="note">Standard .xlsx uten makroer. Testet i LibreOffice Calc.</p>
       <p class="cta-row">
         <a class="btn" id="cta-privat" href="https://buy.stripe.com/dRm9AS3Fc2Yt7Gldhm77O00" target="_blank" rel="noopener">Kjøp Privatøkonomi og Boliglån 2027 (299 kr)</a>
       </p>
+      <ul class="kjop-trygg">
+        <li>Selger: ROSÅSEN AS, org.nr. 938 915 741, Vennesla</li>
+        <li>Betaling hos Stripe. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen.</li>
+        <li>Norsk support på e-post: <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a></li>
+        <li><a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></li>
+      </ul>
     </section>
     <details class="sources">
       <summary>Slik regner vi</summary>
@@ -118,5 +142,38 @@
 <script src="calculators.js" defer></script>
 <script src="calc-ui.js" defer></script>
 <script src="boliglan.js" defer></script>
+<script>
+/* FM-209: dynamisk setning i kjøpsboksen. Leser bare viste tall fra resultatet. Ingen nettverkskall. */
+(function () {
+  "use strict";
+  function init() {
+    var out = document.getElementById("ut-boliglan");
+    var dyn = document.getElementById("kjop-dyn-bolig");
+    if (!out || !dyn) return;
+    var fallback = dyn.textContent;
+    function txt(id) { var el = document.getElementById(id); return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+    function update() {
+      try {
+        var termin = txt("r-termin").replace(/^Terminbeløp:\s*/, "");
+        if (out.hidden || /error/.test(out.className) || !termin) { dyn.textContent = fallback; return; }
+        var s = "Du har regnet ut et terminbeløp på " + termin;
+        var renter = txt("r-renter");
+        if (renter) s += ". Samlede renter over løpetiden er " + renter;
+        var spart = txt("r-spart"), tid = txt("r-tid");
+        if (spart) { s += ". Med ekstra avdrag sparer du " + spart + " i renter"; if (tid) s += " og " + tid.replace(/\s*\(.*$/, ""); s += " i løpetid"; }
+        var st = txt("r-stress-2");
+        if (st) s += ". Øker renten med 2 prosentpoeng, blir terminbeløpet " + st;
+        s += ". I Excel-pakken kan du legge inn de samme lånetallene og sammenligne ekstra avdrag med fondssparing og sparekonto etter 22 % rentefradrag, og se budsjettet for januar–desember 2027.";
+        dyn.textContent = s;
+      } catch (e) { dyn.textContent = fallback; }
+    }
+    new MutationObserver(update).observe(out, { childList: true, subtree: true, characterData: true, attributes: true });
+    var form = document.getElementById("form-boliglan");
+    if (form) { form.addEventListener("input", update); form.addEventListener("change", update); form.addEventListener("submit", function () { setTimeout(update, 0); }); }
+    update();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
 </body>
 </html>

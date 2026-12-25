@@ -98,6 +98,36 @@
       <button type="submit">Beregn skatt</button>
     </form>
     <div id="ut-skatt" class="result" role="status" aria-live="polite" hidden></div>
+    <section class="cta-blokk result kjop-pakke" id="kjop-lonn" aria-labelledby="h-kjop-lonn">
+      <p class="kjop-dyn" id="kjop-dyn-skatt">Regn ut skatten din over. Da viser denne linjen beregnet skatt og netto utbetalt per måned, og hva Excel-pakken kan regne videre på.</p>
+      <h2 id="h-kjop-lonn">Lønn, Skatt &amp; Skattekort 2027 (Arbeidstaker &amp; Pendler)</h2>
+      <p class="kjop-pris"><strong>199 kr</strong> · engangsbetaling, ingen abonnement</p>
+      <h3>Dette får du i pakken</h3>
+      <p>ZIP-filen <code>lonn-skatt-2027-ROSASEN.zip</code> med tre filer:</p>
+      <ul class="kjop-filer">
+        <li><code>Lonn_Skatt_og_Skattekort_2027_ROSASEN.xlsx</code> – arbeidsbok med fem faner:
+          <ul>
+            <li><code>Oversikt</code> – nøkkeltall for valgt år, skattekort-sjekk og to diagrammer</li>
+            <li><code>Inndata_og_Skatt</code> – lønn, feriepenger, fradrag og full skatteberegning med trinnskatt trinn 1–5</li>
+            <li><code>Pendler_og_Reise</code> – reisefradrag for pendlere, som går automatisk inn i skatteberegningen</li>
+            <li><code>Manedslonn_og_Ferie</code> – utbetalt lønn januar–desember med ferietrekk, feriepenger og halv skatt, og skattekort-sjekk med anbefalt trekkprosent</li>
+            <li><code>Satser_2026_2027</code> – satser for 2026 og 2027 med kilde og dato</li>
+          </ul>
+        </li>
+        <li><code>Bruksanvisning_Lonn_Skatt_og_Skattekort_2027.pdf</code> – bruksanvisning på 2 sider med satser og kilder</li>
+        <li><code>LES_MEG.txt</code> – kort bruksanvisning</li>
+      </ul>
+      <p class="note">Standard .xlsx uten makroer. Testet i LibreOffice Calc. Veiledende beregning for lønnstakere, ikke en skattemelding.</p>
+      <p class="cta-row">
+        <a class="btn" id="cta-lonn" href="https://buy.stripe.com/bJebJ04JgeHb0dT5OU77O07" target="_blank" rel="noopener">Kjøp Lønn, Skatt &amp; Skattekort 2027 (199 kr)</a>
+      </p>
+      <ul class="kjop-trygg">
+        <li>Selger: ROSÅSEN AS, org.nr. 938 915 741, Vennesla</li>
+        <li>Betaling hos Stripe. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen.</li>
+        <li>Norsk support på e-post: <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a></li>
+        <li><a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></li>
+      </ul>
+    </section>
     <details class="sources">
       <summary>Satser og kilder</summary>
       <div class="tablewrap">
@@ -118,15 +148,6 @@
       </div>
       <p class="note">Skattesatser: samme satser som ENK vs. AS-kalkulatoren, kontrollert mot regjeringen.no og skatteetaten.no 24.12.2026. Finnmarksfradrag: regjeringen.no, Skattesatser 2027 (08.12.2026). Grunnbeløp: Nav.</p>
     </details>
-  </section>
-
-  <section class="cta-blokk" aria-labelledby="h-cta">
-    <h2 id="h-cta">Regneark for skatt og økonomi</h2>
-    <p>Ferdige Excel-pakker fra ROSÅSEN AS.</p>
-    <p class="cta-row">
-      <a class="btn" href="https://buy.stripe.com/3cIdR86Ro42x3q52CI77O01" rel="noopener">Kjøp Årsoppgjør- og Skattepakke (390 kr)</a>
-      <a class="btn secondary" href="https://buy.stripe.com/dRm9AS3Fc2Yt7Gldhm77O00" rel="noopener">Kjøp Privatøkonomi og Boliglån (299 kr)</a>
-    </p>
   </section>
 
   <nav class="toolnav" aria-label="Andre kalkulatorer">
@@ -153,5 +174,38 @@
 <script src="app.js" defer></script>
 <script src="calc-ui.js" defer></script>
 <script src="skattekort-2027.js" defer></script>
+<script>
+/* FM-209: dynamisk setning i kjøpsboksen. Leser bare viste tall fra resultatet. Ingen nettverkskall. */
+(function () {
+  "use strict";
+  function init() {
+    var out = document.getElementById("ut-skatt");
+    var dyn = document.getElementById("kjop-dyn-skatt");
+    if (!out || !dyn) return;
+    var fallback = dyn.textContent;
+    function txt(id) { var el = document.getElementById(id); return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+    function update() {
+      try {
+        var skatt = txt("r-skatt");
+        var m = skatt.match(/^Beregnet skatt (\d{4}):\s*(.+)$/);
+        if (out.hidden || /error/.test(out.className) || !m) { dyn.textContent = fallback; return; }
+        var s = "Du har regnet ut " + m[2] + " i skatt for " + m[1];
+        var netto = txt("r-netto-mnd");
+        if (netto) s += ". Netto utbetalt i en vanlig måned er " + netto;
+        var trinn = txt("r-trinn");
+        if (trinn) s += ", og trinnskatten er " + trinn;
+        s += ". I Excel-pakken kan du legge inn feriepenger og ferietrekk og se utbetalt lønn måned for måned, regne pendler- og reisefradrag";
+        s += ", og sjekke om skattekortet trekker riktig gjennom året.";
+        dyn.textContent = s;
+      } catch (e) { dyn.textContent = fallback; }
+    }
+    new MutationObserver(update).observe(out, { childList: true, subtree: true, characterData: true, attributes: true });
+    var form = document.getElementById("form-skatt");
+    if (form) { form.addEventListener("input", update); form.addEventListener("change", update); form.addEventListener("submit", function () { setTimeout(update, 0); }); }
+    update();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
 </body>
 </html>
