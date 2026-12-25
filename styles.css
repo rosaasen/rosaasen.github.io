@@ -96,3 +96,33 @@ summary { cursor: pointer; font-weight: 600; }
   form { padding: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Kommer-merke: produktet er ikke åpent ennå. Styres av PRODUCTS i app.js. */
+.badge {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  background: transparent;
+  padding: .08rem .42rem;
+  border-radius: 2px;
+  line-height: 1.4;
+  vertical-align: baseline;
+}
+.coming { color: var(--muted); }
+.coming-card { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .55rem; font-size: .95rem; }
+.coming-btn {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .55rem;
+  margin-top: 1.2rem; padding: .55rem .8rem;
+  border: 1px dashed var(--line); border-radius: var(--radius);
+  background: var(--bg); font-size: .98rem; max-width: 100%;
+}
+.card-cta { margin: .2rem 0 0; }
+.card .coming-text { font-weight: 500; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .6rem .5rem; align-items: stretch; }
+.cta-row .coming-btn { margin-top: .4rem; }
+.hint { margin: -.35rem 0 .6rem; color: var(--muted); font-size: .92rem; }
+.warn { border-left: 4px solid var(--error); background: var(--surface); padding: .6rem .8rem; margin: .6rem 0; font-weight: 600; }

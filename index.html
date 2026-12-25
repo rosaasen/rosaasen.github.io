@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gratis kalkulatorer: reklamasjonsfrist, flyforsinkelse EU261 og ENK vs. AS | ROSÅSEN AS</title>
 <meta name="description" content="Gratis norske kalkulatorer fra ROSÅSEN AS: sjekk reklamasjonsfristen etter forbrukerkjøpsloven, flykompensasjon på 250, 400 eller 600 euro etter EU 261/2004, og ENK mot AS med satser for 2026 og 2027.">
-<link rel="canonical" href="https://zsavix.github.io/">
+<link rel="canonical" href="https://rosaasen.github.io/">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="Gratis kalkulatorer: reklamasjonsfrist, flyforsinkelse og ENK vs. AS">
 <meta property="og:description" content="Tre gratis verktøy fra ROSÅSEN AS: reklamasjonsfrist, flykompensasjon etter EU 261/2004 og ENK mot AS for 2026 og 2027.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://zsavix.github.io/">
+<meta property="og:url" content="https://rosaasen.github.io/">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="ROSÅSEN AS">
 <meta name="twitter:card" content="summary">
@@ -25,17 +25,17 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://zsavix.github.io/#website",
-      "url": "https://zsavix.github.io/",
+      "@id": "https://rosaasen.github.io/#website",
+      "url": "https://rosaasen.github.io/",
       "name": "ROSÅSEN AS – gratis kalkulatorer",
       "inLanguage": "nb-NO",
-      "publisher": { "@id": "https://zsavix.github.io/#org" }
+      "publisher": { "@id": "https://rosaasen.github.io/#org" }
     },
     {
       "@type": "Organization",
-      "@id": "https://zsavix.github.io/#org",
+      "@id": "https://rosaasen.github.io/#org",
       "name": "ROSÅSEN AS",
-      "url": "https://zsavix.github.io/",
+      "url": "https://rosaasen.github.io/",
       "taxID": "938915741",
       "address": { "@type": "PostalAddress", "addressLocality": "Vennesla", "addressCountry": "NO" }
     }
@@ -66,16 +66,17 @@
 
   <section id="reklamasjon" class="tool" aria-labelledby="h-rek">
     <h2 id="h-rek">1. Reklamasjonsfrist</h2>
-    <p>Etter forbrukerkjøpsloven § 27 må du reklamere innen rimelig tid, og aldri kortere enn to måneder etter at du oppdaget mangelen. Den absolutte fristen er to år etter levering, eller fem år hvis tingen ved vanlig bruk er ment å vare vesentlig lenger.</p>
+    <p>Etter forbrukerkjøpsloven § 27 må du reklamere innen rimelig tid etter at du oppdaget eller burde ha oppdaget mangelen, og aldri kortere enn to måneder. Den absolutte fristen er to år etter levering (overtakelse), eller fem år hvis tingen ved vanlig bruk er ment å vare vesentlig lenger. Kalkulatoren gjelder varer.</p>
     <form id="form-reklamasjon" novalidate>
       <label for="varetype">Hva slags vare?</label>
       <select id="varetype" name="varetype">
         <option value="2">2 år – mobil, elektronikk, klær, mindre utstyr</option>
         <option value="5">5 år – hvitevarer, møbler, verktøy, bil og andre varer ment å vare vesentlig lenger</option>
       </select>
-      <label for="levert">Kjøps- eller overtakelsesdato</label>
-      <input type="date" id="levert" name="levert" required>
-      <label for="oppdaget">Dato feilen ble oppdaget (valgfritt)</label>
+      <label for="levert">Overtakelsesdato (leveringsdato)</label>
+      <input type="date" id="levert" name="levert" required aria-describedby="hjelp-levert">
+      <p class="hint" id="hjelp-levert">Datoen du overtok (fikk levert) varen. Fristen løper fra overtakelsen, ikke fra kjøpet (forbrukerkjøpsloven §§ 7 og 27). Bruk kjøpsdatoen bare hvis du overtok varen samme dag.</p>
+      <label for="oppdaget">Dato feilen ble oppdaget, eller burde ha blitt oppdaget (valgfritt)</label>
       <input type="date" id="oppdaget" name="oppdaget">
       <button type="submit">Beregn frist</button>
     </form>
@@ -91,10 +92,19 @@
         <option value="forsinkelse">Flyet var forsinket</option>
         <option value="kansellering">Flyet ble kansellert</option>
       </select>
+      <label for="virkeomraade">Hvor gikk flygingen, og hvilket flyselskap fløy?</label>
+      <select id="virkeomraade" name="virkeomraade" required aria-describedby="hjelp-virkeomraade">
+        <option value="">Velg …</option>
+        <option value="avgang-eos">Avreise fra EU/EØS (uansett flyselskap)</option>
+        <option value="ankomst-eos-selskap">Ankomst i EU/EØS fra land utenfor, med EU/EØS-flyselskap</option>
+        <option value="ankomst-tredjeland-selskap">Ankomst i EU/EØS fra land utenfor, med flyselskap utenfor EU/EØS</option>
+        <option value="utenfor">Både avreise og ankomst utenfor EU/EØS</option>
+      </select>
+      <p class="hint" id="hjelp-virkeomraade">EU 261/2004 gjelder flyginger fra EU/EØS, og flyginger til EU/EØS fra land utenfor når flyselskapet er fra EU/EØS (art. 3 nr. 1). Norge er med i EØS.</p>
       <label for="avstand">Flyavstand</label>
       <select id="avstand" name="avstand">
-        <option value="a">1 500 km eller mindre (250 EUR)</option>
-        <option value="b">1 500–3 500 km, eller innenfor EØS over 1 500 km (400 EUR)</option>
+        <option value="a">Opptil 1 500 km (250 EUR)</option>
+        <option value="b">Over 1 500 km til og med 3 500 km, eller innenfor EØS over 1 500 km (400 EUR)</option>
         <option value="c">Over 3 500 km utenfor EØS (600 EUR)</option>
       </select>
       <div id="felt-forsinkelse">
@@ -121,7 +131,7 @@
           <input type="number" id="omrutingAnkomst" name="omrutingAnkomst" min="0" max="20000" step="1" inputmode="numeric">
         </div>
       </div>
-      <label class="check"><input type="checkbox" id="ekstraordinaer" name="ekstraordinaer"> Flyselskapet har vist til ekstraordinære omstendigheter (for eksempel stengt luftrom eller ekstremvær)</label>
+      <label class="check"><input type="checkbox" id="ekstraordinaer" name="ekstraordinaer"> Det forelå ekstraordinære omstendigheter som flyselskapet kan bevise (for eksempel stengt luftrom eller ekstremvær)</label>
       <button type="submit">Sjekk kompensasjon</button>
     </form>
     <div id="ut-fly" class="result" role="status" aria-live="polite" hidden></div>
@@ -158,23 +168,25 @@
           <tr><th scope="row">Trygdeavgift lønn / næring</th><td>7,6 % / 10,8 %</td><td>7,5 % / 10,7 %</td></tr>
           <tr><th scope="row">Arbeidsgiveravgift sone I</th><td>14,1 %</td><td>14,1 %</td></tr>
           <tr><th scope="row">Trinnskatt trinn 1–5</th><td>1,7 / 4,0 / 13,7 / 16,8 / 17,8 %</td><td>1,7 / 4,0 / 13,7 / 16,9 / 17,9 %</td></tr>
+          <tr><th scope="row">Trinnskatt innslagspunkt trinn 1–5</th><td>226 100 / 318 300 / 725 050 / 980 100 / 1 467 200 kr</td><td>235 150 / 331 050 / 754 050 / 1 019 300 / 1 525 900 kr</td></tr>
+          <tr><th scope="row">Skatt alminnelig inntekt i tiltakssonen (Finnmark og Nord-Troms)</th><td>18,5 %</td><td>18,5 %</td></tr>
           <tr><th scope="row">Minstekrav aksjekapital</th><td>30 000 kr</td><td>30 000 kr</td></tr>
           <tr><th scope="row">Grense for mva-registrering</th><td>50 000 kr</td><td>50 000 kr</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="note">Skattesatser: Skattepakken 2026/2027 fra ROSÅSEN AS, kontrollert mot regjeringen.no og skatteetaten.no 24.12.2026. Sykepenger: Nav (selvstendig næringsdrivende 80 % fra 17. dag; ansatte 100 %, arbeidsgiver betaler de første 16 dagene). Aksjekapital: aksjeloven, 30 000 kr.</p>
+      <p class="note">Skattesatser: Skattepakken 2026/2027 fra ROSÅSEN AS, kontrollert mot regjeringen.no og skatteetaten.no 24.12.2026. Sykepenger: Nav (selvstendig næringsdrivende 80 % fra 17. dag; ansatte 100 % av lønnen, arbeidsgiver betaler de første 16 dagene; grunnlaget er maks 6G, 819 294 kr fra 01.05.2026). Frivillig forsikring for næringsdrivende hos Nav: 80 % fra dag 1 (2,9 %), 100 % fra dag 17 (1,24 %) eller 100 % fra dag 1 (6,1 %) av premiegrunnlaget. Satsene gjelder ikke tiltakssonen (Finnmark og Nord-Troms). Aksjekapital: aksjeloven, 30 000 kr.</p>
     </details>
   </section>
 
   <section id="produkter" aria-labelledby="h-prod">
     <h2 id="h-prod">Produkter fra ROSÅSEN AS</h2>
     <div class="cards">
-      <article class="card"><h3>Teoriprøven</h3><p>Øving til teoriprøven klasse B.</p><a href="https://teoriproven-b.apps.grok.bot">Åpne Teoriprøven</a></article>
-      <article class="card"><h3>Klagehjelpen</h3><p>Lag ferdig klage- eller reklamasjonsbrev, blant annet for fly og mangler.</p><a href="https://klagehjelpen.apps.grok.bot">Åpne Klagehjelpen</a></article>
-      <article class="card"><h3>Årsoppgjør- og Skattepakke 2026/2027</h3><p>Excel-kalkulatorer for ENK og små AS.</p><a href="https://rosaasen.gumroad.com/l/dtcuek">Se Skattepakken</a></article>
-      <article class="card"><h3>ByggKalk v1</h3><p>Kalkyleverktøy for byggeoppdrag.</p><a href="https://rosaasen.gumroad.com/l/qrwvlp">Se ByggKalk</a></article>
-      <article class="card"><h3>Privatøkonomi og Boliglån 2027</h3><p>Regneark for budsjett og boliglån.</p><a href="https://rosaasen.gumroad.com/l/yvezni">Se Privatøkonomi og Boliglån</a></article>
+      <article class="card" data-product="teoriproven"><h3>Teoriprøven</h3><p>Øving til teoriprøven klasse B.</p><p class="card-cta" data-product-cta><span class="coming coming-card"><span class="badge">Kommer</span> <span class="coming-text">Teoriprøven er ikke åpnet ennå</span></span></p></article>
+      <article class="card" data-product="klagehjelpen"><h3>Klagehjelpen</h3><p>Lag ferdig klage- eller reklamasjonsbrev, blant annet for fly og mangler.</p><p class="card-cta" data-product-cta><span class="coming coming-card"><span class="badge">Kommer</span> <span class="coming-text">Klagehjelpen er ikke åpnet ennå</span></span></p></article>
+      <article class="card" data-product="skattepakke"><h3>Årsoppgjør- og Skattepakke 2026/2027</h3><p>Excel-kalkulatorer for ENK og små AS.</p><p class="card-cta" data-product-cta><span class="coming coming-card"><span class="badge">Kommer</span> <span class="coming-text">Skattepakken er ikke åpnet ennå</span></span></p></article>
+      <article class="card" data-product="byggkalk"><h3>ByggKalk v1</h3><p>Kalkyleverktøy for byggeoppdrag.</p><p class="card-cta" data-product-cta><span class="coming coming-card"><span class="badge">Kommer</span> <span class="coming-text">ByggKalk er ikke åpnet ennå</span></span></p></article>
+      <article class="card" data-product="privatokonomi"><h3>Privatøkonomi og Boliglån 2027</h3><p>Regneark for budsjett og boliglån.</p><p class="card-cta" data-product-cta><span class="coming coming-card"><span class="badge">Kommer</span> <span class="coming-text">Privatøkonomi og Boliglån er ikke åpnet ennå</span></span></p></article>
     </div>
   </section>
 
