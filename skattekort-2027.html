@@ -19,6 +19,46 @@
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<style>
+/* FM-210: bare denne siden. Kompakt topp med gratis kalkulator og 199 kr-pakken. */
+.fm210-topp { margin: 0; padding: .8rem 0 0; }
+.fm210-boks { background: var(--surface); border: 2px solid #b5651d; border-radius: var(--radius); padding: .7rem .9rem .75rem; max-width: 44rem; }
+.fm210-boks p { margin: 0 0 .3rem; }
+.fm210-gratis { font-size: .98rem; }
+.fm210-gratis a { font-weight: 700; }
+.fm210-navn { font-weight: 700; font-size: 1.05rem; padding-top: .45rem; border-top: 1px solid var(--line); margin-top: .45rem !important; }
+.fm210-pris { white-space: nowrap; }
+.fm210-liten { color: var(--muted); font-size: .93rem; }
+.fm210-boks .btn { margin-top: .45rem; width: 100%; text-align: center; }
+.fm210-trygg { color: var(--muted); font-size: .86rem; margin: .4rem 0 0 !important; }
+.fm210-sammenlign { margin-top: 1.4rem; max-width: 44rem; }
+.fm210-sammenlign h2 { font-size: 1.3rem; }
+.fm210-sammenlign code { overflow-wrap: anywhere; word-break: break-word; }
+.fm210-sammenlign dl { display: block; }
+.fm210-rad { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: var(--radius); padding: .65rem .85rem; margin: 0 0 .55rem; }
+.fm210-rad.fm210-betalt { border-left-color: #b5651d; }
+.fm210-rad dt { color: var(--ink); font-weight: 700; margin: 0 0 .15rem; }
+.fm210-rad dd { margin: 0 0 .3rem; font-weight: 400; }
+.fm210-rad dd:last-child { margin-bottom: 0; }
+.fm210-rad ul { margin: .2rem 0 .3rem; padding-left: 1.15rem; }
+.fm210-rad li { margin: .12rem 0; }
+#form-skatt { scroll-margin-top: .75rem; }
+@media (max-width: 40rem) {
+  .top .bar { padding: .5rem 0 .45rem; gap: .3rem; }
+  .top .bar { flex-direction: column; align-items: flex-start; }
+  .top nav { gap: .1rem .85rem; }
+  .top nav a { font-size: .88rem; }
+  .back { margin-top: .5rem; font-size: .9rem; }
+  .back + .hero { padding-top: .35rem; padding-bottom: .6rem; }
+  .hero .kicker { display: none; }
+  .hero h1 { font-size: 1.7rem; margin-bottom: .3rem; }
+  .hero .lead { font-size: .98rem; line-height: 1.45; }
+  .fm210-topp { padding-top: .65rem; }
+  .tool { padding-top: 1.1rem; }
+  .tool > h2 { margin-bottom: .4rem; }
+  form { margin-top: .9rem; }
+}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,6 +99,16 @@
     <p class="kicker">Skatt 2027</p>
     <h1>Skattekort 2027 og 6G</h1>
     <p class="lead">Beregn skatt, trinnskatt, skattetrekk og 6G-grensen med vedtatte satser for 2027 og 2026. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="fm210-topp" aria-label="Gratis kalkulator og Excel-pakken">
+    <div class="fm210-boks">
+      <p class="fm210-gratis"><a href="#form-skatt">Gratis her: rask skattesjekk 2027 ↓</a><br>Årsoverslag for lønn, skatt, trinnskatt og skattetrekk, rett i nettleseren.</p>
+      <p class="fm210-navn">Lønn, Skatt &amp; Skattekort 2027 · <span class="fm210-pris">199 kr</span></p>
+      <p class="fm210-liten">Excel-pakke: utbetalt lønn måned for måned med feriepenger og ferietrekk, pendler- og reisefradrag og skattekort-sjekk. Engangsbetaling.</p>
+      <a class="btn" id="cta-lonn-topp" href="https://buy.stripe.com/bJebJ04JgeHb0dT5OU77O07" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
+      <p class="fm210-trygg">ROSÅSEN AS, org.nr. 938 915 741 · Nedlastingslenke på Stripes bekreftelsesside · <a href="kjopsvilkar.html">Kjøpsvilkår</a></p>
+    </div>
   </section>
 
   <section class="tool" aria-labelledby="h-kalk">
@@ -127,6 +177,32 @@
         <li>Norsk support på e-post: <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a></li>
         <li><a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></li>
       </ul>
+    </section>
+    <section class="fm210-sammenlign" aria-labelledby="h-sammenlign">
+      <h2 id="h-sammenlign">Gratis kalkulator eller Excel-pakken?</h2>
+      <dl>
+        <div class="fm210-rad">
+          <dt>Skatteetaten</dt>
+          <dd>Endring av skattekort gjør du selv på skatteetaten.no.</dd>
+        </div>
+        <div class="fm210-rad">
+          <dt>Gratis kalkulator her</dt>
+          <dd>Gir raskt årsoverslag for lønn, skatt og trinnskatt, og et estimat av skattetrekket fordelt på 10,5 trekkmåneder.</dd>
+        </div>
+        <div class="fm210-rad fm210-betalt">
+          <dt>Excel-pakken – 199 kr, engangsbetaling</dt>
+          <dd>Alle fem fanene i <code>Lonn_Skatt_og_Skattekort_2027_ROSASEN.xlsx</code> + bruksanvisning på 2 sider (PDF) og <code>LES_MEG.txt</code>:</dd>
+          <dd><ul>
+            <li><code>Oversikt</code> – nøkkeltall, skattekort-sjekk og to diagrammer</li>
+            <li><code>Inndata_og_Skatt</code> – lønn, feriepenger, fradrag og full skatteberegning; velg inntektsår 2027 eller 2026</li>
+            <li><code>Pendler_og_Reise</code> – reisefradrag for pendlere og skattebesparelsen med fradraget</li>
+            <li><code>Manedslonn_og_Ferie</code> – utbetalt lønn januar–desember med ferietrekk, trekkfrie feriepenger og halv skatt, og skattekort-sjekk med forventet restskatt eller penger tilbake og trekkprosent som gir riktig skatt</li>
+            <li><code>Satser_2026_2027</code> – satser for 2026 og 2027 med kilde og dato</li>
+          </ul></dd>
+          <dd>Standard .xlsx uten makroer, testet i LibreOffice Calc. Du fyller bare ut de lyseblå cellene.</dd>
+          <dd><a href="#kjop-lonn">Se hele innholdet og kjøp (199 kr)</a></dd>
+        </div>
+      </dl>
     </section>
     <details class="sources">
       <summary>Satser og kilder</summary>
