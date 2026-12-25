@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timepris kalkulator for tømrer og håndverker: selvkost, timepris eks. og inkl. MVA | ROSÅSEN AS</title>
+<meta name="description" content="Gratis timepris-kalkulator for tømrere, håndverkere og små byggfirma: regn ut selvkost per fakturerbar time, anbefalt timepris eks. og inkl. 25 % MVA, lønnskostnad med feriepenger, OTP og arbeidsgiveravgift, og påslag på materialer.">
+<link rel="canonical" href="https://rosaasen.github.io/timepris-bygg-kalkulator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Timepris kalkulator for tømrer og håndverker">
+<meta property="og:description" content="Gratis timepris-kalkulator for tømrere, håndverkere og små byggfirma: selvkost per fakturerbar time, anbefalt timepris eks. og inkl. 25 % MVA, lønnskostnad og påslag på materialer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/timepris-bygg-kalkulator.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Timepris kalkulator for tømrer og håndverker">
+<meta name="twitter:description" content="Gratis timepris-kalkulator for tømrere, håndverkere og små byggfirma: selvkost per fakturerbar time, anbefalt timepris eks. og inkl. 25 % MVA, lønnskostnad og påslag på materialer.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* styles.css setter label { display: block }, som ellers overstyrer hidden-attributtet. */
+[hidden] { display: none !important; }
+textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); background: #fff; border: 1px solid #9c9385; border-radius: var(--radius); padding: .6rem .7rem; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Timepris-kalkulator for tømrer, håndverker og byggfirma",
+  "url": "https://rosaasen.github.io/timepris-bygg-kalkulator.html",
+  "description": "Gratis timepris-kalkulator for tømrere, håndverkere og små byggfirma: regn ut selvkost per fakturerbar time, anbefalt timepris eks. og inkl. 25 % MVA, lønnskostnad med feriepenger, OTP og arbeidsgiveravgift, og påslag på materialer.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb-NO",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="faktura.html">Faktura</a>
+      <a href="skattekort-2027.html">Skattekort 2027</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Timepris for bygg og håndverk</p>
+    <h1>Hva må du ta per time?</h1>
+    <p class="lead">Regn ut selvkost per fakturerbar time og anbefalt timepris eks. og inkl. MVA for tømrer, håndverker eller lite byggfirma. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Fyll inn lønn eller uttak, feriepenger, arbeidsgiveravgift, pensjon, faste driftskostnader og hvor mange timer du faktisk får fakturert i året. Resultatet oppdateres mens du skriver.</p>
+    <form id="form-timepris" novalidate>
+      <fieldset>
+        <legend>Lønn og lønnskostnader</legend>
+        <label for="selskapsform">Selskapsform</label>
+        <select id="selskapsform" name="selskapsform">
+          <option value="as" selected>AS – lønn til eier/ansatt med feriepenger og arbeidsgiveravgift</option>
+          <option value="enk">ENK – eget uttak uten feriepenger og arbeidsgiveravgift</option>
+        </select>
+        <p class="hint" id="hint-form">Valget setter feriepenger, arbeidsgiveravgift og OTP til vanlige verdier for selskapsformen. Du kan endre dem etterpå.</p>
+
+        <label for="lonn">Brutto årslønn / uttak (kr)</label>
+        <input type="text" inputmode="decimal" id="lonn" name="lonn" value="650000">
+        <p class="hint">For AS: brutto årslønn før skatt. For ENK: det du vil ta ut til deg selv i året, før skatt og trygdeavgift.</p>
+
+        <label for="ferie">Feriepenger (%)</label>
+        <input type="text" inputmode="decimal" id="ferie" name="ferie" value="12,0">
+        <p class="hint">10,2 % er lovens minstesats (ferieloven). 12 % er vanlig med tariffestet femte ferieuke. 0 % for eget uttak i ENK.</p>
+        <p class="cta-row" aria-label="Hurtigvalg feriepenger">
+          <button type="button" class="btn secondary" data-set="ferie" data-value="10,2">10,2 %</button>
+          <button type="button" class="btn secondary" data-set="ferie" data-value="12,0">12 %</button>
+          <button type="button" class="btn secondary" data-set="ferie" data-value="0">0 % (ENK)</button>
+        </p>
+
+        <label for="sone">Sone for arbeidsgiveravgift</label>
+        <select id="sone" name="sone">
+          <option value="14,1" selected>Sone I – 14,1 %</option>
+          <option value="14,1">Sone Ia – 14,1 % (10,6 % til fribeløpet er brukt)</option>
+          <option value="10,6">Sone II – 10,6 %</option>
+          <option value="6,4">Sone III – 6,4 %</option>
+          <option value="5,1">Sone IV – 5,1 %</option>
+          <option value="7,9">Sone IVa – 7,9 %</option>
+          <option value="0">Sone V – 0 %</option>
+          <option value="0">ENK, eget uttak – 0 %</option>
+          <option value="egen">Egen sats</option>
+        </select>
+        <label for="aga">Arbeidsgiveravgift (%)</label>
+        <input type="text" inputmode="decimal" id="aga" name="aga" value="14,1">
+
+        <label for="otp">OTP / tjenestepensjon (%)</label>
+        <input type="text" inputmode="decimal" id="otp" name="otp" value="2,0">
+        <p class="hint">Minstekravet for OTP er 2 % av lønn. Ordninger kan ligge høyere, ofte opp mot 7 %. Sett 0 % hvis du ikke har pensjonsordning, for eksempel eget uttak i ENK.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Faste årlige driftskostnader (eks. MVA)</legend>
+        <label for="bil">Yrkesbil, drivstoff, forsikring og bom (kr/år)</label>
+        <input type="text" inputmode="decimal" id="bil" name="bil" value="90000">
+        <label for="verktoy">Verktøy, maskiner og arbeidsklær (kr/år)</label>
+        <input type="text" inputmode="decimal" id="verktoy" name="verktoy" value="30000">
+        <label for="annet">Forsikring, regnskap, programvare, telefon og annet (kr/år)</label>
+        <input type="text" inputmode="decimal" id="annet" name="annet" value="40000">
+        <p class="hint">Sum faste driftskostnader: <strong id="sum-faste">160 000,00 kr</strong>. Har du bare ett samlet tall, skriv det i ett felt og sett de andre til 0. Ikke ta med materialer som faktureres kunden.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fakturerbare timer per år</legend>
+        <label for="timemodus">Hvordan vil du oppgi timene?</label>
+        <select id="timemodus" name="timemodus">
+          <option value="direkte" selected>Skriv inn fakturerbare timer direkte</option>
+          <option value="hjelp">Regn ut fra arbeidsdager × timer per dag × faktureringsgrad</option>
+        </select>
+        <div id="blokk-direkte">
+          <label for="timer">Fakturerbare timer per år</label>
+          <input type="text" inputmode="decimal" id="timer" name="timer" value="1350">
+        </div>
+        <div id="blokk-hjelp" hidden>
+          <div class="row">
+            <div><label for="dager">Arbeidsdager per år</label><input type="text" inputmode="decimal" id="dager" name="dager" value="230"></div>
+            <div><label for="dagtimer">Timer per arbeidsdag</label><input type="text" inputmode="decimal" id="dagtimer" name="dagtimer" value="7,5"></div>
+          </div>
+          <label for="grad">Faktureringsgrad (%)</label>
+          <input type="text" inputmode="decimal" id="grad" name="grad" value="78,26">
+          <p class="hint">Faktureringsgrad er andelen av arbeidstiden du får fakturert. Resten går til tilbud, kjøring, rydding, kurs og administrasjon.</p>
+        </div>
+        <p class="hint" id="timer-info">1 350 timer tilsvarer 77,1 % av 1 750 årsverkstimer.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fortjeneste på arbeid</legend>
+        <label for="margin">Ønsket dekningsgrad / fortjenestemargin på arbeid (%)</label>
+        <input type="text" inputmode="decimal" id="margin" name="margin" value="15">
+        <p class="hint">Dekningsgrad regnes av timeprisen: timepris = selvkost ÷ (1 − dekningsgrad). 15 % dekningsgrad tilsvarer 17,65 % påslag på selvkost.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Materialer (valgfritt)</legend>
+        <div class="row">
+          <div><label for="material">Materialkostnad i eksempelet, eks. MVA (kr)</label><input type="text" inputmode="decimal" id="material" name="material" value="20000"></div>
+          <div><label for="paslag">Påslag på materialer (%)</label><input type="text" inputmode="decimal" id="paslag" name="paslag" value="15"></div>
+        </div>
+        <p class="hint">Påslag regnes av innkjøpsprisen. Bruk innkjøpspris for ett oppdrag, eller årlig materialkjøp hvis du vil se påslaget for hele året.</p>
+      </fieldset>
+
+      <div class="cta-row">
+        <button type="submit">Beregn timepris</button>
+        <button type="button" class="btn secondary" id="reset">Tilbakestill standardverdier</button>
+      </div>
+    </form>
+
+    <div id="ut-timepris" class="result" role="status" aria-live="polite" hidden></div>
+    <div class="cta-row" id="kopi-rad" hidden>
+      <button type="button" class="btn secondary" id="kopier">Kopier beregning</button>
+    </div>
+    <p class="note" id="kopi-status" aria-live="polite"></p>
+    <label for="kopi-tekst" id="kopi-label" hidden>Beregningen som tekst</label>
+    <textarea id="kopi-tekst" rows="8" readonly hidden></textarea>
+
+    <details class="sources">
+      <summary>Slik regner kalkulatoren</summary>
+      <p class="note">Feriepenger = brutto årslønn × feriepengesats.</p>
+      <p class="note">OTP = brutto årslønn × OTP-sats. Kalkulatoren regner OTP av årslønnen uten feriepenger. Har pensjonsordningen et annet grunnlag, juster satsen.</p>
+      <p class="note">Grunnlag for arbeidsgiveravgift = brutto årslønn + feriepenger + OTP. Arbeidsgiveravgift skal betales av lønn og feriepenger, og av arbeidsgivers tilskudd til tjenestepensjon (Skatteetaten, avgiftsgrunnlaget for arbeidsgiveravgift).</p>
+      <p class="note">Arbeidsgiveravgift = grunnlag × sats. Total lønnskostnad = brutto årslønn + feriepenger + OTP + arbeidsgiveravgift.</p>
+      <p class="note">Selvkost per fakturerbar time = (total lønnskostnad + faste driftskostnader) ÷ fakturerbare timer.</p>
+      <p class="note">Anbefalt timepris eks. MVA = selvkost ÷ (1 − dekningsgrad). Anbefalt timepris inkl. MVA = timepris eks. MVA × 1,25.</p>
+      <p class="note">Dekningsbidrag per time = timepris eks. MVA − selvkost. Dekningsbidrag per år = dekningsbidrag per time × fakturerbare timer.</p>
+      <p class="note">Materialer: utsalgspris eks. MVA = innkjøpspris × (1 + påslag). Påslag i kroner = utsalgspris eks. MVA − innkjøpspris.</p>
+      <p class="note">Satser for arbeidsgiveravgift: sone I 14,1 %, Ia 14,1 % (10,6 % til fribeløpet er brukt), II 10,6 %, III 6,4 %, IV 5,1 %, IVa 7,9 %, V 0 %. Kilde: Skatteetaten, satser for arbeidsgiveravgift, sjekket 25.12.2026. Beregningen er veiledende.</p>
+    </details>
+  </section>
+
+  <section class="cta-blokk" aria-labelledby="h-cta">
+    <h2 id="h-cta">ByggKalk v1 – Kalkyleverktøy for byggeoppdrag</h2>
+    <p>Når timeprisen er satt, kan du bruke ByggKalk v1 til å sette opp selve kalkylen for byggeoppdraget. Engangskjøp, 390 kr.</p>
+    <p class="cta-row">
+      <a class="btn" id="cta-byggkalk" href="https://buy.stripe.com/6oU3cu8ZwbuZ4u95OU77O02" rel="noopener">Kjøp ByggKalk v1 – Kalkyleverktøy for byggeoppdrag (390 kr)</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <h2 id="h-faq">Vanlige feil når timeprisen settes</h2>
+    <h3>Hvorfor 1 750 timer ikke er fakturerbare timer</h3>
+    <p>Et årsverk er ofte regnet som om lag 1 750 timer: 230 arbeidsdager × 7,5 timer, før ferie er trukket fra på ulike måter. Av disse går tid til tilbud, befaring, kjøring mellom oppdrag, henting av materialer, rydding, kurs, sykefravær og administrasjon. Det som kan faktureres, er ofte 1 200–1 400 timer. Deler du lønnskostnaden på 1 750 i stedet for de fakturerbare timene, blir selvkosten for lav og timeprisen for lav.</p>
+    <h3>Arbeidsgiveravgift etter sone</h3>
+    <p>Satsen følger sonen der virksomheten hører hjemme. Sone I har 14,1 %, sone II 10,6 %, sone III 6,4 %, sone IV 5,1 %, sone IVa 7,9 % og sone V 0 %. I sone Ia er satsen 10,6 % til et fribeløp per foretak er brukt, deretter 14,1 %. Avgiften regnes av lønn, feriepenger og tilskudd til tjenestepensjon. Eier av enkeltpersonforetak betaler ikke arbeidsgiveravgift av eget uttak, men trygdeavgift gjennom skatten.</p>
+    <h3>Påslag er ikke det samme som margin</h3>
+    <p>Påslag regnes av kostnaden: 100 kr med 15 % påslag blir 115 kr. Dekningsgrad eller margin regnes av salgsprisen: 15 % margin betyr at kostnaden er 85 % av prisen, så 100 kr i selvkost gir 117,65 kr. Et påslag på 15 % gir bare 13,04 % margin. Kalkulatoren bruker dekningsgrad på arbeid og påslag på materialer.</p>
+    <h3>Feriepenger og pensjon er en del av lønnskostnaden</h3>
+    <p>Feriepenger på 12 % og OTP på 2 % kommer i tillegg til bruttolønnen, og arbeidsgiveravgiften regnes også av disse. For en lønn på 650 000 kr i sone I blir lønnskostnaden derfor om lag 845 000 kr, ikke 650 000 kr.</p>
+    <h3>Materialpåslag dekker håndtering, svinn og risiko</h3>
+    <p>Påslaget på materialer skal dekke innkjøp, transport, lagring, svinn og risiko for prisendring. Det kommer i tillegg til dekningsbidraget fra timene, og bør ikke brukes til å skjule en timepris som er satt for lavt.</p>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+      <li><a href="faktura.html">Fakturagenerator med KID</a></li>
+      <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+<script>
+/* Timepris for bygg og håndverk. Ingen nettverkskall. */
+(function () {
+  "use strict";
+  var MVA = 0.25, ARSVERK = 1750, UKE_DAGER = 5;
+  var STANDARD = {
+    selskapsform: "as", lonn: "650000", ferie: "12,0", soneIndex: 0, aga: "14,1", otp: "2,0",
+    bil: "90000", verktoy: "30000", annet: "40000", timemodus: "direkte", timer: "1350",
+    dager: "230", dagtimer: "7,5", grad: "78,26", margin: "15", material: "20000", paslag: "15"
+  };
+  var kr = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var pct = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 2 });
+  var tall = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1 });
+  function fmtKr(x) { return kr.format(x) + " kr"; }
+  function fmtPct(x) { return pct.format(x) + " %"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function row(label, value, id) { return "<dt>" + esc(label) + "</dt><dd" + (id ? ' id="' + id + '"' : "") + ">" + value + "</dd>"; }
+
+  function readNum(v, label, notes, opts) {
+    opts = opts || {};
+    if (v === null || v === undefined) return opts.fallback !== undefined ? opts.fallback : 0;
+    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    if (s === "") {
+      if (opts.fallback !== undefined) { notes.push(label + " er tomt og er satt til " + String(opts.fallback).replace(".", ",") + "."); return opts.fallback; }
+      return 0;
+    }
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) { notes.push(label + ": «" + String(v).trim() + "» er ikke et tall og er regnet som 0."); return 0; }
+    var n = Number(s);
+    if (!isFinite(n)) { notes.push(label + ": tallet er for stort og er regnet som 0."); return 0; }
+    if (n < 0) { notes.push(label + ": negative tall er regnet som 0."); return 0; }
+    return n;
+  }
+
+  function beregn(inp) {
+    var notes = [], errors = [];
+    var lonn = readNum(inp.lonn, "Årslønn", notes);
+    var feriePct = readNum(inp.ferie, "Feriepenger", notes);
+    var agaPct = readNum(inp.aga, "Arbeidsgiveravgift", notes);
+    var otpPct = readNum(inp.otp, "OTP", notes);
+    var bil = readNum(inp.bil, "Yrkesbil", notes);
+    var verktoy = readNum(inp.verktoy, "Verktøy", notes);
+    var annet = readNum(inp.annet, "Forsikring og annet", notes);
+    var marginPct = readNum(inp.margin, "Dekningsgrad", notes);
+    var material = readNum(inp.material, "Materialkostnad", notes);
+    var paslagPct = readNum(inp.paslag, "Påslag på materialer", notes);
+    var dager = readNum(inp.dager, "Arbeidsdager", notes, { fallback: 230 });
+    var dagtimer = readNum(inp.dagtimer, "Timer per dag", notes, { fallback: 7.5 });
+    var grad = readNum(inp.grad, "Faktureringsgrad", notes, { fallback: 100 });
+    var modus = inp.timemodus === "hjelp" ? "hjelp" : "direkte";
+
+    var timer;
+    if (modus === "hjelp") timer = dager * dagtimer * grad / 100;
+    else timer = readNum(inp.timer, "Fakturerbare timer", notes);
+
+    if (feriePct > 20) notes.push("Feriepenger over 20 % er uvanlig. Sjekk at satsen er riktig.");
+    if (otpPct > 7) notes.push("OTP over 7 % er høyere enn det som er vanlig i innskuddsordninger.");
+    if (agaPct > 20) notes.push("Arbeidsgiveravgift over 20 % er høyere enn alle sonesatser.");
+
+    var feriepenger = lonn * feriePct / 100;
+    var otp = lonn * otpPct / 100;
+    var agaGrunnlag = lonn + feriepenger + otp;
+    var aga = agaGrunnlag * agaPct / 100;
+    var lonnskost = lonn + feriepenger + otp + aga;
+    var faste = bil + verktoy + annet;
+    var totalKost = lonnskost + faste;
+
+    if (!(timer > 0)) errors.push("Fakturerbare timer må være større enn 0.");
+    if (marginPct >= 100) errors.push("Dekningsgrad må være under 100 %.");
+    if (dager <= 0 && modus === "direkte") notes.push("Arbeidsdager er 0, så eksempelet per dag bruker 230 dager.");
+
+    var selvkost = timer > 0 ? totalKost / timer : NaN;
+    var lonnPerTime = timer > 0 ? lonnskost / timer : NaN;
+    var fastePerTime = timer > 0 ? faste / timer : NaN;
+    var prisEks = marginPct < 100 ? selvkost / (1 - marginPct / 100) : NaN;
+    var prisInkl = prisEks * (1 + MVA);
+    var dbTime = prisEks - selvkost;
+    var dbAar = dbTime * timer;
+    var andelAv1750 = timer / ARSVERK * 100;
+
+    var dagFakturerbare;
+    if (modus === "hjelp") dagFakturerbare = dagtimer * grad / 100;
+    else dagFakturerbare = timer / (dager > 0 ? dager : 230);
+
+    var matEks = material * (1 + paslagPct / 100);
+    var matInkl = matEks * (1 + MVA);
+    var matDb = matEks - material;
+    var matMargin = matEks > 0 ? matDb / matEks * 100 : 0;
+
+    function tilbud(timerI) {
+      var arbeidEks = prisEks * timerI;
+      return {
+        timer: timerI,
+        arbeidEks: arbeidEks,
+        arbeidInkl: arbeidEks * (1 + MVA),
+        medMatEks: arbeidEks + matEks,
+        medMatInkl: (arbeidEks + matEks) * (1 + MVA),
+        db: dbTime * timerI + matDb
+      };
+    }
+
+    return {
+      ok: errors.length === 0,
+      errors: errors, notes: notes, modus: modus,
+      lonn: lonn, feriePct: feriePct, feriepenger: feriepenger, otpPct: otpPct, otp: otp,
+      agaPct: agaPct, agaGrunnlag: agaGrunnlag, aga: aga, lonnskost: lonnskost,
+      bil: bil, verktoy: verktoy, annet: annet, faste: faste, totalKost: totalKost,
+      timer: timer, dager: dager, dagtimer: dagtimer, grad: grad, andelAv1750: andelAv1750,
+      selvkost: selvkost, lonnPerTime: lonnPerTime, fastePerTime: fastePerTime,
+      marginPct: marginPct, prisEks: prisEks, prisInkl: prisInkl, dbTime: dbTime, dbAar: dbAar,
+      material: material, paslagPct: paslagPct, matEks: matEks, matInkl: matInkl, matDb: matDb, matMargin: matMargin,
+      dag: tilbud(dagFakturerbare), uke: tilbud(dagFakturerbare * UKE_DAGER), aar: tilbud(timer)
+    };
+  }
+
+  function render(r) {
+    if (!r.ok) {
+      var e = '<p class="big">Kan ikke regne ut timeprisen</p>';
+      for (var i = 0; i < r.errors.length; i++) e += "<p>" + esc(r.errors[i]) + "</p>";
+      return e;
+    }
+    var h = '<div class="cards">';
+    h += '<article class="card"><h3>Selvkost per fakturerbar time</h3><p class="big" id="k-selvkost">' + fmtKr(r.selvkost) + '</p><p>eks. MVA</p></article>';
+    h += '<article class="card"><h3>Anbefalt timepris eks. MVA</h3><p class="big" id="k-eks">' + fmtKr(r.prisEks) + '</p><p>med ' + fmtPct(r.marginPct) + ' dekningsgrad</p></article>';
+    h += '<article class="card"><h3>Anbefalt timepris inkl. 25 % MVA</h3><p class="big" id="k-inkl">' + fmtKr(r.prisInkl) + '</p><p>ut til privatkunde</p></article>';
+    h += "</div>";
+
+    h += "<h3>Lønnskostnad</h3><dl>";
+    h += row("Brutto årslønn / uttak", fmtKr(r.lonn), "r-lonn");
+    h += row("Feriepenger (" + fmtPct(r.feriePct) + ")", fmtKr(r.feriepenger), "r-ferie");
+    h += row("OTP (" + fmtPct(r.otpPct) + " av årslønn)", fmtKr(r.otp), "r-otp");
+    h += row("Grunnlag for arbeidsgiveravgift", fmtKr(r.agaGrunnlag), "r-agagrunnlag");
+    h += row("Arbeidsgiveravgift (" + fmtPct(r.agaPct) + ")", fmtKr(r.aga), "r-aga");
+    h += row("Total lønnskostnad", fmtKr(r.lonnskost), "r-lonnskost");
+    h += row("Lønnskostnad per fakturerbar time", fmtKr(r.lonnPerTime), "r-lonn-time");
+    h += "</dl>";
+
+    h += "<h3>Driftskostnader og timer</h3><dl>";
+    h += row("Yrkesbil, drivstoff og bom", fmtKr(r.bil));
+    h += row("Verktøy og maskiner", fmtKr(r.verktoy));
+    h += row("Forsikring, regnskap, programvare og annet", fmtKr(r.annet));
+    h += row("Faste driftskostnader per år", fmtKr(r.faste), "r-faste");
+    h += row("Faste driftskostnader per fakturerbar time", fmtKr(r.fastePerTime), "r-faste-time");
+    h += row("Fakturerbare timer per år", tall.format(r.timer), "r-timer");
+    h += row("Andel av 1 750 årsverkstimer", fmtPct(r.andelAv1750), "r-andel");
+    h += row("Totale kostnader per år", fmtKr(r.totalKost), "r-totalkost");
+    h += row("Selvkost per fakturerbar time", fmtKr(r.selvkost), "r-selvkost");
+    h += "</dl>";
+
+    h += "<h3>Dekningsbidrag på arbeid</h3><dl>";
+    h += row("Dekningsbidrag per time", fmtKr(r.dbTime), "r-db-time");
+    h += row("Dekningsbidrag per år", fmtKr(r.dbAar), "r-db-aar");
+    h += row("Tilsvarende påslag på selvkost", fmtPct(r.selvkost > 0 ? r.dbTime / r.selvkost * 100 : 0), "r-paslag-ekv");
+    h += "</dl>";
+
+    h += "<h3>Materialpåslag i eksempelet</h3><dl>";
+    h += row("Innkjøpspris eks. MVA", fmtKr(r.material), "r-mat-inn");
+    h += row("Utsalgspris eks. MVA (" + fmtPct(r.paslagPct) + " påslag)", fmtKr(r.matEks), "r-mat-eks");
+    h += row("Utsalgspris inkl. 25 % MVA", fmtKr(r.matInkl), "r-mat-inkl");
+    h += row("Påslag / dekningsbidrag fra materialer", fmtKr(r.matDb), "r-mat-db");
+    h += row("Dekningsgrad på materialer", fmtPct(r.matMargin), "r-mat-margin");
+    h += "</dl>";
+
+    h += "<h3>Eksempeltilbud</h3>";
+    h += '<p class="note">Arbeid til anbefalt timepris. Materialeksempelet er lagt til én gang per periode, ikke ganget opp med perioden.</p><div class="cards">';
+    var linjer = [["1 dag", r.dag, "dag"], ["1 uke (5 dager)", r.uke, "uke"], ["1 år", r.aar, "aar"]];
+    for (var j = 0; j < linjer.length; j++) {
+      var t = linjer[j][1];
+      var id = linjer[j][2];
+      h += '<article class="card"><h3>' + linjer[j][0] + '</h3><dl>';
+      h += row("Fakturerbare timer", tall.format(t.timer), "t-" + id + "-timer");
+      h += row("Arbeid eks. MVA", fmtKr(t.arbeidEks), "t-" + id + "-arbeid");
+      h += row("Arbeid inkl. MVA", fmtKr(t.arbeidInkl));
+      h += row("Med materialer eks. MVA", fmtKr(t.medMatEks), "t-" + id + "-mat");
+      h += row("Med materialer inkl. MVA", fmtKr(t.medMatInkl));
+      h += "</dl></article>";
+    }
+    h += "</div>";
+    h += '<p class="note">1 dag er ' + tall.format(r.dag.timer) + " fakturerbare timer.</p>";
+
+    for (var k = 0; k < r.notes.length; k++) h += '<p class="note">' + esc(r.notes[k]) + "</p>";
+    return h;
+  }
+
+  function sammendrag(r) {
+    if (!r.ok) return "Kan ikke regne ut timeprisen: " + r.errors.join(" ");
+    var L = [];
+    L.push("Timepris for bygg og håndverk");
+    L.push("Brutto årslønn / uttak: " + fmtKr(r.lonn));
+    L.push("Feriepenger (" + fmtPct(r.feriePct) + "): " + fmtKr(r.feriepenger));
+    L.push("OTP (" + fmtPct(r.otpPct) + "): " + fmtKr(r.otp));
+    L.push("Arbeidsgiveravgift (" + fmtPct(r.agaPct) + " av " + fmtKr(r.agaGrunnlag) + "): " + fmtKr(r.aga));
+    L.push("Total lønnskostnad: " + fmtKr(r.lonnskost));
+    L.push("Faste driftskostnader: " + fmtKr(r.faste));
+    L.push("Fakturerbare timer: " + tall.format(r.timer));
+    L.push("Selvkost per fakturerbar time eks. MVA: " + fmtKr(r.selvkost));
+    L.push("Faste driftskostnader per fakturerbar time: " + fmtKr(r.fastePerTime));
+    L.push("Anbefalt timepris eks. MVA (" + fmtPct(r.marginPct) + " dekningsgrad): " + fmtKr(r.prisEks));
+    L.push("Anbefalt timepris inkl. 25 % MVA: " + fmtKr(r.prisInkl));
+    L.push("Dekningsbidrag: " + fmtKr(r.dbTime) + " per time, " + fmtKr(r.dbAar) + " per år");
+    L.push("Materialer: innkjøp " + fmtKr(r.material) + " eks. MVA, utsalg " + fmtKr(r.matEks) + " eks. MVA / " + fmtKr(r.matInkl) + " inkl. MVA, påslag " + fmtKr(r.matDb));
+    L.push("Eksempel 1 dag (" + tall.format(r.dag.timer) + " t) arbeid eks. MVA: " + fmtKr(r.dag.arbeidEks) + ", med materialer eks. MVA: " + fmtKr(r.dag.medMatEks));
+    L.push("Eksempel 1 uke arbeid eks. MVA: " + fmtKr(r.uke.arbeidEks) + ", med materialer eks. MVA: " + fmtKr(r.uke.medMatEks));
+    L.push("Eksempel 1 år arbeid eks. MVA: " + fmtKr(r.aar.arbeidEks) + ", med materialer eks. MVA: " + fmtKr(r.aar.medMatEks));
+    return L.join("\n");
+  }
+
+  var siste = null;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("form-timepris");
+    var out = document.getElementById("ut-timepris");
+    var f = form.elements;
+    var kopiRad = document.getElementById("kopi-rad");
+    var kopiStatus = document.getElementById("kopi-status");
+    var kopiTekst = document.getElementById("kopi-tekst");
+    var kopiLabel = document.getElementById("kopi-label");
+
+    function les() {
+      return {
+        lonn: f.lonn.value, ferie: f.ferie.value, aga: f.aga.value, otp: f.otp.value,
+        bil: f.bil.value, verktoy: f.verktoy.value, annet: f.annet.value,
+        timemodus: f.timemodus.value, timer: f.timer.value, dager: f.dager.value,
+        dagtimer: f.dagtimer.value, grad: f.grad.value, margin: f.margin.value,
+        material: f.material.value, paslag: f.paslag.value
+      };
+    }
+
+    function visModus() {
+      var hjelp = f.timemodus.value === "hjelp";
+      document.getElementById("blokk-hjelp").hidden = !hjelp;
+      document.getElementById("blokk-direkte").hidden = hjelp;
+    }
+
+    function run() {
+      visModus();
+      var r = beregn(les());
+      siste = r;
+      out.className = r.ok ? "result" : "result error";
+      out.innerHTML = render(r);
+      out.hidden = false;
+      kopiRad.hidden = !r.ok;
+      document.getElementById("sum-faste").textContent = fmtKr(r.faste);
+      var info = tall.format(r.timer) + " fakturerbare timer tilsvarer " + fmtPct(r.andelAv1750) + " av 1 750 årsverkstimer.";
+      if (r.modus === "hjelp") info = tall.format(r.dager) + " dager × " + tall.format(r.dagtimer) + " t × " + fmtPct(r.grad) + " = " + info;
+      document.getElementById("timer-info").textContent = info;
+      kopiTekst.value = sammendrag(r);
+    }
+
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
+    form.addEventListener("input", function (ev) {
+      if (ev.target === f.aga) f.sone.value = "egen";
+      run();
+    });
+    form.addEventListener("change", function (ev) {
+      if (ev.target === f.sone && f.sone.value !== "egen") f.aga.value = f.sone.value;
+      if (ev.target === f.selskapsform) {
+        if (f.selskapsform.value === "enk") {
+          f.ferie.value = "0"; f.aga.value = "0"; f.otp.value = "0";
+          for (var i = 0; i < f.sone.options.length; i++) {
+            if (f.sone.options[i].text.indexOf("ENK") === 0) { f.sone.selectedIndex = i; break; }
+          }
+        } else {
+          f.ferie.value = STANDARD.ferie; f.aga.value = STANDARD.aga; f.otp.value = STANDARD.otp; f.sone.selectedIndex = 0;
+        }
+      }
+      run();
+    });
+
+    var hurtig = form.querySelectorAll("button[data-set]");
+    for (var q = 0; q < hurtig.length; q++) {
+      hurtig[q].addEventListener("click", function () {
+        var id = this.getAttribute("data-set");
+        document.getElementById(id).value = this.getAttribute("data-value");
+        run();
+      });
+    }
+
+    document.getElementById("reset").addEventListener("click", function () {
+      f.selskapsform.value = STANDARD.selskapsform;
+      f.lonn.value = STANDARD.lonn;
+      f.ferie.value = STANDARD.ferie;
+      f.sone.selectedIndex = STANDARD.soneIndex;
+      f.aga.value = STANDARD.aga;
+      f.otp.value = STANDARD.otp;
+      f.bil.value = STANDARD.bil;
+      f.verktoy.value = STANDARD.verktoy;
+      f.annet.value = STANDARD.annet;
+      f.timemodus.value = STANDARD.timemodus;
+      f.timer.value = STANDARD.timer;
+      f.dager.value = STANDARD.dager;
+      f.dagtimer.value = STANDARD.dagtimer;
+      f.grad.value = STANDARD.grad;
+      f.margin.value = STANDARD.margin;
+      f.material.value = STANDARD.material;
+      f.paslag.value = STANDARD.paslag;
+      kopiStatus.textContent = "";
+      kopiTekst.hidden = true;
+      kopiLabel.hidden = true;
+      run();
+    });
+
+    document.getElementById("kopier").addEventListener("click", function () {
+      var tekst = siste ? sammendrag(siste) : "";
+      kopiTekst.value = tekst;
+      function vis(ok) {
+        kopiStatus.textContent = ok ? "Beregningen er kopiert." : "Kunne ikke kopiere automatisk. Merk teksten under og kopier den.";
+        if (!ok) { kopiTekst.hidden = false; kopiLabel.hidden = false; }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(tekst).then(function () { vis(true); }, function () { fallback(); });
+      } else fallback();
+      function fallback() {
+        kopiTekst.hidden = false; kopiLabel.hidden = false;
+        kopiTekst.focus(); kopiTekst.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        vis(ok);
+      }
+    });
+
+    run();
+  });
+
+  window.TimeprisBygg = { beregn: beregn, sammendrag: sammendrag };
+})();
+</script>
+</body>
+</html>

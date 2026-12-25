@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lønn eller utbytte 2027: kalkulator for AS-eier | ROSÅSEN AS</title>
+<meta name="description" content="Gratis kalkulator som sammenligner lønn og utbytte for eier av norsk AS i 2026 og 2027: skatt, arbeidsgiveravgift per sone, marginalskatt, pensjonsopptjening opptil 7,1G og netto i hånda.">
+<link rel="canonical" href="https://rosaasen.github.io/utbytte-vs-lonn-2027.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Lønn eller utbytte 2027: kalkulator for AS-eier">
+<meta property="og:description" content="Sammenlign lønn og utbytte i 2026 og 2027: total skatt og arbeidsgiveravgift, marginalskatt på neste krone, pensjonsopptjening opptil 7,1G og netto i hånda.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/utbytte-vs-lonn-2027.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lønn eller utbytte 2027: kalkulator for AS-eier">
+<meta name="twitter:description" content="Sammenlign lønn og utbytte i 2026 og 2027: total skatt og arbeidsgiveravgift, marginalskatt, pensjonsopptjening opptil 7,1G og netto i hånda.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Lønn eller utbytte 2027: kalkulator for AS-eier",
+  "url": "https://rosaasen.github.io/utbytte-vs-lonn-2027.html",
+  "description": "Gratis kalkulator som sammenligner lønn og utbytte for eier av norsk AS i 2026 og 2027: skatt, arbeidsgiveravgift per sone, marginalskatt, pensjonsopptjening opptil 7,1G og netto i hånda.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "browserRequirements": "Krever JavaScript",
+  "inLanguage": "nb",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+<style>
+.eksempler { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.eksempler button { margin-top: 0; background: transparent; color: var(--accent); font-weight: 500; font-size: .95rem; padding: .45rem .8rem; }
+.eksempler button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.pakke { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.25rem; max-width: 44rem; }
+.pakke ul { margin: .4rem 0 .6rem; padding-left: 1.2rem; }
+.faq h3 { margin-top: 1.2rem; }
+.faq p { max-width: 68ch; }
+.row > * { min-width: 0; }
+input[type="text"], input[type="range"], select { max-width: 100%; min-width: 0; }
+input[type="range"] { width: 100%; min-height: 2.75rem; accent-color: var(--accent); }
+.result .sum { border-top: 1px solid var(--line); padding-top: .4rem; margin-top: .2rem; }
+.result { max-width: 62rem; }
+.sources { max-width: 62rem; }
+.kort { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: 1rem; }
+.kort .card p { margin: 0; }
+.kort .card .netto { font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; color: var(--ink); margin: .2rem 0 .4rem; }
+.miks { margin-top: 1rem; }
+td.num, th.num { text-align: right; }
+.beste { font-weight: 700; }
+@media (max-width: 48rem) { .kort { grid-template-columns: 1fr; } }
+.row label { overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 34rem) {
+  form .row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sammenlign { table-layout: auto; width: max-content; min-width: 100%; font-size: .8rem; }
+  .sammenlign th, .sammenlign td { white-space: nowrap; overflow-wrap: normal; }
+  .sammenlign th, .sammenlign td { padding: .35rem .25rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="faktura.html">Faktura</a>
+      <a href="skattekort-2027.html">Skattekort 2027</a>
+      <a href="purring-inkasso.html">Purring og inkasso</a>
+      <a href="utbytte-vs-lonn-2027.html" aria-current="page">Lønn eller utbytte</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Lønn eller utbytte for AS-eier</p>
+    <h1>Lønn eller utbytte i 2027?</h1>
+    <p class="lead">Sammenlign lønn og utbytte fra eget AS for 2026 og 2027: total skatt og arbeidsgiveravgift, marginalskatt på neste krone, pensjonsopptjening i folketrygden og netto i hånda. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Fyll inn overskuddet i AS-et før din egen lønn og selskapsskatt, og velg hvor mye du vil ta ut som lønn. Resten av overskuddet skattlegges med 22 % i selskapet, og det som er igjen deles ut som utbytte.</p>
+
+    <form id="form-uvl" novalidate>
+      <fieldset>
+        <legend>Selskapet</legend>
+        <div class="row">
+          <div><label for="aar">Inntektsår</label>
+            <select id="aar" name="aar">
+              <option value="2027" selected>2027</option>
+              <option value="2026">2026</option>
+            </select>
+          </div>
+          <div><label for="overskudd">Overskudd før eierlønn og selskapsskatt (kr)</label><input type="text" inputmode="decimal" id="overskudd" name="overskudd" value="1200000"></div>
+        </div>
+        <div class="row">
+          <div><label for="sone">Arbeidsgiveravgiftssone</label>
+            <select id="sone" name="sone">
+              <option value="1" selected>Sone 1 – 14,1 %</option>
+              <option value="1a">Sone 1a – 10,6 % (14,1 % over fribeløpet)</option>
+              <option value="2">Sone 2 – 10,6 %</option>
+              <option value="3">Sone 3 – 6,4 %</option>
+              <option value="4">Sone 4 – 5,1 %</option>
+              <option value="4a">Sone 4a – 7,9 %</option>
+              <option value="5">Sone 5 – 0,0 %</option>
+            </select>
+          </div>
+          <div><label for="otp">OTP-innskudd (% av lønn, opptil 12G)</label><input type="text" inputmode="decimal" id="otp" name="otp" value="0"></div>
+        </div>
+        <p class="hint">OTP: 0 % for eneaksjonær uten ansatte. Minst 2 % er lovpålagt når selskapet har OTP-plikt. Arbeidsgiveravgift beregnes også av OTP-innskuddet.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Lønn</legend>
+        <label for="lonn">Ønsket bruttolønn (kr)</label>
+        <input type="text" inputmode="decimal" id="lonn" name="lonn" value="">
+        <label for="lonnGlider" class="hint" style="margin-top:.6rem">Glidebryter for bruttolønn</label>
+        <input type="range" id="lonnGlider" min="0" max="1200000" step="1000" value="0" aria-label="Glidebryter for bruttolønn">
+        <div class="eksempler" aria-label="Forhåndsvalg for lønn">
+          <button type="button" class="eks" data-valg="null" id="valg-null">0 kr lønn (100 % utbytte)</button>
+          <button type="button" class="eks" data-valg="6g" id="valg-6g">6G (maks sykepenger)</button>
+          <button type="button" class="eks" data-valg="71g" id="valg-71g">7,1G (maks pensjon)</button>
+          <button type="button" class="eks" data-valg="maks" id="valg-maks">100 % lønn</button>
+        </div>
+        <p class="hint" id="g-hint"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Skjermingsfradrag</legend>
+        <div class="row">
+          <div><label for="inngang">Aksjenes inngangsverdi (kr)</label><input type="text" inputmode="decimal" id="inngang" name="inngang" value="30000"></div>
+          <div><label for="skjermrente">Anslått skjermingsrente (%)</label><input type="text" inputmode="decimal" id="skjermrente" name="skjermrente" value="3,6"></div>
+        </div>
+        <p class="hint">Anslag: 3,6 % er skjermingsrenten for 2025, siste fastsatte. Skjermingsrenten for 2026 fastsettes i januar 2027 og for 2027 i januar 2028. Skjermingsfradraget trekkes fra utbyttet før oppjustering med 1,72.</p>
+        <label for="grunnbelop">Grunnbeløp, 1G fra 1. mai (kr)</label>
+        <input type="text" inputmode="decimal" id="grunnbelop" name="grunnbelop" value="142011">
+        <p class="hint" id="g-status"></p>
+      </fieldset>
+    </form>
+
+    <div id="ut-uvl" class="result" role="status" aria-live="polite"></div>
+
+    <details class="sources">
+      <summary>Satser, regler og kilder (sjekket 25.12.2026)</summary>
+      <div class="tablewrap">
+        <table>
+          <caption>Satser brukt i kalkulatoren</caption>
+          <thead><tr><th scope="col">Sats</th><th scope="col">2026</th><th scope="col">2027</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Selskapsskatt og skatt på alminnelig inntekt</th><td>22 %</td><td>22 %</td></tr>
+            <tr><th scope="row">Oppjusteringsfaktor utbytte (effektiv utbytteskatt)</th><td>1,72 (37,84 %)</td><td>1,72 (37,84 %)</td></tr>
+            <tr><th scope="row">Trygdeavgift lønn</th><td>7,6 %</td><td>7,5 %</td></tr>
+            <tr><th scope="row">Trygdeavgift nedre grense / opptrapping</th><td>99 650 kr / 25 %</td><td>99 650 kr / 25 %</td></tr>
+            <tr><th scope="row">Trinnskatt trinn 1</th><td>1,7 % fra 226 100 kr</td><td>1,7 % fra 235 150 kr</td></tr>
+            <tr><th scope="row">Trinnskatt trinn 2</th><td>4,0 % fra 318 300 kr</td><td>4,0 % fra 331 050 kr</td></tr>
+            <tr><th scope="row">Trinnskatt trinn 3</th><td>13,7 % fra 725 050 kr</td><td>13,7 % fra 754 050 kr</td></tr>
+            <tr><th scope="row">Trinnskatt trinn 4</th><td>16,8 % fra 980 100 kr</td><td>16,9 % fra 1 019 300 kr</td></tr>
+            <tr><th scope="row">Trinnskatt trinn 5</th><td>17,8 % fra 1 467 200 kr</td><td>17,9 % fra 1 525 900 kr</td></tr>
+            <tr><th scope="row">Minstefradrag lønn</th><td>46 %, maks 95 700 kr</td><td>46 %, maks 99 550 kr</td></tr>
+            <tr><th scope="row">Personfradrag klasse 1</th><td>114 540 kr</td><td>121 155 kr</td></tr>
+            <tr><th scope="row">Arbeidsgiveravgift sone 1 / 1a / 2 / 3 / 4 / 4a / 5</th><td>14,1 / 10,6 / 10,6 / 6,4 / 5,1 / 7,9 / 0 %</td><td>Samme</td></tr>
+            <tr><th scope="row">Grunnbeløp fra 1. mai (6G sykepenger)</th><td>136 549 kr</td><td>Ikke fastsatt, anslag 142 011 kr</td></tr>
+            <tr><th scope="row">Gjennomsnittlig grunnbeløp (7,1G pensjon)</th><td>134 419 kr</td><td>Ikke fastsatt, anslag ca. 140 190 kr</td></tr>
+            <tr><th scope="row">Skjermingsrente aksjer</th><td>Ikke fastsatt (2025: 3,6 %)</td><td>Ikke fastsatt</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Sone 1a: 10,6 % gjelder til differansen mot 14,1 % (3,5 prosentenheter av avgiftsgrunnlaget) når fribeløpet på 850 000 kr per foretak. Det skjer ved et avgiftsgrunnlag på ca. 24,29 mill. kr. Over dette er satsen 14,1 %. For vanlige eierlønninger gir sone 1a derfor 10,6 %.</p>
+      <p class="note">Utbytte: 1 − 0,78 × (1 − 0,3784) = 51,5152 %, altså 51,5 % samlet skatt på overskudd som tas ut som utbytte, før skjermingsfradrag. Skjermingsfradraget er inngangsverdi × skjermingsrente og kan ikke gi negativ utbytteskatt. Ubrukt skjerming kan fremføres, men fremføring er ikke med i beregningen.</p>
+      <p class="note">Pensjon: 18,1 % av pensjonsgivende inntekt opptil 7,1 ganger gjennomsnittlig grunnbeløp legges i pensjonsbeholdningen hvert år (NAV). Lønn over 7,1G og utbytte gir ingen ekstra opptjening i folketrygden. Sykepenger og foreldrepenger dekker inntekt opptil 6G, her regnet med grunnbeløpet fra 1. mai.</p>
+      <p class="note">Forutsetninger: klasse 1, ingen annen inntekt eller andre fradrag, bosatt utenfor tiltakssonen (der er skatten på alminnelig inntekt 18,5 % i stedet for 22 %). Bruttolønn er årslønn inkludert feriepenger. Hele overskuddet etter selskapsskatt deles ut som utbytte. OTP vises som opptjent pensjon og er ikke med i netto i hånda. Ekstra arbeidsgiveravgift på lønn over 750 000 kr er ikke med; den ble avviklet fra 2025.</p>
+      <p class="note">Kilder: <a href="https://www.regjeringen.no/id3173438/">regjeringen.no, Skattesatser 2027</a>, <a href="https://www.skatteetaten.no/satser/trinnskatt/">skatteetaten.no, trinnskatt</a>, <a href="https://www.skatteetaten.no/satser/arbeidsgiveravgift/">skatteetaten.no, arbeidsgiveravgift</a>, <a href="https://www.skatteetaten.no/satser/skjermingsrente-for-aksjer-og-enkeltpersonforetak/">skatteetaten.no, skjermingsrente</a>, <a href="https://www.nav.no/grunnbelopet">nav.no, grunnbeløpet</a>, <a href="https://www.nav.no/alderspensjon">nav.no, alderspensjon</a>. Sjekket 25.12.2026. Kalkulatoren er et hjelpemiddel og ikke skatterådgivning. Ved valg av lønn og utbytte bør du få vurderingen kontrollert av autorisert regnskapsfører.</p>
+    </details>
+  </section>
+
+  <section class="tool" aria-labelledby="h-pakke">
+    <h2 id="h-pakke">Regneark for årsoppgjør og skatt</h2>
+    <div class="pakke">
+      <h3>Årsoppgjør- og Skattepakke 2026/2027 (ENK &amp; AS) – 390 kr</h3>
+      <ul>
+        <li>Ferdige Excel-kalkulatorer for AS og ENK for 2026 og 2027.</li>
+        <li>Skatteoptimalisering av lønn og utbytte med flere scenarier.</li>
+        <li>Fristkalender og sjekkliste for årsoppgjøret.</li>
+      </ul>
+      <p class="note">Fra ROSÅSEN AS. Nedlastbar pakke.</p>
+      <a class="btn" id="stripe-cta" href="https://buy.stripe.com/3cIdR86Ro42x3q52CI77O01" rel="noopener">Kjøp Årsoppgjør- og Skattepakke (390 kr)</a>
+    </div>
+  </section>
+
+  <section class="tool faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Spørsmål om lønn og utbytte</h2>
+    <h3>Lønn eller utbytte i 2027?</h3>
+    <p>Det avhenger av lønnsnivået. Lønn gir minstefradrag, trygderettigheter og pensjonsopptjening, men koster arbeidsgiveravgift og trinnskatt. Utbytte skattlegges med 22 % i selskapet og 37,84 % hos eieren, til sammen 51,5 % før skjerming. Kalkulatoren viser marginalskatten på neste krone som lønn og som utbytte, slik at du ser når utbytte gir mer netto enn ekstra lønn. I sone 1 (14,1 % arbeidsgiveravgift) blir marginalskatten på lønn høyere enn 51,5 % fra trinn 4 i trinnskatten, som starter ved 1 019 300 kr i 2027 og 980 100 kr i 2026. I soner med lavere arbeidsgiveravgift skjer det senere eller ikke i det hele tatt.</p>
+    <h3>Hvorfor er 7,1G viktig?</h3>
+    <p>Folketrygden gir pensjonsopptjening på 18,1 % av inntekt opptil 7,1 ganger gjennomsnittlig grunnbeløp. For 2026 er gjennomsnittlig grunnbeløp 134 419 kr, så 7,1G er 954 375 kr. Lønn over dette gir ikke mer pensjon i folketrygden, og utbytte gir ingen opptjening. Sykepenger og foreldrepenger dekker inntekt opptil 6G, som for 2026 er 819 294 kr (6 × 136 549 kr). Grunnbeløpet for 2027 fastsettes i mai 2027 og er ikke bekreftet ennå.</p>
+    <h3>Hva er utbytteskatten i 2027?</h3>
+    <p>Utbytte til personlig aksjonær oppjusteres med 1,72 og skattlegges med 22 %, som gir 37,84 %. Sammen med 22 % selskapsskatt blir samlet skatt 51,5 % av overskuddet før skatt. Skjermingsfradraget (inngangsverdi × skjermingsrente) trekkes fra før oppjusteringen. Satsen er den samme i 2026 og 2027 (regjeringen.no, sjekket 25.12.2026).</p>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+      <li><a href="sykepenger-foreldrepenger.html">Sykepenger og foreldrepenger</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="faktura.html">Fakturagenerator med KID</a></li>
+      <li><a href="purring-inkasso.html">Purring, inkassovarsel og forsinkelsesrente</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+
+<script>
+(function (root) {
+  "use strict";
+
+  var FRIBELOP_1A = 850000;
+  var PENSJON_SATS = 0.181;
+  var ZONES = {
+    "1": { rate: 0.141 },
+    "1a": { rate: 0.106, high: 0.141 },
+    "2": { rate: 0.106 },
+    "3": { rate: 0.064 },
+    "4": { rate: 0.051 },
+    "4a": { rate: 0.079 },
+    "5": { rate: 0 }
+  };
+  var YEARS = {
+    2026: {
+      selskap: 0.22, alminnelig: 0.22, oppjustering: 1.72,
+      trygd: 0.076, trygdNedre: 99650, opptrapping: 0.25,
+      minstesats: 0.46, minstemaks: 95700, personfradrag: 114540,
+      trinn: [[226100, 0.017], [318300, 0.040], [725050, 0.137], [980100, 0.168], [1467200, 0.178]],
+      gMai: 136549, gForrigeMai: 130160, gSnitt: 134419, gBekreftet: true
+    },
+    2027: {
+      selskap: 0.22, alminnelig: 0.22, oppjustering: 1.72,
+      trygd: 0.075, trygdNedre: 99650, opptrapping: 0.25,
+      minstesats: 0.46, minstemaks: 99550, personfradrag: 121155,
+      trinn: [[235150, 0.017], [331050, 0.040], [754050, 0.137], [1019300, 0.169], [1525900, 0.179]],
+      gMai: 142011, gForrigeMai: 136549, gSnitt: null, gBekreftet: false
+    }
+  };
+
+  function yearOf(y) { return YEARS[String(y)] || YEARS[2027]; }
+
+  function gSnitt(year, gMai) {
+    var Y = yearOf(year);
+    if (Y.gSnitt !== null && Math.abs(gMai - Y.gMai) < 0.5) return Y.gSnitt;
+    return (4 * Y.gForrigeMai + 8 * gMai) / 12;
+  }
+
+  function minstefradrag(s, Y) { return Math.min(Math.max(0, s) * Y.minstesats, Y.minstemaks); }
+
+  function trinnskatt(s, Y) {
+    var t = 0;
+    for (var i = 0; i < Y.trinn.length; i++) {
+      var from = Y.trinn[i][0];
+      var to = i + 1 < Y.trinn.length ? Y.trinn[i + 1][0] : Infinity;
+      t += Math.max(0, Math.min(s, to) - from) * Y.trinn[i][1];
+    }
+    return t;
+  }
+
+  function trygdeavgift(s, Y) {
+    if (s <= Y.trygdNedre) return 0;
+    return Math.min(s * Y.trygd, (s - Y.trygdNedre) * Y.opptrapping);
+  }
+
+  function lonnsskatt(s, year) {
+    var Y = yearOf(year);
+    s = Math.max(0, s || 0);
+    var mf = minstefradrag(s, Y);
+    var alm = Math.max(0, s - mf - Y.personfradrag);
+    var almSkatt = alm * Y.alminnelig;
+    var trygd = trygdeavgift(s, Y);
+    var trinn = trinnskatt(s, Y);
+    return { minstefradrag: mf, alminneligInntekt: alm, skattAlminnelig: almSkatt, trygdeavgift: trygd, trinnskatt: trinn, sum: almSkatt + trygd + trinn };
+  }
+
+  // Marginal personskatt på neste krone bruttolønn (høyresidig derivert).
+  function marginalLonnsskatt(s, year) {
+    var Y = yearOf(year);
+    s = Math.max(0, s || 0);
+    var m = 0;
+    if (s >= Y.trygdNedre) {
+      var full = s * Y.trygd;
+      var fase = (s - Y.trygdNedre) * Y.opptrapping;
+      m += fase < full - 1e-9 ? Y.opptrapping : Y.trygd;
+    }
+    var tr = 0;
+    for (var i = 0; i < Y.trinn.length; i++) if (s >= Y.trinn[i][0]) tr = Y.trinn[i][1];
+    m += tr;
+    var mfMarg = s * Y.minstesats < Y.minstemaks ? Y.minstesats : 0;
+    var alm = s - minstefradrag(s, Y) - Y.personfradrag;
+    if (alm >= -1e-9) m += Y.alminnelig * (1 - mfMarg);
+    return m;
+  }
+
+  function agaBelop(base, sone) {
+    var Z = ZONES[sone] || ZONES["1"];
+    base = Math.max(0, base);
+    if (sone === "1a") {
+      var ford = (Z.high - Z.rate) * base;
+      return ford <= FRIBELOP_1A ? Z.rate * base : Z.high * base - FRIBELOP_1A;
+    }
+    return Z.rate * base;
+  }
+  function agaMarginal(base, sone) {
+    var Z = ZONES[sone] || ZONES["1"];
+    if (sone === "1a") return (Z.high - Z.rate) * base < FRIBELOP_1A ? Z.rate : Z.high;
+    return Z.rate;
+  }
+
+  function otpBelop(lonn, otp, gMai) { return otp * Math.min(Math.max(0, lonn), 12 * gMai); }
+
+  function lonnskostnad(lonn, otp, sone, gMai) {
+    var o = otpBelop(lonn, otp, gMai);
+    return lonn + o + agaBelop(lonn + o, sone);
+  }
+
+  function maksLonn(overskudd, otp, sone, gMai) {
+    if (!(overskudd > 0)) return 0;
+    var hi = overskudd, lo = 0;
+    for (var i = 0; i < 200; i++) {
+      var mid = (lo + hi) / 2;
+      if (lonnskostnad(mid, otp, sone, gMai) <= overskudd) lo = mid; else hi = mid;
+    }
+    return lo;
+  }
+
+  function scenario(inn, onsketLonn) {
+    var Y = yearOf(inn.year);
+    var overskudd = Math.max(0, inn.overskudd || 0);
+    var otp = Math.max(0, inn.otp || 0);
+    var gMai = inn.gMai > 0 ? inn.gMai : Y.gMai;
+    var sone = inn.sone || "1";
+    var maks = maksLonn(overskudd, otp, sone, gMai);
+    var lonn = Math.max(0, onsketLonn || 0);
+    var begrenset = false;
+    if (lonn > maks + 1e-6) { lonn = maks; begrenset = true; }
+    if (overskudd === 0) lonn = 0;
+    var otpKr = otpBelop(lonn, otp, gMai);
+    var aga = agaBelop(lonn + otpKr, sone);
+    var kostnad = lonn + otpKr + aga;
+    var resultat = Math.max(0, overskudd - kostnad);
+    var selskapsskatt = resultat * Y.selskap;
+    var utbytte = resultat - selskapsskatt;
+    var skjerming = Math.max(0, inn.inngang || 0) * Math.max(0, inn.skjermrente || 0);
+    var bruktSkjerming = Math.min(skjerming, utbytte);
+    var utbytteskatt = Math.max(0, utbytte - skjerming) * Y.oppjustering * Y.alminnelig;
+    var ls = lonnsskatt(lonn, inn.year);
+    var nettoLonn = lonn - ls.sum;
+    var nettoUtbytte = utbytte - utbytteskatt;
+    var totalSkatt = aga + selskapsskatt + ls.sum + utbytteskatt;
+    var gs = gSnitt(inn.year, gMai);
+    var pensjonTak = 7.1 * gs;
+
+    // Marginal: neste krone av selskapets overskudd
+    var otpMarg = lonn < 12 * gMai ? otp : 0;
+    var agaM = agaMarginal(lonn + otpKr, sone);
+    var kostnadPerKr = 1 + otpMarg + agaM * (1 + otpMarg);
+    var margLonn = 1 - (1 - marginalLonnsskatt(lonn, inn.year)) / kostnadPerKr;
+    var margUtbytte = utbytte < skjerming - 1e-9 ? Y.selskap : 1 - (1 - Y.selskap) * (1 - Y.oppjustering * Y.alminnelig);
+
+    return {
+      lonn: lonn, begrenset: begrenset, maksLonn: maks, otp: otpKr, aga: aga, kostnad: kostnad,
+      resultat: resultat, selskapsskatt: selskapsskatt, utbytte: utbytte,
+      skjerming: skjerming, bruktSkjerming: bruktSkjerming, utbytteskatt: utbytteskatt,
+      lonnsskatt: ls, nettoLonn: nettoLonn, nettoUtbytte: nettoUtbytte,
+      netto: nettoLonn + nettoUtbytte, totalSkatt: totalSkatt,
+      effektiv: overskudd > 0 ? totalSkatt / overskudd : 0,
+      pensjon: PENSJON_SATS * Math.min(lonn, pensjonTak), pensjonTak: pensjonTak,
+      g6: 6 * gMai, gSnitt: gs,
+      margLonn: margLonn, margUtbytte: margUtbytte
+    };
+  }
+
+  function sammenlign(inn) {
+    var Y = yearOf(inn.year);
+    var gMai = inn.gMai > 0 ? inn.gMai : Y.gMai;
+    var overskudd = Math.max(0, inn.overskudd || 0);
+    var otp = Math.max(0, inn.otp || 0);
+    var maks = maksLonn(overskudd, otp, inn.sone || "1", gMai);
+    var pensjonTak = 7.1 * gSnitt(inn.year, gMai);
+    var onsket = Math.max(0, inn.lonn || 0);
+    var valgt = scenario(inn, onsket);
+    return {
+      year: String(inn.year) === "2026" ? 2026 : 2027,
+      overskudd: overskudd,
+      onsketLonn: onsket,
+      maksLonn: maks,
+      g6: 6 * gMai,
+      g71: pensjonTak,
+      valgt: valgt,
+      pensjon71: scenario(inn, Math.min(pensjonTak, maks)),
+      bareUtbytte: scenario(inn, 0),
+      bareLonn: scenario(inn, maks)
+    };
+  }
+
+  var api = {
+    YEARS: YEARS, ZONES: ZONES, gSnitt: gSnitt, lonnsskatt: lonnsskatt, marginalLonnsskatt: marginalLonnsskatt,
+    trinnskatt: function (s, y) { return trinnskatt(s, yearOf(y)); },
+    trygdeavgift: function (s, y) { return trygdeavgift(s, yearOf(y)); },
+    minstefradrag: function (s, y) { return minstefradrag(s, yearOf(y)); },
+    agaBelop: agaBelop, maksLonn: maksLonn, scenario: scenario, sammenlign: sammenlign
+  };
+  root.UtbytteLonn = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (typeof document === "undefined") return;
+
+  function parseNum(v) {
+    var s = String(v == null ? "" : v).replace(/\s|\u00a0/g, "").replace(",", ".");
+    if (s === "") return 0;
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function kr(n) {
+    if (!isFinite(n)) n = 0;
+    var r = Math.round(n * 100) / 100;
+    var helt = Math.abs(r - Math.round(r)) < 1e-9;
+    var s = helt ? String(Math.round(Math.abs(r))) : Math.abs(r).toFixed(2);
+    var p = s.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+    return (r < 0 ? "−" : "") + p.join(",") + " kr";
+  }
+  function pst(x, d) {
+    if (!isFinite(x)) x = 0;
+    return (x * 100).toLocaleString("nb-NO", { minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d }) + " %";
+  }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var sistAar = null;
+  var standardSatt = false;
+
+  function lesInn() {
+    var aar = $("aar").value === "2026" ? 2026 : 2027;
+    var feil = [];
+    var overskudd = parseNum($("overskudd").value);
+    var lonn = parseNum($("lonn").value);
+    var otpPst = parseNum($("otp").value);
+    var inngang = parseNum($("inngang").value);
+    var rente = parseNum($("skjermrente").value);
+    var g = parseNum($("grunnbelop").value);
+    if (isNaN(overskudd) || isNaN(lonn) || isNaN(otpPst) || isNaN(inngang) || isNaN(rente) || isNaN(g)) feil.push("Bruk bare tall i feltene.");
+    if (overskudd < 0 || lonn < 0 || inngang < 0) feil.push("Beløp kan ikke være negative.");
+    if (otpPst < 0 || otpPst > 100) feil.push("OTP må være mellom 0 og 100 %.");
+    if (rente < 0 || rente > 100) feil.push("Skjermingsrenten må være mellom 0 og 100 %.");
+    if (!(g > 0)) feil.push("Grunnbeløpet må være større enn 0.");
+    return {
+      feil: feil, aar: aar,
+      inn: { year: aar, overskudd: overskudd || 0, lonn: lonn || 0, sone: $("sone").value, otp: (otpPst || 0) / 100, inngang: inngang || 0, skjermrente: (rente || 0) / 100, gMai: g }
+    };
+  }
+
+  function rad(navn, fn, cols, klasse) {
+    return "<tr" + (klasse ? ' class="' + klasse + '"' : "") + '><th scope="row">' + navn + "</th>" + cols.map(function (c) { return '<td class="num">' + fn(c) + "</td>"; }).join("") + "</tr>";
+  }
+
+  function oppdater() {
+    var aar = $("aar").value === "2026" ? 2026 : 2027;
+    if (sistAar !== aar) {
+      $("grunnbelop").value = String(YEARS[aar].gMai);
+      sistAar = aar;
+    }
+    var L = lesInn();
+    var ut = $("ut-uvl");
+    var Y = YEARS[aar];
+    $("g-status").textContent = Y.gBekreftet
+      ? "2026: 136 549 kr fra 01.05.2026 (NAV). Pensjonsopptjening bruker gjennomsnittlig grunnbeløp, 134 419 kr for 2026."
+      : "2027: grunnbeløpet fastsettes i mai 2027 og er ikke bekreftet for 2027 ennå. 142 011 kr er et anslag (136 549 kr + 4,0 % anslått lønnsvekst). Du kan endre tallet.";
+    if (L.feil.length) {
+      ut.className = "result error";
+      ut.innerHTML = "<p>" + L.feil.map(esc).join(" ") + "</p>";
+      return;
+    }
+    ut.className = "result";
+    var inn = L.inn;
+    if (!standardSatt && $("lonn").value === "") {
+      var g0 = inn.gMai;
+      $("lonn").value = String(Math.round(7.1 * gSnitt(aar, g0)));
+      inn.lonn = Number($("lonn").value);
+    }
+    standardSatt = true;
+    var r = sammenlign(inn);
+    var v = r.valgt;
+
+    var glider = $("lonnGlider");
+    glider.max = String(Math.max(1000, Math.ceil(r.maksLonn / 1000) * 1000));
+    glider.value = String(Math.round(v.lonn));
+
+    $("g-hint").textContent = "6G (sykepenger): " + kr(r.g6) + ". 7,1G (pensjon, gjennomsnittlig grunnbeløp " + kr(r.g71 / 7.1) + "): " + kr(r.g71) + ". Maks bruttolønn innenfor overskuddet: " + kr(r.maksLonn) + ".";
+
+    var html = "";
+    if (v.begrenset) {
+      html += '<p class="warn" id="varsel-begrenset">Valgt bruttolønn ' + kr(r.onsketLonn) + " koster mer enn overskuddet når OTP og arbeidsgiveravgift er med. Lønnen er begrenset til maks " + kr(v.lonn) + ", som er overskuddet delt på kostnaden per lønnskrone.</p>";
+    }
+    if (r.overskudd === 0) html += '<p class="note" id="varsel-null">Overskuddet er 0 kr, så lønn, utbytte og skatt blir 0 kr.</p>';
+
+    var best = [["Din valgte miks", v], ["7,1G lønn + resten utbytte", r.pensjon71], ["100 % utbytte", r.bareUtbytte], ["100 % lønn", r.bareLonn]];
+    var hoyest = Math.max.apply(null, best.map(function (b) { return b[1].netto; }));
+
+    html += '<div class="kort">';
+    [["Din valgte miks", v], ["7,1G lønn + resten utbytte", r.pensjon71], ["100 % utbytte", r.bareUtbytte]].forEach(function (b, i) {
+      html += '<div class="card" id="kort-' + i + '"><h3>' + b[0] + '</h3><p class="netto">' + kr(b[1].netto) + '</p><p>Netto i hånda</p><p>Lønn ' + kr(b[1].lonn) + " · utbytte " + kr(b[1].utbytte) + "</p><p>Skatt og AGA " + kr(b[1].totalSkatt) + " (" + pst(b[1].effektiv) + ")</p></div>";
+    });
+    html += "</div>";
+
+    var cols = best.map(function (b) { return b[1]; });
+    html += '<div class="tablewrap"><table class="sammenlign" id="tabell-sammenlign"><caption>Sammenligning for ' + r.year + ", overskudd " + kr(r.overskudd) + "</caption><thead><tr><th scope=\"col\">Post</th>" + best.map(function (b) { return '<th scope="col" class="num">' + b[0] + "</th>"; }).join("") + "</tr></thead><tbody>";
+    html += rad("Bruttolønn", function (c) { return kr(c.lonn); }, cols);
+    html += rad("OTP-innskudd", function (c) { return kr(c.otp); }, cols);
+    html += rad("Arbeidsgiveravgift", function (c) { return kr(c.aga); }, cols);
+    html += rad("Selskapsskatt 22 %", function (c) { return kr(c.selskapsskatt); }, cols);
+    html += rad("Utbytte før skatt", function (c) { return kr(c.utbytte); }, cols);
+    html += rad("Skatt på lønn", function (c) { return kr(c.lonnsskatt.sum); }, cols);
+    html += rad("Utbytteskatt", function (c) { return kr(c.utbytteskatt); }, cols);
+    html += rad("Total skatt + AGA", function (c) { return kr(c.totalSkatt); }, cols, "sum");
+    html += rad("Effektiv skattesats", function (c) { return pst(c.effektiv); }, cols);
+    html += rad("Marginalskatt neste krone som lønn", function (c) { return pst(c.margLonn); }, cols);
+    html += rad("Marginalskatt neste krone som utbytte", function (c) { return pst(c.margUtbytte); }, cols);
+    html += rad("Pensjon folketrygden (18,1 % opptil 7,1G)", function (c) { return kr(c.pensjon); }, cols);
+    html += rad("Netto i hånda", function (c) { return '<span' + (Math.abs(c.netto - hoyest) < 0.005 ? ' class="beste"' : "") + ">" + kr(c.netto) + "</span>"; }, cols, "sum");
+    html += "</tbody></table></div>";
+
+    html += '<div class="miks" id="detalj-miks"><h3>Din valgte miks, detaljer</h3><dl>';
+    html += "<dt>Bruttolønn</dt><dd id=\"d-lonn\">" + kr(v.lonn) + "</dd>";
+    html += "<dt>Skatt på lønn (alminnelig inntekt, trygdeavgift, trinnskatt)</dt><dd id=\"d-lskatt\">" + kr(v.lonnsskatt.sum) + "</dd>";
+    html += "<dt>Herav trinnskatt</dt><dd>" + kr(v.lonnsskatt.trinnskatt) + "</dd>";
+    html += "<dt>Herav trygdeavgift</dt><dd>" + kr(v.lonnsskatt.trygdeavgift) + "</dd>";
+    html += "<dt>Skjermingsfradrag (ubrukt kan fremføres)</dt><dd id=\"d-skjerm\">" + kr(v.skjerming) + "</dd>";
+    html += "<dt>Utbytte etter skatt</dt><dd id=\"d-utbytte\">" + kr(v.nettoUtbytte) + "</dd>";
+    html += "<dt>Netto i hånda</dt><dd id=\"d-netto\">" + kr(v.netto) + "</dd>";
+    html += "<dt>Sykepengegrunnlag</dt><dd>" + (v.lonn >= r.g6 - 0.5 ? "6G nådd" : "Under 6G, mangler " + kr(r.g6 - v.lonn)) + "</dd>";
+    html += "</dl></div>";
+
+    var bedre = v.margLonn > v.margUtbytte + 1e-9 ? "utbytte" : (v.margUtbytte > v.margLonn + 1e-9 ? "lønn" : "likt");
+    html += '<p id="marginal-tekst">Marginalskatt på neste krone fra selskapet ved valgt lønn: <strong>' + pst(v.margLonn, 2) + "</strong> som lønn og <strong>" + pst(v.margUtbytte, 2) + "</strong> som utbytte. " + (bedre === "likt" ? "Lønn og utbytte gir omtrent likt." : "Neste krone gir mest netto som " + bedre + ".") + " Marginalskatt på lønn inkluderer arbeidsgiveravgift, OTP, trinnskatt, trygdeavgift og skatt på alminnelig inntekt.</p>";
+    html += '<p class="note">Høyeste netto i hånda i tabellen er uthevet. Pensjonsopptjening og OTP kommer i tillegg til kontant netto. Anslag og forutsetninger står under «Satser, regler og kilder».</p>';
+    ut.innerHTML = html;
+  }
+
+  function settLonn(n) {
+    $("lonn").value = String(Math.round(n));
+    standardSatt = true;
+    oppdater();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = $("form-uvl");
+    form.addEventListener("submit", function (e) { e.preventDefault(); oppdater(); });
+    form.addEventListener("input", function (e) {
+      if (e.target && e.target.id === "lonnGlider") { $("lonn").value = e.target.value; standardSatt = true; }
+      if (e.target && e.target.id === "lonn") standardSatt = true;
+      oppdater();
+    });
+    form.addEventListener("change", oppdater);
+    var knapper = document.querySelectorAll(".eksempler button[data-valg]");
+    Array.prototype.forEach.call(knapper, function (b) {
+      b.addEventListener("click", function () {
+        var L = lesInn();
+        if (L.feil.length) { oppdater(); return; }
+        var r = sammenlign(L.inn);
+        var valg = b.getAttribute("data-valg");
+        if (valg === "null") settLonn(0);
+        else if (valg === "6g") settLonn(r.g6);
+        else if (valg === "71g") settLonn(r.g71);
+        else settLonn(r.maksLonn);
+        Array.prototype.forEach.call(knapper, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      });
+    });
+    oppdater();
+  });
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+</body>
+</html>

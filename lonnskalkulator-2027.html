@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lønnskalkulator 2027: brutto til netto lønn, skatt og marginalskatt | ROSÅSEN AS</title>
+<meta name="description" content="Gratis lønnskalkulator for 2027: regn ut netto lønn fra brutto med minstefradrag, personfradrag, trinnskatt i alle fem trinn, trygdeavgift og fradrag for gjeldsrenter og fagforening. Viser netto per år og måned, effektiv skatt og marginalskatt.">
+<link rel="canonical" href="https://rosaasen.github.io/lonnskalkulator-2027.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Lønnskalkulator 2027: brutto til netto lønn">
+<meta property="og:description" content="Gratis lønnskalkulator for 2027: regn ut netto lønn fra brutto med minstefradrag, personfradrag, trinnskatt i alle fem trinn, trygdeavgift og fradrag for gjeldsrenter og fagforening. Viser netto per år og måned, effektiv skatt og marginalskatt.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/lonnskalkulator-2027.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lønnskalkulator 2027: brutto til netto lønn">
+<meta name="twitter:description" content="Gratis lønnskalkulator for 2027: regn ut netto lønn fra brutto med minstefradrag, personfradrag, trinnskatt i alle fem trinn, trygdeavgift og fradrag for gjeldsrenter og fagforening. Viser netto per år og måned, effektiv skatt og marginalskatt.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Lønnskalkulator 2027: brutto til netto lønn",
+  "url": "https://rosaasen.github.io/lonnskalkulator-2027.html",
+  "description": "Gratis lønnskalkulator for 2027: regn ut netto lønn fra brutto med minstefradrag, personfradrag, trinnskatt i alle fem trinn, trygdeavgift og fradrag for gjeldsrenter og fagforening. Viser netto per år og måned, effektiv skatt og marginalskatt.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb-NO",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="faktura.html">Faktura</a>
+      <a href="skattekort-2027.html">Skattekort 2027</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Lønn og skatt 2027</p>
+    <h1>Lønnskalkulator 2027: brutto til netto</h1>
+    <p class="lead">Regn ut hvor mye du sitter igjen med av lønnen i 2027, med minstefradrag, personfradrag, trygdeavgift og trinnskatt. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Legg inn brutto årslønn og eventuelle fradrag. Kalkulatoren viser netto lønn, samlet skatt, effektiv skatteprosent og marginalskatten på neste krone.</p>
+    <form id="form-lonn" novalidate>
+      <label for="salary">Brutto lønn per år (kr)</label>
+      <input type="text" inputmode="decimal" id="salary" name="salary" value="600000">
+      <p class="hint">Hurtigvalg:</p>
+      <p class="cta-row" id="hurtigvalg">
+        <button type="button" class="btn secondary" data-lonn="450000">450 000</button>
+        <button type="button" class="btn secondary" data-lonn="600000">600 000</button>
+        <button type="button" class="btn secondary" data-lonn="750000">750 000</button>
+        <button type="button" class="btn secondary" data-lonn="1000000">1 000 000</button>
+      </p>
+      <div class="row">
+        <div><label for="interest">Gjeldsrenter per år (kr)</label><input type="text" inputmode="decimal" id="interest" name="interest" value="0"></div>
+        <div><label for="union">Fagforeningskontingent per år (kr)</label><input type="text" inputmode="decimal" id="union" name="union" value="0"></div>
+      </div>
+      <p class="hint">Fagforeningskontingent gir fradrag med inntil 8 950 kr i 2027. Gjeldsrenter trekkes fra alminnelig inntekt.</p>
+      <label for="other">Andre fradrag, for eksempel reisefradrag (kr)</label>
+      <input type="text" inputmode="decimal" id="other" name="other" value="0">
+      <p class="hint">Reisefradrag: legg inn netto reisefradrag etter bunnfradraget på 12 000 kr. <a href="reisefradrag.html">Regn ut reisefradraget her</a>.</p>
+      <label for="zone">Skattesone</label>
+      <select id="zone" name="zone">
+        <option value="ordinaer">Ordinær sone (22 % på alminnelig inntekt)</option>
+        <option value="tiltak">Tiltakssonen Finnmark og Nord-Troms (18,5 % + Finnmarksfradrag 45 000 kr)</option>
+      </select>
+      <button type="submit">Beregn netto lønn</button>
+    </form>
+    <div id="ut-lonn" class="result" role="status" aria-live="polite" hidden></div>
+    <details class="sources">
+      <summary>Satser og kilder 2027</summary>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">Sats</th><th scope="col">2027</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Skatt på alminnelig inntekt</th><td>22 %</td></tr>
+          <tr><th scope="row">Skatt på alminnelig inntekt i tiltakssonen</th><td>18,5 %</td></tr>
+          <tr><th scope="row">Finnmarksfradrag (særskilt fradrag)</th><td>45 000 kr</td></tr>
+          <tr><th scope="row">Personfradrag</th><td>121 155 kr</td></tr>
+          <tr><th scope="row">Minstefradrag i lønn</th><td>46 %, maks 99 550 kr</td></tr>
+          <tr><th scope="row">Trygdeavgift av lønn</th><td>7,5 %</td></tr>
+          <tr><th scope="row">Nedre grense for trygdeavgift</th><td>99 650 kr</td></tr>
+          <tr><th scope="row">Opptrapping av trygdeavgift over nedre grense</th><td>25 %</td></tr>
+          <tr><th scope="row">Trinnskatt trinn 1</th><td>1,7 % fra 235 150 kr</td></tr>
+          <tr><th scope="row">Trinnskatt trinn 2</th><td>4,0 % fra 331 050 kr</td></tr>
+          <tr><th scope="row">Trinnskatt trinn 3</th><td>13,7 % fra 754 050 kr</td></tr>
+          <tr><th scope="row">Trinnskatt trinn 4</th><td>16,9 % fra 1 019 300 kr</td></tr>
+          <tr><th scope="row">Trinnskatt trinn 5</th><td>17,9 % fra 1 525 900 kr</td></tr>
+          <tr><th scope="row">Maks fradrag for fagforeningskontingent</th><td>8 950 kr</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Kilder: Finansdepartementet, «Skattesatser 2027» (regjeringen.no, publisert 08.12.2026), og Skatteetaten, satser for trinnskatt, trygdeavgift, minstefradrag og personfradrag. Kontrollert 25.12.2026. Stortinget ferdigbehandlet budsjettinnstillingene 18.12.2026.</p>
+      <p class="note">Trygdeavgift: ingen avgift når lønnen er høyst 99 650 kr. Over grensen er avgiften det laveste av 7,5 % av lønnen og 25 % av lønnen over 99 650 kr.</p>
+      <p class="note">Trinnskatt: satsene gjelder bare inntekten innenfor hvert trinn. Den særskilte, lavere satsen på trinn 3 i tiltakssonen ble avviklet fra inntektsåret 2024, så trinnskatten er lik i hele landet.</p>
+      <p class="note">Forutsetninger: bare lønnsinntekt, ingen pensjonsinntekt, ingen formuesskatt og ingen skattefradrag som BSU. Netto per måned er årslønn etter skatt delt på 12, ikke utbetalingen i en enkelt måned med feriepenger eller halvt skattetrekk. Beregningen er veiledende og ikke et bindende svar fra Skatteetaten.</p>
+    </details>
+  </section>
+
+  <section class="cta-blokk" aria-labelledby="h-cta">
+    <h2 id="h-cta">Regneark for lønn, skatt og økonomi</h2>
+    <p>Ferdige Excel-pakker fra ROSÅSEN AS.</p>
+    <p class="cta-row">
+      <a class="btn" id="cta-lonn" href="https://buy.stripe.com/bJebJ04JgeHb0dT5OU77O07" rel="noopener">Kjøp Lønn, Skatt &amp; Skattekort 2027 (199 kr)</a>
+      <a class="btn secondary" id="cta-privat" href="https://buy.stripe.com/dRm9AS3Fc2Yt7Gldhm77O00" rel="noopener">Kjøp Privatøkonomi og Boliglån 2027 (299 kr)</a>
+    </p>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+      <li><a href="faktura.html">Fakturagenerator med KID</a></li>
+      <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+      <li><a href="reisefradrag.html">Reisefradrag</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+<script>
+/* Lønnskalkulator 2027. Satser fra rates-2027.json (norsk-skatt-2026). Ingen nettverkskall. */
+(function () {
+  "use strict";
+  var R = {
+    alm: 0.22,
+    almTiltak: 0.185,
+    finnmark: 45000,
+    personfradrag: 121155,
+    minstSats: 0.46,
+    minstMaks: 99550,
+    trygdSats: 0.075,
+    trygdGrense: 99650,
+    trygdOpptrapping: 0.25,
+    fagforeningMaks: 8950,
+    trinn: [
+      { fra: 235150, sats: 0.017 },
+      { fra: 331050, sats: 0.04 },
+      { fra: 754050, sats: 0.137 },
+      { fra: 1019300, sats: 0.169 },
+      { fra: 1525900, sats: 0.179 }
+    ]
+  };
+  var kr = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var pct = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var pctSats = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1 });
+  function fmtKr(x) { return kr.format(x) + " kr"; }
+  function fmtPct(x) { return pct.format(x) + " %"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /** Tomt felt = 0. Ugyldig tekst = 0 med merknad. Negativt tall = 0 med merknad. */
+  function readNum(v, label, notes) {
+    if (v === null || v === undefined) return 0;
+    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    if (s === "") return 0;
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) { notes.push(label + ": «" + String(v).trim() + "» er ikke et tall og er regnet som 0."); return 0; }
+    var n = Number(s);
+    if (!isFinite(n)) { notes.push(label + ": tallet er for stort og er regnet som 0."); return 0; }
+    if (n < 0) { notes.push(label + ": negative tall er regnet som 0."); return 0; }
+    return n;
+  }
+
+  function trinnDetaljer(lonn) {
+    var ut = [];
+    for (var i = 0; i < R.trinn.length; i++) {
+      var lo = R.trinn[i].fra;
+      var hi = i + 1 < R.trinn.length ? R.trinn[i + 1].fra : Infinity;
+      var grunnlag = Math.max(0, Math.min(lonn, hi) - lo);
+      ut.push({ trinn: i + 1, fra: lo, sats: R.trinn[i].sats, grunnlag: grunnlag, skatt: grunnlag * R.trinn[i].sats });
+    }
+    return ut;
+  }
+
+  function trygdeavgift(lonn) {
+    if (lonn <= R.trygdGrense) return 0;
+    return Math.min(lonn * R.trygdSats, (lonn - R.trygdGrense) * R.trygdOpptrapping);
+  }
+
+  /** Skatt for gitt lønn og faste fradrag. */
+  function skatt(lonn, fradrag, tiltak) {
+    var minst = Math.min(lonn * R.minstSats, R.minstMaks);
+    var saerskilt = tiltak ? R.finnmark : 0;
+    var grunnlag = lonn - minst - R.personfradrag - saerskilt - fradrag;
+    var alm = Math.max(0, grunnlag);
+    var sats = tiltak ? R.almTiltak : R.alm;
+    var skattAlm = alm * sats;
+    var td = trinnDetaljer(lonn);
+    var trinn = 0;
+    for (var i = 0; i < td.length; i++) trinn += td[i].skatt;
+    var trygd = trygdeavgift(lonn);
+    return {
+      minstefradrag: minst, personfradrag: R.personfradrag, saerskiltFradrag: saerskilt,
+      alminneligInntekt: alm, satsAlminneligInntekt: sats, skattAlminneligInntekt: skattAlm,
+      trinnDetaljer: td, trinnskatt: trinn, trygdeavgift: trygd,
+      totalSkatt: skattAlm + trinn + trygd
+    };
+  }
+
+  function beregn(inp) {
+    var notes = [];
+    var lonn = readNum(inp.salary, "Brutto lønn", notes);
+    var renter = readNum(inp.interest, "Gjeldsrenter", notes);
+    var fagInn = readNum(inp.union, "Fagforeningskontingent", notes);
+    var andre = readNum(inp.other, "Andre fradrag", notes);
+    var tiltak = inp.zone === "tiltak";
+    var fag = Math.min(fagInn, R.fagforeningMaks);
+    if (fagInn > R.fagforeningMaks) notes.push("Fagforeningskontingent: fradraget er begrenset til 8 950 kr i 2027.");
+    var fradrag = renter + fag + andre;
+    var s = skatt(lonn, fradrag, tiltak);
+    var marginal = (skatt(lonn + 1, fradrag, tiltak).totalSkatt - s.totalSkatt) * 100;
+    if (s.alminneligInntekt === 0 && lonn > 0) notes.push("Fradragene er større enn inntekten etter minstefradrag og personfradrag. Alminnelig inntekt er satt til 0 kr.");
+    return {
+      lonn: lonn, renter: renter, fagforeningInnbetalt: fagInn, fagforening: fag, andre: andre, fradrag: fradrag,
+      tiltakssone: tiltak,
+      minstefradrag: s.minstefradrag, personfradrag: s.personfradrag, saerskiltFradrag: s.saerskiltFradrag,
+      alminneligInntekt: s.alminneligInntekt, satsAlminneligInntekt: s.satsAlminneligInntekt,
+      skattAlminneligInntekt: s.skattAlminneligInntekt,
+      trinnDetaljer: s.trinnDetaljer, trinnskatt: s.trinnskatt, trygdeavgift: s.trygdeavgift,
+      totalSkatt: s.totalSkatt, skattMnd: s.totalSkatt / 12,
+      netto: lonn - s.totalSkatt, nettoMnd: (lonn - s.totalSkatt) / 12,
+      effektiv: lonn === 0 ? 0 : s.totalSkatt / lonn * 100,
+      marginal: marginal,
+      notes: notes
+    };
+  }
+
+  function dd(id, value, raw) {
+    return '<dd id="' + id + '" data-value="' + raw + '">' + value + "</dd>";
+  }
+  function rowKr(label, id, x) { return "<dt>" + esc(label) + "</dt>" + dd(id, fmtKr(x), x); }
+
+  function render(r) {
+    var h = '<p class="big">Netto lønn 2027: <span id="r-netto-topp" data-value="' + r.netto + '">' + fmtKr(r.netto) + "</span> per år</p><dl>";
+    h += rowKr("Brutto lønn per år", "r-brutto", r.lonn);
+    h += rowKr("Minstefradrag", "r-minst", r.minstefradrag);
+    h += rowKr("Personfradrag", "r-person", r.personfradrag);
+    if (r.tiltakssone) h += rowKr("Finnmarksfradrag", "r-finnmark", r.saerskiltFradrag);
+    h += rowKr("Gjeldsrenter", "r-renter", r.renter);
+    h += rowKr("Fagforeningskontingent (fradrag)", "r-fag", r.fagforening);
+    h += rowKr("Andre fradrag", "r-andre", r.andre);
+    h += rowKr("Alminnelig inntekt", "r-alm", r.alminneligInntekt);
+    h += "<dt>Skatt på alminnelig inntekt (" + pctSats.format(r.satsAlminneligInntekt * 100) + " %)</dt>" + dd("r-skatt-alm", fmtKr(r.skattAlminneligInntekt), r.skattAlminneligInntekt);
+    h += rowKr("Trygdeavgift", "r-trygd", r.trygdeavgift);
+    h += rowKr("Trinnskatt samlet", "r-trinn", r.trinnskatt);
+    h += "</dl>";
+    h += '<div class="tablewrap"><table id="trinn-tabell"><caption>Trinnskatt per trinn</caption><thead><tr><th scope="col">Trinn</th><th scope="col">Sats</th><th scope="col">Grunnlag</th><th scope="col">Skatt</th></tr></thead><tbody>';
+    for (var i = 0; i < r.trinnDetaljer.length; i++) {
+      var t = r.trinnDetaljer[i];
+      h += '<tr><th scope="row">Trinn ' + t.trinn + " (fra " + kr.format(t.fra).replace(",00", "") + ' kr)</th><td>' + pctSats.format(t.sats * 100) + ' %</td><td id="r-trinn' + t.trinn + '-grunnlag" data-value="' + t.grunnlag + '">' + fmtKr(t.grunnlag) + '</td><td id="r-trinn' + t.trinn + '" data-value="' + t.skatt + '">' + fmtKr(t.skatt) + "</td></tr>";
+    }
+    h += "</tbody></table></div><dl>";
+    h += rowKr("Samlet skatt per år", "r-skatt", r.totalSkatt);
+    h += rowKr("Samlet skatt per måned (/12)", "r-skatt-mnd", r.skattMnd);
+    h += rowKr("Netto lønn per år", "r-netto", r.netto);
+    h += rowKr("Netto lønn per måned (/12)", "r-netto-mnd", r.nettoMnd);
+    h += "<dt>Effektiv skatteprosent</dt>" + dd("r-effektiv", fmtPct(r.effektiv), r.effektiv);
+    h += "<dt>Marginalskatt på neste krone</dt>" + dd("r-marginal", fmtPct(r.marginal), r.marginal);
+    h += "</dl>";
+    h += '<p class="note">Marginalskatten er regnet som forskjellen i samlet skatt når lønnen øker med 1 kr, og fanger minstefradrag, opptrapping av trygdeavgift og trinnskatt.</p>';
+    for (var j = 0; j < r.notes.length; j++) h += '<p class="note">' + esc(r.notes[j]) + "</p>";
+    return h;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("form-lonn");
+    var out = document.getElementById("ut-lonn");
+    function run() {
+      var f = form.elements;
+      var r = beregn({ salary: f.salary.value, interest: f.interest.value, union: f.union.value, other: f.other.value, zone: f.zone.value });
+      out.className = "result";
+      out.innerHTML = render(r);
+      out.hidden = false;
+    }
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
+    form.addEventListener("input", run);
+    form.addEventListener("change", run);
+    var btns = document.querySelectorAll("#hurtigvalg button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        document.getElementById("salary").value = this.getAttribute("data-lonn");
+        run();
+      });
+    }
+    run();
+  });
+  window.Lonnskalkulator = { beregn: beregn };
+})();
+</script>
+</body>
+</html>
