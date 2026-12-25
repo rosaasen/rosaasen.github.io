@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gratis kalkulatorer: reklamasjonsfrist, flyforsinkelse EU261 og ENK vs. AS | ROSÅSEN AS</title>
+<meta name="description" content="Gratis norske kalkulatorer fra ROSÅSEN AS: sjekk reklamasjonsfristen etter forbrukerkjøpsloven, flykompensasjon på 250, 400 eller 600 euro etter EU 261/2004, og ENK mot AS med satser for 2026 og 2027.">
+<link rel="canonical" href="https://zsavix.github.io/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Gratis kalkulatorer: reklamasjonsfrist, flyforsinkelse og ENK vs. AS">
+<meta property="og:description" content="Tre gratis verktøy fra ROSÅSEN AS: reklamasjonsfrist, flykompensasjon etter EU 261/2004 og ENK mot AS for 2026 og 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zsavix.github.io/">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gratis kalkulatorer fra ROSÅSEN AS">
+<meta name="twitter:description" content="Reklamasjonsfrist, flykompensasjon etter EU 261/2004 og ENK mot AS for 2026 og 2027.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://zsavix.github.io/#website",
+      "url": "https://zsavix.github.io/",
+      "name": "ROSÅSEN AS – gratis kalkulatorer",
+      "inLanguage": "nb-NO",
+      "publisher": { "@id": "https://zsavix.github.io/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://zsavix.github.io/#org",
+      "name": "ROSÅSEN AS",
+      "url": "https://zsavix.github.io/",
+      "taxID": "938915741",
+      "address": { "@type": "PostalAddress", "addressLocality": "Vennesla", "addressCountry": "NO" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Hovedmeny">
+      <a href="#reklamasjon">Reklamasjon</a>
+      <a href="#fly">Fly</a>
+      <a href="#selskapsform">ENK vs. AS</a>
+      <a href="#produkter">Produkter</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <section class="hero">
+    <p class="kicker">Gratis verktøy</p>
+    <h1>Regn ut frister, flykompensasjon og selskapsform</h1>
+    <p class="lead">Tre enkle kalkulatorer som kjører i nettleseren din. Ingenting du skriver inn blir sendt eller lagret.</p>
+  </section>
+
+  <section id="reklamasjon" class="tool" aria-labelledby="h-rek">
+    <h2 id="h-rek">1. Reklamasjonsfrist</h2>
+    <p>Etter forbrukerkjøpsloven § 27 må du reklamere innen rimelig tid, og aldri kortere enn to måneder etter at du oppdaget mangelen. Den absolutte fristen er to år etter levering, eller fem år hvis tingen ved vanlig bruk er ment å vare vesentlig lenger.</p>
+    <form id="form-reklamasjon" novalidate>
+      <label for="varetype">Hva slags vare?</label>
+      <select id="varetype" name="varetype">
+        <option value="2">2 år – mobil, elektronikk, klær, mindre utstyr</option>
+        <option value="5">5 år – hvitevarer, møbler, verktøy, bil og andre varer ment å vare vesentlig lenger</option>
+      </select>
+      <label for="levert">Kjøps- eller overtakelsesdato</label>
+      <input type="date" id="levert" name="levert" required>
+      <label for="oppdaget">Dato feilen ble oppdaget (valgfritt)</label>
+      <input type="date" id="oppdaget" name="oppdaget">
+      <button type="submit">Beregn frist</button>
+    </form>
+    <div id="ut-reklamasjon" class="result" role="status" aria-live="polite" hidden></div>
+  </section>
+
+  <section id="fly" class="tool" aria-labelledby="h-fly">
+    <h2 id="h-fly">2. Flyforsinkelse og kansellering (EU 261/2004)</h2>
+    <p>Standardkompensasjonen er 250, 400 eller 600 euro per passasjer, avhengig av strekningen. Ved forsinkelse kreves normalt minst 3 timers forsinkelse ved ankomst.</p>
+    <form id="form-fly" novalidate>
+      <label for="hendelse">Hva skjedde?</label>
+      <select id="hendelse" name="hendelse">
+        <option value="forsinkelse">Flyet var forsinket</option>
+        <option value="kansellering">Flyet ble kansellert</option>
+      </select>
+      <label for="avstand">Flyavstand</label>
+      <select id="avstand" name="avstand">
+        <option value="a">1 500 km eller mindre (250 EUR)</option>
+        <option value="b">1 500–3 500 km, eller innenfor EØS over 1 500 km (400 EUR)</option>
+        <option value="c">Over 3 500 km utenfor EØS (600 EUR)</option>
+      </select>
+      <div id="felt-forsinkelse">
+        <fieldset>
+          <legend>Forsinkelse ved ankomst</legend>
+          <div class="row">
+            <div><label for="timer">Timer</label><input type="number" id="timer" name="timer" min="0" max="200" step="1" value="0" inputmode="numeric"></div>
+            <div><label for="minutter">Minutter</label><input type="number" id="minutter" name="minutter" min="0" max="59" step="1" value="0" inputmode="numeric"></div>
+          </div>
+        </fieldset>
+      </div>
+      <div id="felt-kansellering" hidden>
+        <label for="varsel">Når ble du varslet?</label>
+        <select id="varsel" name="varsel">
+          <option value="lt7">Mindre enn 7 dager før avgang</option>
+          <option value="7to13">7–13 dager før avgang</option>
+          <option value="ge14">14 dager eller mer før avgang</option>
+        </select>
+        <label class="check"><input type="checkbox" id="omrutet" name="omrutet"> Jeg ble omrutet med et annet fly</label>
+        <div id="felt-omruting" hidden>
+          <label for="tidligere">Hvor mange minutter tidligere enn planlagt avgang gikk omrutingsflyet? (0 hvis samtidig eller senere)</label>
+          <input type="number" id="tidligere" name="tidligere" min="0" max="20000" step="1" inputmode="numeric">
+          <label for="omrutingAnkomst">Hvor mange minutter etter opprinnelig planlagt ankomst kom du fram?</label>
+          <input type="number" id="omrutingAnkomst" name="omrutingAnkomst" min="0" max="20000" step="1" inputmode="numeric">
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="ekstraordinaer" name="ekstraordinaer"> Flyselskapet har vist til ekstraordinære omstendigheter (for eksempel stengt luftrom eller ekstremvær)</label>
+      <button type="submit">Sjekk kompensasjon</button>
+    </form>
+    <div id="ut-fly" class="result" role="status" aria-live="polite" hidden></div>
+  </section>
+
+  <section id="selskapsform" class="tool" aria-labelledby="h-sel">
+    <h2 id="h-sel">3. ENK vs. AS – hurtigsjekk 2026/2027</h2>
+    <p>Sammenlign skatt, sykepenger og ansvar for enkeltpersonforetak og aksjeselskap med vedtatte satser for 2026 og 2027.</p>
+    <form id="form-selskapsform" novalidate>
+      <label for="aar">Inntektsår</label>
+      <select id="aar" name="aar">
+        <option value="2027">2027</option>
+        <option value="2026">2026</option>
+      </select>
+      <label for="overskudd">Forventet årsoverskudd før lønn og skatt (kr)</label>
+      <input type="number" id="overskudd" name="overskudd" min="0" step="1000" inputmode="numeric" required>
+      <label for="uttak">Hvor mye vil du ta ut til privat forbruk (kr etter skatt)?</label>
+      <input type="number" id="uttak" name="uttak" min="0" step="1000" inputmode="numeric" required>
+      <label class="check"><input type="checkbox" id="risiko" name="risiko"> Høy økonomisk risiko eller ansatte</label>
+      <label class="check"><input type="checkbox" id="sykepenger" name="sykepenger"> Sykepenger fra dag 1 er viktig for meg</label>
+      <button type="submit">Sammenlign</button>
+    </form>
+    <div id="ut-selskapsform" class="result" role="status" aria-live="polite" hidden></div>
+    <details class="sources">
+      <summary>Satser og kilder</summary>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">Sats</th><th scope="col">2026</th><th scope="col">2027</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Selskapsskatt og alminnelig inntekt</th><td>22 %</td><td>22 %</td></tr>
+          <tr><th scope="row">Utbytteskatt (oppjustering 1,72)</th><td>37,84 %</td><td>37,84 %</td></tr>
+          <tr><th scope="row">Personfradrag</th><td>114 540 kr</td><td>121 155 kr</td></tr>
+          <tr><th scope="row">Minstefradrag lønn</th><td>46 %, maks 95 700 kr</td><td>46 %, maks 99 550 kr</td></tr>
+          <tr><th scope="row">Trygdeavgift lønn / næring</th><td>7,6 % / 10,8 %</td><td>7,5 % / 10,7 %</td></tr>
+          <tr><th scope="row">Arbeidsgiveravgift sone I</th><td>14,1 %</td><td>14,1 %</td></tr>
+          <tr><th scope="row">Trinnskatt trinn 1–5</th><td>1,7 / 4,0 / 13,7 / 16,8 / 17,8 %</td><td>1,7 / 4,0 / 13,7 / 16,9 / 17,9 %</td></tr>
+          <tr><th scope="row">Minstekrav aksjekapital</th><td>30 000 kr</td><td>30 000 kr</td></tr>
+          <tr><th scope="row">Grense for mva-registrering</th><td>50 000 kr</td><td>50 000 kr</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Skattesatser: Skattepakken 2026/2027 fra ROSÅSEN AS, kontrollert mot regjeringen.no og skatteetaten.no 24.12.2026. Sykepenger: Nav (selvstendig næringsdrivende 80 % fra 17. dag; ansatte 100 %, arbeidsgiver betaler de første 16 dagene). Aksjekapital: aksjeloven, 30 000 kr.</p>
+    </details>
+  </section>
+
+  <section id="produkter" aria-labelledby="h-prod">
+    <h2 id="h-prod">Produkter fra ROSÅSEN AS</h2>
+    <div class="cards">
+      <article class="card"><h3>Teoriprøven</h3><p>Øving til teoriprøven klasse B.</p><a href="https://teoriproven-b.apps.grok.bot">Åpne Teoriprøven</a></article>
+      <article class="card"><h3>Klagehjelpen</h3><p>Lag ferdig klage- eller reklamasjonsbrev, blant annet for fly og mangler.</p><a href="https://klagehjelpen.apps.grok.bot">Åpne Klagehjelpen</a></article>
+      <article class="card"><h3>Årsoppgjør- og Skattepakke 2026/2027</h3><p>Excel-kalkulatorer for ENK og små AS.</p><a href="https://rosaasen.gumroad.com/l/dtcuek">Se Skattepakken</a></article>
+      <article class="card"><h3>ByggKalk v1</h3><p>Kalkyleverktøy for byggeoppdrag.</p><a href="https://rosaasen.gumroad.com/l/qrwvlp">Se ByggKalk</a></article>
+      <article class="card"><h3>Privatøkonomi og Boliglån 2027</h3><p>Regneark for budsjett og boliglån.</p><a href="https://rosaasen.gumroad.com/l/yvezni">Se Privatøkonomi og Boliglån</a></article>
+    </div>
+  </section>
+
+  <section id="om" aria-labelledby="h-om">
+    <h2 id="h-om">Om ROSÅSEN AS</h2>
+    <p>ROSÅSEN AS holder til i Vennesla og lager digitale verktøy, maler og kalkulatorer. Kalkulatorene på denne siden er veiledende og erstatter ikke råd fra Forbrukerrådet, Luftfartstilsynet, regnskapsfører eller Skatteetaten.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
