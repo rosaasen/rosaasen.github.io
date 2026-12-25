@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppsigelsestid-kalkulator: oppsigelsestid og prøvetid etter arbeidsmiljøloven | ROSÅSEN AS</title>
+<meta name="description" content="Gratis kalkulator for oppsigelsestid etter arbeidsmiljøloven § 15-3: 1–6 måneder etter ansiennitet og alder, 14 dager i prøvetid, og eksakt siste arbeidsdag.">
+<link rel="canonical" href="https://rosaasen.github.io/oppsigelsestid.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Oppsigelsestid- og prøvetidskalkulator">
+<meta property="og:description" content="Gratis kalkulator for oppsigelsestid etter arbeidsmiljøloven § 15-3: 1–6 måneder etter ansiennitet og alder, 14 dager i prøvetid, og eksakt siste arbeidsdag.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/oppsigelsestid.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Oppsigelsestid- og prøvetidskalkulator">
+<meta name="twitter:description" content="Gratis kalkulator for oppsigelsestid etter arbeidsmiljøloven § 15-3: 1–6 måneder etter ansiennitet og alder, 14 dager i prøvetid, og eksakt siste arbeidsdag.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Oppsigelsestid- og prøvetidskalkulator",
+  "url": "https://rosaasen.github.io/oppsigelsestid.html",
+  "description": "Gratis kalkulator for oppsigelsestid etter arbeidsmiljøloven § 15-3: 1–6 måneder etter ansiennitet og alder, 14 dager i prøvetid, og eksakt siste arbeidsdag.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb-NO",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html" aria-current="page">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Arbeidsmiljøloven § 15-3</p>
+    <h1>Oppsigelsestid og prøvetid</h1>
+    <p class="lead">Finn lengden på oppsigelsestiden, når den starter og eksakt siste arbeidsdag. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Oppsigelsestiden etter arbeidsmiljøloven § 15-3 avhenger av ansiennitet, og ved arbeidsgivers oppsigelse også av alder når ansienniteten er minst 10 år. I prøvetiden er fristen 14 dager fra dato til dato.</p>
+    <form id="form-oppsigelse" novalidate>
+      <label for="who">Hvem sier opp?</label>
+      <select id="who" name="who">
+        <option value="arbeidstaker">Arbeidstakeren sier opp selv</option>
+        <option value="arbeidsgiver">Arbeidsgiver sier opp</option>
+      </select>
+      <label for="received">Dato oppsigelsen ble mottatt</label>
+      <input type="date" id="received" name="received" value="2026-12-15">
+      <div class="row">
+        <div><label for="employedFrom">Ansatt fra</label><input type="date" id="employedFrom" name="employedFrom" value="2020-01-01"></div>
+        <div><label for="birthDate">Fødselsdato</label><input type="date" id="birthDate" name="birthDate" value="1985-01-01"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="probation" name="probation"> Oppsigelsen skjer i avtalt prøvetid</label>
+      <label for="agreedMonths">Avtalt oppsigelsestid i arbeidsavtalen (måneder, valgfritt)</label>
+      <input type="text" inputmode="numeric" id="agreedMonths" name="agreedMonths" value="">
+      <p class="hint">Den lengste av lovbestemt og avtalt oppsigelsestid brukes. Gjelder ikke prøvetid.</p>
+      <button type="submit">Beregn oppsigelsestid</button>
+    </form>
+    <div id="ut-oppsigelse" class="result" role="status" aria-live="polite" hidden></div>
+    <details class="sources">
+      <summary>Regler og kilder</summary>
+      <div class="tablewrap"><table>
+        <caption>Arbeidsmiljøloven § 15-3</caption>
+        <thead><tr><th scope="col">Situasjon</th><th scope="col">Oppsigelsestid</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Under 5 års ansiennitet</th><td>1 måned</td></tr>
+          <tr><th scope="row">Minst 5 år, under 10 år</th><td>2 måneder</td></tr>
+          <tr><th scope="row">Minst 10 år</th><td>3 måneder</td></tr>
+          <tr><th scope="row">Minst 10 år, arbeidsgiver sier opp, fylt 50 / 55 / 60 år</th><td>4 / 5 / 6 måneder</td></tr>
+          <tr><th scope="row">Minst 10 år, arbeidstaker sier opp selv, fylt 50 år eller mer</th><td>3 måneder</td></tr>
+          <tr><th scope="row">Prøvetid</th><td>14 dager fra dato til dato</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Utenom prøvetid løper oppsigelsestiden fra og med den første dagen i måneden etter at oppsigelsen ble mottatt (§ 15-3 (4)). Siste arbeidsdag er siste dag i den siste måneden. Tariffavtale eller arbeidsavtale kan gi andre frister. Resultatet er veiledende.</p>
+    </details>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+<script src="calculators.js" defer></script>
+<script src="calc-ui.js" defer></script>
+<script src="oppsigelsestid.js" defer></script>
+</body>
+</html>

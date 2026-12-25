@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feriepengekalkulator 2026/2027: feriepenger, ferietrekk og juni-lønn | ROSÅSEN AS</title>
+<meta name="description" content="Gratis feriepengekalkulator for 2026 og 2027: 10,2 % eller 12 %, tillegg på 2,3 % over 60 år med 6G-tak, ferietrekk på 25/26 eller 30/26 og hva som utbetales i juni.">
+<link rel="canonical" href="https://rosaasen.github.io/feriepenger.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Feriepengekalkulator 2026/2027">
+<meta property="og:description" content="Gratis feriepengekalkulator for 2026 og 2027: 10,2 % eller 12 %, tillegg på 2,3 % over 60 år med 6G-tak, ferietrekk på 25/26 eller 30/26 og hva som utbetales i juni.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/feriepenger.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Feriepengekalkulator 2026/2027">
+<meta name="twitter:description" content="Gratis feriepengekalkulator for 2026 og 2027: 10,2 % eller 12 %, tillegg på 2,3 % over 60 år med 6G-tak, ferietrekk på 25/26 eller 30/26 og hva som utbetales i juni.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Feriepenger- og juni-trekkalkulator 2026/2027",
+  "url": "https://rosaasen.github.io/feriepenger.html",
+  "description": "Gratis feriepengekalkulator for 2026 og 2027: 10,2 % eller 12 %, tillegg på 2,3 % over 60 år med 6G-tak, ferietrekk på 25/26 eller 30/26 og hva som utbetales i juni.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb-NO",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html" aria-current="page">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Feriepenger 2026/2027</p>
+    <h1>Feriepenger og ferietrekk i juni</h1>
+    <p class="lead">Regn ut feriepengene og hva som faktisk utbetales i juni etter ferietrekket. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Feriepenger er 10,2 % av feriepengegrunnlaget ved lovfestet ferie på 4 uker og 1 dag, og 12 % når tariffavtale gir 5 uker. Den som fyller 60 år i ferieåret, får 2,3 prosentpoeng ekstra, men bare av grunnlag opp til 6G.</p>
+    <form id="form-feriepenger" novalidate>
+      <label for="year">Utbetalingsår</label>
+      <select id="year" name="year">
+        <option value="2027">2027 (opptjent i 2026)</option>
+        <option value="2026">2026 (opptjent i 2025)</option>
+      </select>
+      <label for="basis">Feriepengegrunnlag fra opptjeningsåret (kr)</label>
+      <input type="text" inputmode="decimal" id="basis" name="basis" value="600000">
+      <p class="hint">Lønn og andre ytelser som er godtgjørelse for arbeid i fjor, uten fjorårets feriepenger.</p>
+      <label for="monthlySalary">Månedslønn i år (kr), for juni-utbetalingen</label>
+      <input type="text" inputmode="decimal" id="monthlySalary" name="monthlySalary" value="50000">
+      <label for="scheme">Ferielengde</label>
+      <select id="scheme" name="scheme">
+        <option value="lov">4 uker + 1 dag – 10,2 % (25 virkedager, lørdager medregnet)</option>
+        <option value="tariff">5 uker etter tariffavtale – 12 % (30 virkedager, lørdager medregnet)</option>
+      </select>
+      <label class="check"><input type="checkbox" id="over60" name="over60"> Fyller 60 år i ferieåret (ekstra ferieuke, +2,3 %)</label>
+      <label for="g">Grunnbeløp, 1G (kr)</label>
+      <input type="text" inputmode="decimal" id="g" name="g" value="136549">
+      <p class="hint" id="hjelp-g">Taket på 6G følger grunnbeløpet 31. desember i opptjeningsåret: 136 549 kr for feriepenger i 2027 (opptjent 2026) og 130 160 kr for feriepenger i 2026 (opptjent 2025). Grunnbeløpet reguleres 1. mai hvert år; 1G fra 1. mai 2027 er ikke fastsatt ennå.</p>
+      <button type="submit">Beregn feriepenger</button>
+    </form>
+    <div id="ut-feriepenger" class="result" role="status" aria-live="polite" hidden></div>
+    <details class="sources">
+      <summary>Regler og kilder</summary>
+      <p class="note">Ferieloven § 5: 25 virkedager ferie, der lørdag regnes som virkedag, altså 4 uker og 1 dag. § 10: 10,2 %, eller 12 % ved avtalefestet ferie ut over loven. § 10 nr. 3: 6 virkedager ekstra ferie for den som fyller 60 år i ferieåret, med 2,3 % tillegg beregnet av grunnlag opp til 6G. Ferietrekket: månedslønnen dekker 26 virkedager. Lovfestet ferie er 25 virkedager (25/26 av månedslønnen). Fem uker er 30 virkedager (30/26 av månedslønnen, altså én månedslønn pluss 4/26). Ekstraferien for dem over 60 år trekkes når den tas, og er ikke med i juni-trekket her.</p>
+      <p class="note">Feriepenger utbetales normalt uten forskuddstrekk, men de er skattepliktig inntekt i utbetalingsåret. At juni-utbetalingen er uten skattetrekk, betyr ikke at feriepengene er skattefrie.</p>
+    </details>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+<script src="calculators.js" defer></script>
+<script src="calc-ui.js" defer></script>
+<script src="feriepenger.js" defer></script>
+</body>
+</html>

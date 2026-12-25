@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boliglånskalkulator 2027: ekstra avdrag, rentefradrag og rentestress | ROSÅSEN AS</title>
+<meta name="description" content="Gratis boliglånskalkulator for 2027: regn ut annuitet, terminbeløp før og etter 22 % rentefradrag, hva ekstra avdrag sparer i renter og løpetid, og terminbeløpet ved renteøkning på 1–3 prosentpoeng.">
+<link rel="canonical" href="https://rosaasen.github.io/boliglan.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Boliglånskalkulator 2027: ekstra avdrag og rentefradrag">
+<meta property="og:description" content="Gratis boliglånskalkulator for 2027: regn ut annuitet, terminbeløp før og etter 22 % rentefradrag, hva ekstra avdrag sparer i renter og løpetid, og terminbeløpet ved renteøkning på 1–3 prosentpoeng.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/boliglan.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Boliglånskalkulator 2027: ekstra avdrag og rentefradrag">
+<meta name="twitter:description" content="Gratis boliglånskalkulator for 2027: regn ut annuitet, terminbeløp før og etter 22 % rentefradrag, hva ekstra avdrag sparer i renter og løpetid, og terminbeløpet ved renteøkning på 1–3 prosentpoeng.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Boliglån- og ekstraavdragskalkulator 2027",
+  "url": "https://rosaasen.github.io/boliglan.html",
+  "description": "Gratis boliglånskalkulator for 2027: regn ut annuitet, terminbeløp før og etter 22 % rentefradrag, hva ekstra avdrag sparer i renter og løpetid, og terminbeløpet ved renteøkning på 1–3 prosentpoeng.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb-NO",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html" aria-current="page">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Boliglån 2027</p>
+    <h1>Boliglån og ekstra avdrag</h1>
+    <p class="lead">Annuitetslån, ekstra avdrag, 22 % rentefradrag og rentestresstest. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Regn ut terminbeløp på annuitetslån, hva ekstra avdrag sparer i renter og løpetid, og hva terminbeløpet blir etter 22 % rentefradrag. Rentestresstesten viser terminbeløpet hvis renten øker med 1, 2 eller 3 prosentpoeng.</p>
+    <form id="form-boliglan" novalidate>
+      <div class="row">
+        <div><label for="amount">Lånebeløp (kr)</label><input type="text" inputmode="decimal" id="amount" name="amount" value="3000000"></div>
+        <div><label for="rate">Nominell rente (% per år)</label><input type="text" inputmode="decimal" id="rate" name="rate" value="5"></div>
+      </div>
+      <div class="row">
+        <div><label for="years">Løpetid (hele år, 1–40)</label><input type="text" inputmode="numeric" id="years" name="years" value="25"></div>
+        <div><label for="fee">Termingebyr (kr per måned)</label><input type="text" inputmode="decimal" id="fee" name="fee" value="0"></div>
+      </div>
+      <div class="row">
+        <div><label for="extraMonthly">Ekstra avdrag per måned (kr)</label><input type="text" inputmode="decimal" id="extraMonthly" name="extraMonthly" value="0"></div>
+        <div><label for="lumpSum">Engangsbeløp i ekstra avdrag (kr)</label><input type="text" inputmode="decimal" id="lumpSum" name="lumpSum" value="0"></div>
+      </div>
+      <p class="hint">Engangsbeløpet trekkes fra lånet før første termin. Ekstra avdrag går til å korte ned løpetiden, mens terminbeløpet holdes likt.</p>
+      <button type="submit">Beregn boliglån</button>
+    </form>
+    <div id="ut-boliglan" class="result" role="status" aria-live="polite" hidden></div>
+    <details class="sources">
+      <summary>Slik regner vi</summary>
+      <p class="note">Annuitetslån har samme terminbeløp hver måned når renten er fast. Renten per måned er nominell rente delt på 12. Rentefradraget er 22 % av rentene (skatt på alminnelig inntekt). Termingebyr regnes ikke som fradragsberettiget her. Effektiv rente, som også tar med gebyrer, kan være høyere enn nominell rente. Tallene er veiledende; banken kan bruke andre avrundinger.</p>
+    </details>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+<script src="calculators.js" defer></script>
+<script src="calc-ui.js" defer></script>
+<script src="boliglan.js" defer></script>
+</body>
+</html>

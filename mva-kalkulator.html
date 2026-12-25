@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MVA-kalkulator: regn ut merverdiavgift, påslag, margin og 50 000-kronersgrensen | ROSÅSEN AS</title>
+<meta name="description" content="Gratis MVA-kalkulator med 25, 15, 12 og 0 %: regn fra eks. til inkl. MVA og tilbake, finn påslag og dekningsgrad, og se når omsetningen passerer 50 000 kr.">
+<link rel="canonical" href="https://rosaasen.github.io/mva-kalkulator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="MVA-kalkulator: påslag, margin og 50 000-kronersgrensen">
+<meta property="og:description" content="Gratis MVA-kalkulator med 25, 15, 12 og 0 %: regn fra eks. til inkl. MVA og tilbake, finn påslag og dekningsgrad, og se når omsetningen passerer 50 000 kr.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/mva-kalkulator.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MVA-kalkulator: påslag, margin og 50 000-kronersgrensen">
+<meta name="twitter:description" content="Gratis MVA-kalkulator med 25, 15, 12 og 0 %: regn fra eks. til inkl. MVA og tilbake, finn påslag og dekningsgrad, og se når omsetningen passerer 50 000 kr.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MVA-, påslags- og 50 000 kr-grensekalkulator",
+  "url": "https://rosaasen.github.io/mva-kalkulator.html",
+  "description": "Gratis MVA-kalkulator med 25, 15, 12 og 0 %: regn fra eks. til inkl. MVA og tilbake, finn påslag og dekningsgrad, og se når omsetningen passerer 50 000 kr.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb-NO",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html" aria-current="page">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Merverdiavgift</p>
+    <h1>MVA, påslag og 50 000-kronersgrensen</h1>
+    <p class="lead">Regn ut merverdiavgift begge veier, påslag og dekningsgrad, og avstand til registreringsgrensen. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Regn om mellom beløp med og uten merverdiavgift, finn påslag og dekningsgrad, og se hvor mye som gjenstår før omsetningen passerer 50 000 kr.</p>
+    <form id="form-mva" novalidate>
+      <fieldset>
+        <legend>MVA på ett beløp</legend>
+        <div class="row">
+          <div><label for="amount">Beløp (kr)</label><input type="text" inputmode="decimal" id="amount" name="amount" value="1000"></div>
+          <div><label for="rate">MVA-sats</label>
+            <select id="rate" name="rate">
+              <option value="25">25 % – alminnelig sats</option>
+              <option value="15">15 % – næringsmidler</option>
+              <option value="12">12 % – persontransport, overnatting, kultur m.m.</option>
+              <option value="0">0 % – fritatt eller utenfor</option>
+            </select></div>
+        </div>
+        <label for="direction">Beløpet er</label>
+        <select id="direction" name="direction">
+          <option value="eks">uten MVA (eks. MVA)</option>
+          <option value="inkl">med MVA (inkl. MVA)</option>
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend>Påslag og dekningsgrad (valgfritt)</legend>
+        <label for="cost">Innkjøpspris eks. MVA (kr)</label>
+        <input type="text" inputmode="decimal" id="cost" name="cost" value="">
+        <label for="priceMode">Regn ut fra</label>
+        <select id="priceMode" name="priceMode">
+          <option value="pris">Utsalgspris eks. MVA</option>
+          <option value="paslag">Ønsket påslag (%)</option>
+          <option value="margin">Ønsket dekningsgrad (%)</option>
+        </select>
+        <div class="row">
+          <div><label for="price">Utsalgspris eks. MVA (kr)</label><input type="text" inputmode="decimal" id="price" name="price" value=""></div>
+          <div><label for="markup">Påslag (%)</label><input type="text" inputmode="decimal" id="markup" name="markup" value=""></div>
+        </div>
+        <label for="margin">Dekningsgrad (%)</label>
+        <input type="text" inputmode="decimal" id="margin" name="margin" value="">
+        <p class="hint">Påslag regnes av innkjøpsprisen. Dekningsgrad (margin) regnes av utsalgsprisen. Begge bruker priser uten MVA.</p>
+      </fieldset>
+      <fieldset>
+        <legend>50 000-kronersgrensen (valgfritt)</legend>
+        <div class="row">
+          <div><label for="turnover">Avgiftspliktig omsetning siste 12 måneder (kr)</label><input type="text" inputmode="decimal" id="turnover" name="turnover" value=""></div>
+          <div><label for="invoice">Ny faktura (kr)</label><input type="text" inputmode="decimal" id="invoice" name="invoice" value=""></div>
+        </div>
+      </fieldset>
+      <button type="submit">Beregn MVA</button>
+    </form>
+    <div id="ut-mva" class="result" role="status" aria-live="polite" hidden></div>
+    <details class="sources">
+      <summary>Regler og kilder</summary>
+      <p class="note">Merverdiavgiftsloven § 2-1: næringsdrivende skal registreres når omsetning og uttak som er omfattet av loven, til sammen har oversteget 50 000 kr i en periode på tolv måneder. Nøyaktig 50 000 kr utløser ikke registreringsplikt. Når grensen passeres, skal det beregnes MVA av hele det salget som gjør at grensen passeres, ikke bare av den delen som ligger over 50 000 kr. Er virksomheten ikke registrert ennå, må MVA etterfaktureres etter registrering.</p>
+      <p class="note">Satser: 25 % alminnelig sats, 15 % næringsmidler, 12 % blant annet persontransport, overnatting og kultur. 0 % brukes her for salg som er fritatt eller utenfor loven. Enkelte salg har nullsats med fradragsrett; det endrer ikke beløpet i denne kalkulatoren.</p>
+    </details>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+<script src="calculators.js" defer></script>
+<script src="calc-ui.js" defer></script>
+<script src="mva-kalkulator.js" defer></script>
+</body>
+</html>

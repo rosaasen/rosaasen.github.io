@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elbil-ladekalkulator: kostnad for hjemmelading og hurtiglading per år | ROSÅSEN AS</title>
+<meta name="description" content="Gratis ladekalkulator for elbil: regn ut kWh og kostnad per år, måned og mil for hjemmelading og hurtiglading, med ladetap, og sammenlign med bensin eller diesel.">
+<link rel="canonical" href="https://rosaasen.github.io/elbil-lading.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Elbil-ladekalkulator: hjemmelading mot hurtiglading">
+<meta property="og:description" content="Gratis ladekalkulator for elbil: regn ut kWh og kostnad per år, måned og mil for hjemmelading og hurtiglading, med ladetap, og sammenlign med bensin eller diesel.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/elbil-lading.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Elbil-ladekalkulator: hjemmelading mot hurtiglading">
+<meta name="twitter:description" content="Gratis ladekalkulator for elbil: regn ut kWh og kostnad per år, måned og mil for hjemmelading og hurtiglading, med ladetap, og sammenlign med bensin eller diesel.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Elbil-ladekalkulator",
+  "url": "https://rosaasen.github.io/elbil-lading.html",
+  "description": "Gratis ladekalkulator for elbil: regn ut kWh og kostnad per år, måned og mil for hjemmelading og hurtiglading, med ladetap, og sammenlign med bensin eller diesel.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb-NO",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html" aria-current="page">Elbil-lading</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Elbil</p>
+    <h1>Hva koster lading av elbilen?</h1>
+    <p class="lead">Hjemmelading, hurtiglading, ladetap og sammenligning med fossilbil. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Regn ut hva ladingen av elbilen koster per år, måned og mil, fordelt på hjemmelading og hurtiglading, og sammenlign med en fossilbil.</p>
+    <form id="form-elbil" novalidate>
+      <div class="row">
+        <div><label for="kmPerYear">Kjørelengde per år (km)</label><input type="text" inputmode="decimal" id="kmPerYear" name="kmPerYear" value="15000"></div>
+        <div><label for="kwhPerMil">Forbruk (kWh per mil / 10 km)</label><input type="text" inputmode="decimal" id="kwhPerMil" name="kwhPerMil" value="2"></div>
+      </div>
+      <label for="homeShare">Andel hjemmelading (%)</label>
+      <input type="text" inputmode="decimal" id="homeShare" name="homeShare" value="80">
+      <p class="hint">Resten regnes som hurtiglading.</p>
+      <div class="row">
+        <div><label for="homePrice">Strømpris hjemme inkl. nettleie og avgifter (kr/kWh)</label><input type="text" inputmode="decimal" id="homePrice" name="homePrice" value="1,50"></div>
+        <div><label for="homeLoss">Ladetap hjemme (%)</label><input type="text" inputmode="decimal" id="homeLoss" name="homeLoss" value="10"></div>
+      </div>
+      <label for="fastPrice">Hurtigladepris (kr/kWh)</label>
+      <input type="text" inputmode="decimal" id="fastPrice" name="fastPrice" value="6">
+      <fieldset>
+        <legend>Sammenlign med fossilbil (valgfritt)</legend>
+        <div class="row">
+          <div><label for="fossilLitresPerMil">Forbruk (liter per mil)</label><input type="text" inputmode="decimal" id="fossilLitresPerMil" name="fossilLitresPerMil" value="0,6"></div>
+          <div><label for="fossilPrice">Drivstoffpris (kr/liter)</label><input type="text" inputmode="decimal" id="fossilPrice" name="fossilPrice" value="22"></div>
+        </div>
+      </fieldset>
+      <button type="submit">Beregn ladekostnad</button>
+    </form>
+    <div id="ut-elbil" class="result" role="status" aria-live="polite" hidden></div>
+    <details class="sources">
+      <summary>Slik regner vi</summary>
+      <p class="note">Energien bilen bruker er kjørelengde i mil ganger forbruk per mil. Ved hjemmelading kjøpes mer strøm enn batteriet får, på grunn av ladetap: kjøpt strøm = energi til batteriet delt på (1 − ladetap). Med 10 % ladetap blir 1 kWh til batteriet 1,11 kWh fra strømnettet. Hurtiglading regnes til prisen per kWh som oppgis, uten eget ladetap. Strømstøtte, ladeabonnement og bompenger er ikke med.</p>
+    </details>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+<script src="calculators.js" defer></script>
+<script src="calc-ui.js" defer></script>
+<script src="elbil-lading.js" defer></script>
+</body>
+</html>
