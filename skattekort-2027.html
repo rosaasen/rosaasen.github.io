@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skattekort 2027 og 6G-kalkulator: skatt, trinnskatt og skattetrekk | ROSÅSEN AS</title>
+<meta name="description" content="Gratis skattekortkalkulator for 2027 og 2026: beregn skatt med minstefradrag, personfradrag, trinnskatt og trygdeavgift, effektiv og marginal skattesats, prosenttrekk over 10,5 måneder og 6G-grensen for sykepenger.">
+<link rel="canonical" href="https://rosaasen.github.io/skattekort-2027.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Skattekort 2027 og 6G-kalkulator">
+<meta property="og:description" content="Gratis skattekortkalkulator for 2027 og 2026: beregn skatt med minstefradrag, personfradrag, trinnskatt og trygdeavgift, effektiv og marginal skattesats, prosenttrekk over 10,5 måneder og 6G-grensen for sykepenger.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/skattekort-2027.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Skattekort 2027 og 6G-kalkulator">
+<meta name="twitter:description" content="Gratis skattekortkalkulator for 2027 og 2026: beregn skatt med minstefradrag, personfradrag, trinnskatt og trygdeavgift, effektiv og marginal skattesats, prosenttrekk over 10,5 måneder og 6G-grensen for sykepenger.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Skattekort 2027 og 6G-kalkulator",
+  "url": "https://rosaasen.github.io/skattekort-2027.html",
+  "description": "Gratis skattekortkalkulator for 2027 og 2026: beregn skatt med minstefradrag, personfradrag, trinnskatt og trygdeavgift, effektiv og marginal skattesats, prosenttrekk over 10,5 måneder og 6G-grensen for sykepenger.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb-NO",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="faktura.html">Faktura</a>
+      <a href="skattekort-2027.html" aria-current="page">Skattekort 2027</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Skatt 2027</p>
+    <h1>Skattekort 2027 og 6G</h1>
+    <p class="lead">Beregn skatt, trinnskatt, skattetrekk og 6G-grensen med vedtatte satser for 2027 og 2026. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Satsene er de samme som i ENK vs. AS-kalkulatoren på forsiden. Legg inn lønn og eventuelle andre inntekter og fradrag.</p>
+    <form id="form-skatt" novalidate>
+      <label for="year">Inntektsår</label>
+      <select id="year" name="year">
+        <option value="2027">2027</option>
+        <option value="2026">2026</option>
+      </select>
+      <div class="row">
+        <div><label for="salary">Lønnsinntekt brutto per år (kr)</label><input type="text" inputmode="decimal" id="salary" name="salary" value="600000"></div>
+        <div><label for="business">Næringsinntekt per år (kr)</label><input type="text" inputmode="decimal" id="business" name="business" value="0"></div>
+      </div>
+      <div class="row">
+        <div><label for="interestCosts">Gjeldsrenter per år (kr)</label><input type="text" inputmode="decimal" id="interestCosts" name="interestCosts" value="0"></div>
+        <div><label for="capitalIncome">Kapitalinntekter og renteinntekter (kr)</label><input type="text" inputmode="decimal" id="capitalIncome" name="capitalIncome" value="0"></div>
+      </div>
+      <p class="hint">Gjeldsrenter gir 22 % fradrag (18,5 % i tiltakssonen), fordi de reduserer alminnelig inntekt.</p>
+      <label for="otherDeductions">Andre fradrag: BSU, fagforening, pendling m.m. (kr)</label>
+      <input type="text" inputmode="decimal" id="otherDeductions" name="otherDeductions" value="0">
+      <label for="zone">Skattesone</label>
+      <select id="zone" name="zone">
+        <option value="ordinaer">Ordinær sone (22 % på alminnelig inntekt)</option>
+        <option value="tiltak">Tiltakssonen Finnmark og Nord-Troms (18,5 % + Finnmarksfradrag)</option>
+      </select>
+      <label for="trekkform">Trekkform på skattekortet</label>
+      <select id="trekkform" name="trekkform">
+        <option value="prosent">Prosenttrekk</option>
+        <option value="tabell">Tabelltrekk</option>
+      </select>
+      <p class="hint">Skattetrekket fordeles på 10,5 trekkmåneder: juni er trekkfri, og det trekkes halv skatt før jul.</p>
+      <label for="g1">Grunnbeløp, 1G (kr)</label>
+      <input type="text" inputmode="decimal" id="g1" name="g1" value="136549">
+      <p class="hint">1G er 136 549 kr fra 01.05.2026 (Nav). 6G er 819 294 kr. 1G for 2027 fastsettes i mai 2027. Du kan endre beløpet.</p>
+      <button type="submit">Beregn skatt</button>
+    </form>
+    <div id="ut-skatt" class="result" role="status" aria-live="polite" hidden></div>
+    <details class="sources">
+      <summary>Satser og kilder</summary>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">Sats</th><th scope="col">2026</th><th scope="col">2027</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Skatt på alminnelig inntekt</th><td>22 %</td><td>22 %</td></tr>
+          <tr><th scope="row">Skatt på alminnelig inntekt i tiltakssonen</th><td>18,5 %</td><td>18,5 %</td></tr>
+          <tr><th scope="row">Personfradrag</th><td>114 540 kr</td><td>121 155 kr</td></tr>
+          <tr><th scope="row">Minstefradrag lønn</th><td>46 %, maks 95 700 kr</td><td>46 %, maks 99 550 kr</td></tr>
+          <tr><th scope="row">Trygdeavgift lønn / næring</th><td>7,6 % / 10,8 %</td><td>7,5 % / 10,7 %</td></tr>
+          <tr><th scope="row">Nedre grense trygdeavgift</th><td>99 650 kr</td><td>99 650 kr</td></tr>
+          <tr><th scope="row">Trinnskatt trinn 1–5</th><td>1,7 / 4,0 / 13,7 / 16,8 / 17,8 %</td><td>1,7 / 4,0 / 13,7 / 16,9 / 17,9 %</td></tr>
+          <tr><th scope="row">Innslagspunkt trinn 1–5</th><td>226 100 / 318 300 / 725 050 / 980 100 / 1 467 200 kr</td><td>235 150 / 331 050 / 754 050 / 1 019 300 / 1 525 900 kr</td></tr>
+          <tr><th scope="row">Finnmarksfradrag (inntil)</th><td>45 000 kr</td><td>45 000 kr</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Skattesatser: samme satser som ENK vs. AS-kalkulatoren, kontrollert mot regjeringen.no og skatteetaten.no 24.12.2026. Finnmarksfradrag: regjeringen.no, Skattesatser 2027 (08.12.2026). Grunnbeløp: Nav.</p>
+    </details>
+  </section>
+
+  <section class="cta-blokk" aria-labelledby="h-cta">
+    <h2 id="h-cta">Regneark for skatt og økonomi</h2>
+    <p>Ferdige Excel-pakker fra ROSÅSEN AS.</p>
+    <p class="cta-row">
+      <a class="btn" href="https://buy.stripe.com/3cIdR86Ro42x3q52CI77O01" rel="noopener">Kjøp Årsoppgjør- og Skattepakke (390 kr)</a>
+      <a class="btn secondary" href="https://buy.stripe.com/dRm9AS3Fc2Yt7Gldhm77O00" rel="noopener">Kjøp Privatøkonomi og Boliglån (299 kr)</a>
+    </p>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+      <li><a href="faktura.html">Fakturagenerator med KID</a></li>
+      <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+<script src="app.js" defer></script>
+<script src="calc-ui.js" defer></script>
+<script src="skattekort-2027.js" defer></script>
+</body>
+</html>

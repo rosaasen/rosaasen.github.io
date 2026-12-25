@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Parametric SKÅDIS Hook &amp; Gridfinity Bin STL Generator | ROSÅSEN AS</title>
+<meta name="description" content="Free browser-based parametric STL generator for IKEA SKÅDIS pegboard hooks and Gridfinity bins. Set the dimensions, preview the model and download a print-ready binary STL. No sign-up, no upload, works offline.">
+<link rel="canonical" href="https://rosaasen.github.io/3d-generator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Free Parametric SKÅDIS Hook &amp; Gridfinity Bin STL Generator">
+<meta property="og:description" content="Set hook depth, lip height, grid size and bin height, preview the model and download a print-ready STL. Runs entirely in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/3d-generator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Parametric SKÅDIS Hook &amp; Gridfinity Bin STL Generator">
+<meta name="twitter:description" content="Parametric SKÅDIS hooks and Gridfinity bins, exported as print-ready STL files in your browser.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* Same palette as rosaasen.github.io/styles.css. Inlined so this file works on its own and offline. */
+:root {
+  --bg: #f6f2ea;
+  --surface: #fffdf9;
+  --ink: #1f1d1a;
+  --muted: #5b554c;
+  --line: #d9d1c3;
+  --accent: #2f4a3a;
+  --accent-ink: #ffffff;
+  --error: #8a2b1e;
+  --radius: 4px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+.wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+.skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: .5rem 1rem; }
+.skip:focus { left: .5rem; z-index: 10; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #b5651d; outline-offset: 2px; }
+
+.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: .9rem 0; }
+.brand { font-weight: 700; letter-spacing: .06em; text-decoration: none; color: var(--ink); }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+nav a { text-decoration: none; color: var(--ink); font-size: .95rem; }
+
+.hero { padding: 2.2rem 0 1.4rem; border-bottom: 1px solid var(--line); }
+.kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; color: var(--muted); margin: 0 0 .5rem; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.12; margin: 0 0 .8rem; max-width: 22ch; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 62ch; margin: 0; }
+h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(1.4rem, 3.5vw, 1.9rem); margin: 0 0 .75rem; }
+h3 { font-size: 1.05rem; margin: 0 0 .35rem; }
+section { padding: 2rem 0; }
+.note { color: var(--muted); font-size: .95rem; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 1rem; }
+.tab {
+  margin: 0; min-height: 3rem; padding: .6rem .6rem; font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--surface); color: var(--ink); border: 1px solid #9c9385; border-radius: var(--radius);
+}
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.25rem; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; min-width: 0; }
+.panel h2 { font-size: 1.3rem; }
+
+.field { margin: 0 0 1rem; }
+.field-head { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
+.field label { font-weight: 600; }
+.field .val { display: flex; align-items: center; gap: .3rem; color: var(--muted); font-size: .95rem; }
+.field input[type="number"] {
+  width: 5.2rem; font: inherit; color: var(--ink); background: #fff; text-align: right;
+  border: 1px solid #9c9385; border-radius: var(--radius); padding: .35rem .45rem; min-height: 2.5rem;
+}
+.field input[type="range"] { display: block; width: 100%; margin: .45rem 0 0; min-height: 2.2rem; accent-color: var(--accent); }
+.field .hint { margin: .15rem 0 0; color: var(--muted); font-size: .88rem; }
+.fixed { margin: .4rem 0 0; padding: .6rem .75rem; background: var(--bg); border-left: 3px solid var(--line); font-size: .92rem; color: var(--muted); }
+
+.preview canvas { display: block; width: 100%; height: auto; background: #fbf8f2; border: 1px solid var(--line); border-radius: var(--radius); }
+dl.stats { display: grid; grid-template-columns: minmax(8rem, 45%) 1fr; gap: .3rem 1rem; margin: .9rem 0 0; }
+dl.stats dt { color: var(--muted); }
+dl.stats dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; margin: 0; font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+  border-radius: var(--radius); padding: .7rem 1.2rem; text-decoration: none; min-height: 3rem;
+}
+.btn.secondary { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.1); }
+.status { margin: .6rem 0 0; font-size: .95rem; color: var(--muted); min-height: 1.4em; }
+.status.error { color: var(--error); font-weight: 600; }
+.warn { border-left: 4px solid #b5651d; background: var(--bg); padding: .5rem .75rem; margin: .6rem 0 0; font-size: .95rem; }
+details { margin-top: 1rem; }
+summary { cursor: pointer; font-weight: 600; }
+details ul { padding-left: 1.2rem; margin: .5rem 0 0; }
+details li { margin: .2rem 0; }
+
+.packs { border-top: 1px solid var(--line); }
+.pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; min-width: 0; }
+.card p { color: var(--muted); margin: 0 0 .8rem; }
+.card ul { margin: 0 0 1rem; padding-left: 1.1rem; color: var(--muted); }
+.card .btn { margin-top: auto; align-self: flex-start; }
+.price { color: var(--ink); font-weight: 700; }
+
+.foot { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--muted); font-size: .95rem; background: var(--surface); }
+.foot p { margin: .3rem 0; }
+
+@media (max-width: 48rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .pack-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 26rem) {
+  body { font-size: 1rem; }
+  .panel { padding: .9rem .85rem; }
+  .tabs { grid-template-columns: 1fr; }
+  dl.stats { grid-template-columns: 1fr; gap: 0; }
+  dl.stats dd { margin-bottom: .45rem; }
+  .actions .btn { width: 100%; }
+  .card .btn { width: 100%; align-self: stretch; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Parametric SKÅDIS Hook & Gridfinity Bin STL Generator",
+  "url": "https://rosaasen.github.io/3d-generator.html",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#generator">Skip to generator</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Main">
+      <a href="https://github.com/rosaasen/3d-desk-ev-samples" rel="noopener">Free samples on GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Free tool · runs in your browser</p>
+    <h1>Parametric SKÅDIS hook &amp; Gridfinity bin STL generator</h1>
+    <p class="lead">Set the dimensions, check the preview and download a print-ready binary STL. Nothing is uploaded: the file is built on your device, and the page works offline.</p>
+  </section>
+
+  <section id="generator" aria-labelledby="h-gen">
+    <h2 id="h-gen" class="skip">Generator</h2>
+    <div class="tabs" role="tablist" aria-label="Model type">
+      <button class="tab" role="tab" id="tab-skadis" aria-controls="panel-skadis" aria-selected="true" type="button">IKEA SKÅDIS Custom Hook</button>
+      <button class="tab" role="tab" id="tab-gridfinity" aria-controls="panel-gridfinity" aria-selected="false" tabindex="-1" type="button">Gridfinity Custom Bin</button>
+    </div>
+
+    <div class="layout">
+      <div>
+        <form class="panel" id="panel-skadis" role="tabpanel" aria-labelledby="tab-skadis" novalidate>
+          <h2>IKEA SKÅDIS Custom Hook</h2>
+          <p class="note">Double drop-in hook: two rear clips, 40 mm apart, lock into two slots in one column. Same clip geometry as the free SKÅDIS test hook.</p>
+
+          <div class="field">
+            <div class="field-head"><label for="sk-depth">Hook depth (mm)</label><span class="val"><input type="number" id="sk-depth-n" min="15" max="80" step="0.5" value="25" inputmode="decimal" aria-label="Hook depth in millimetres"> mm</span></div>
+            <input type="range" id="sk-depth" min="15" max="80" step="0.5" value="25">
+            <p class="hint">Projection from the front of the spine to the outer tip. 15–80 mm.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="sk-lip">Hook lip height (mm)</label><span class="val"><input type="number" id="sk-lip-n" min="3" max="30" step="0.5" value="8" inputmode="decimal" aria-label="Hook lip height in millimetres"> mm</span></div>
+            <input type="range" id="sk-lip" min="3" max="30" step="0.5" value="8">
+            <p class="hint">How far the lip rises above the top of the hook arm. 3–30 mm.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="sk-width">Hook width (mm)</label><span class="val"><input type="number" id="sk-width-n" min="4.6" max="84.6" step="0.1" value="4.6" inputmode="decimal" aria-label="Hook width in millimetres"> mm</span></div>
+            <input type="range" id="sk-width" min="4.6" max="84.6" step="0.1" value="4.6">
+            <p class="hint">Width of the front hook and spine. 4.6–84.6 mm. From 44.6 mm a second pair of clips fits the next slot column, 40 mm away.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="sk-thick">Thickness (mm)</label><span class="val"><input type="number" id="sk-thick-n" min="3" max="12" step="0.5" value="5" inputmode="decimal" aria-label="Hook arm thickness in millimetres"> mm</span></div>
+            <input type="range" id="sk-thick" min="3" max="12" step="0.5" value="5">
+            <p class="hint">Thickness of the hook arm. 3–12 mm.</p>
+          </div>
+
+          <p class="fixed">Fixed for fit: clips 4.6 mm thick for the 5.0 mm slot, 40 mm centre distance between clips, 5.3 mm gap behind the 5.0 mm board, 4.0 mm lip thickness. Printed on its side, flat on Z = 0.</p>
+          <button class="btn secondary" type="button" data-reset="skadis">Reset to test hook size</button>
+        </form>
+
+        <form class="panel" id="panel-gridfinity" role="tabpanel" aria-labelledby="tab-gridfinity" novalidate hidden>
+          <h2>Gridfinity Custom Bin</h2>
+          <p class="note">Open bin with the standard Gridfinity base profile under each 42 mm cell. Same base as the free 1x1 test bin, without stacking lip.</p>
+
+          <div class="field">
+            <div class="field-head"><label for="gf-x">Grid X (units)</label><span class="val"><input type="number" id="gf-x-n" min="1" max="4" step="1" value="1" inputmode="numeric" aria-label="Grid X in units"></span></div>
+            <input type="range" id="gf-x" min="1" max="4" step="1" value="1">
+            <p class="hint">1–4 units of 42 mm.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="gf-y">Grid Y (units)</label><span class="val"><input type="number" id="gf-y-n" min="1" max="4" step="1" value="1" inputmode="numeric" aria-label="Grid Y in units"></span></div>
+            <input type="range" id="gf-y" min="1" max="4" step="1" value="1">
+            <p class="hint">1–4 units of 42 mm.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="gf-u">Height units (U)</label><span class="val"><input type="number" id="gf-u-n" min="2" max="8" step="1" value="3" inputmode="numeric" aria-label="Height in units"></span></div>
+            <input type="range" id="gf-u" min="2" max="8" step="1" value="3">
+            <p class="hint">2–8 U, 7 mm per unit, base included. 3 U = 21 mm.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="gf-wall">Wall thickness (mm)</label><span class="val"><input type="number" id="gf-wall-n" min="0.8" max="3" step="0.1" value="1.2" inputmode="decimal" aria-label="Wall thickness in millimetres"> mm</span></div>
+            <input type="range" id="gf-wall" min="0.8" max="3" step="0.1" value="1.2">
+            <p class="hint">0.8–3.0 mm. The floor is at least 1.2 mm and never thinner than the wall.</p>
+          </div>
+
+          <p class="fixed">Fixed: 41.5 mm footprint per cell (42 mm pitch, 0.5 mm clearance), base profile 4.75 mm (0.80 mm chamfer, 1.80 mm straight, 2.15 mm chamfer, all 45°), 3.75 mm corner radius. Base on the build plate, Z = 0.</p>
+          <button class="btn secondary" type="button" data-reset="gridfinity">Reset to test bin size</button>
+        </form>
+      </div>
+
+      <div class="panel preview">
+        <h2>Preview</h2>
+        <canvas id="view" width="640" height="480" role="img" aria-label="Isometric preview of the model"></canvas>
+        <dl class="stats">
+          <dt>Outer size (X × Y × Z)</dt><dd id="st-size">–</dd>
+          <dt>Solid volume</dt><dd id="st-vol">–</dd>
+          <dt>Filament, PLA estimate</dt><dd id="st-fil">–</dd>
+          <dt>Triangles</dt><dd id="st-tri">–</dd>
+          <dt>Mesh check</dt><dd id="st-mesh">–</dd>
+        </dl>
+        <p class="warn" id="warn" hidden></p>
+        <div class="actions">
+          <button class="btn" id="download" type="button">Download .STL</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <details>
+          <summary>Print settings</summary>
+          <ul>
+            <li>0.4 mm nozzle, 0.20 mm layers</li>
+            <li>PLA or PETG, 3 walls</li>
+            <li>15–20 % gyroid or grid infill</li>
+            <li>No supports: both models are exported flat on Z = 0</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="packs" aria-labelledby="h-packs">
+    <h2 id="h-packs">More models</h2>
+    <p class="note">The generator covers one hook and one bin style. The packs below are complete sets of ready-made STL files.</p>
+    <div class="pack-grid">
+      <article class="card">
+        <h3>SKÅDIS &amp; Gridfinity 3D Desk Pack</h3>
+        <p><span class="price">$14</span> · 6 STL files · instant ZIP download</p>
+        <a class="btn secondary" href="https://buy.stripe.com/9B67sKcbI1Up1hXelq77O04" rel="noopener">Get the desk pack ($14)</a>
+      </article>
+      <article class="card">
+        <h3>EV Charger Holders Pack</h3>
+        <p><span class="price">$9</span> · wall holders for Zaptec Go, Easee and Type 2 plugs · instant ZIP download</p>
+        <a class="btn secondary" href="https://buy.stripe.com/28E3cucbI9mR8Kpdhm77O05" rel="noopener">Get the EV holders pack ($9)</a>
+      </article>
+    </div>
+    <p style="margin-top:1rem">Free test prints: <a href="https://github.com/rosaasen/3d-desk-ev-samples" rel="noopener">SKÅDIS test hook and Gridfinity 1x1 test bin on GitHub</a>, with OpenSCAD source.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>ROSÅSEN AS</p>
+    <p>Independent designs made to fit IKEA SKÅDIS boards and the Gridfinity system. Not affiliated with or endorsed by IKEA or Gridfinity. SKÅDIS is a trademark of IKEA. Gridfinity is a design by Zack Freedman.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     Mesh: indexed vertices + triangles. Builders emit closed shells.
+     ------------------------------------------------------------------ */
+  function Mesh() { this.v = []; this.f = []; }
+  Mesh.prototype.vert = function (x, y, z) { this.v.push([x, y, z]); return this.v.length - 1; };
+  Mesh.prototype.tri = function (a, b, c) { if (a !== b && b !== c && a !== c) this.f.push([a, b, c]); };
+  Mesh.prototype.quad = function (a, b, c, d) { this.tri(a, b, c); this.tri(a, c, d); };
+
+  function signedArea(p) {
+    var a = 0;
+    for (var i = 0, n = p.length; i < n; i++) { var q = p[(i + 1) % n]; a += p[i][0] * q[1] - q[0] * p[i][1]; }
+    return a / 2;
+  }
+  function cross2(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+
+  /* Ear clipping for a simple polygon. Returns index triples into pts. */
+  function earClip(pts) {
+    var n = pts.length, idx = [], i;
+    for (i = 0; i < n; i++) idx.push(i);
+    if (signedArea(pts) < 0) idx.reverse();
+    var out = [], guard = 0;
+    function isEar(k) {
+      var m = idx.length;
+      var a = pts[idx[(k - 1 + m) % m]], b = pts[idx[k]], c = pts[idx[(k + 1) % m]];
+      if (cross2(a, b, c) <= 1e-12) return false;
+      for (var j = 0; j < m; j++) {
+        if (j === k || j === (k - 1 + m) % m || j === (k + 1) % m) continue;
+        var p = pts[idx[j]];
+        // Bridge vertices of holes repeat coordinates; a copy sitting on a corner does not block an ear.
+        if ((Math.abs(p[0] - a[0]) < 1e-9 && Math.abs(p[1] - a[1]) < 1e-9) ||
+            (Math.abs(p[0] - b[0]) < 1e-9 && Math.abs(p[1] - b[1]) < 1e-9) ||
+            (Math.abs(p[0] - c[0]) < 1e-9 && Math.abs(p[1] - c[1]) < 1e-9)) continue;
+        if (cross2(a, b, p) >= -1e-12 && cross2(b, c, p) >= -1e-12 && cross2(c, a, p) >= -1e-12) return false;
+      }
+      return true;
+    }
+    while (idx.length > 3 && guard++ < 10000) {
+      var clipped = false;
+      for (var k = 0; k < idx.length; k++) {
+        if (isEar(k)) {
+          var m = idx.length;
+          out.push([idx[(k - 1 + m) % m], idx[k], idx[(k + 1) % m]]);
+          idx.splice(k, 1);
+          clipped = true;
+          break;
+        }
+      }
+      if (!clipped) { // fallback: fan (should not happen for these profiles)
+        for (var t = 1; t < idx.length - 1; t++) out.push([idx[0], idx[t], idx[t + 1]]);
+        return out;
+      }
+    }
+    if (idx.length === 3) out.push([idx[0], idx[1], idx[2]]);
+    return out;
+  }
+
+  /* Straight prism: polygon in XY (CCW), extruded z0..z1. Closed shell. */
+  function prismZ(mesh, poly, z0, z1) {
+    var n = poly.length, b = [], t = [], i;
+    for (i = 0; i < n; i++) b.push(mesh.vert(poly[i][0], poly[i][1], z0));
+    for (i = 0; i < n; i++) t.push(mesh.vert(poly[i][0], poly[i][1], z1));
+    var caps = earClip(poly);
+    for (i = 0; i < caps.length; i++) {
+      mesh.tri(b[caps[i][0]], b[caps[i][2]], b[caps[i][1]]); // bottom, normal -Z
+      mesh.tri(t[caps[i][0]], t[caps[i][1]], t[caps[i][2]]); // top, normal +Z
+    }
+    for (i = 0; i < n; i++) {
+      var j = (i + 1) % n;
+      mesh.quad(b[i], b[j], t[j], t[i]);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     SKÅDIS hook. Side profile from skadis-test-hook.scad, without the
+     corner rounding. Profile plane: u = depth, v = height on the board.
+     Model axes: X = width, Y = depth, Z = height, flat on Z = 0.
+     ------------------------------------------------------------------ */
+  var SK = {
+    board_gap: 5.3, plate_t: 2.6, drop: 6.0, plate_h: 11.4, neck_top: 5.6,
+    spine_t: 4.0, spine_top: 19.0, spine_bot: -49.0, pitch: 40.0,
+    lip_t: 4.0, tab_w: 4.6, col_pitch: 40.0
+  };
+
+  function skadisProfile(depth, lip, arm) {
+    var s = SK;
+    var x0 = s.spine_t - 2.0, tip = s.spine_t + depth, yb = s.spine_bot;
+    var pb = -s.board_gap - s.plate_t;      // back of locking plate: -7.9
+    var pf = -s.board_gap + 0.01;           // front of locking plate: -5.29
+    var nb = -s.board_gap - 0.01;           // back of neck: -5.31
+    var p = [];
+    function P(u, v) { p.push([u, v]); }
+    // front hook, bottom edge, lip and return to the spine
+    P(0, yb);
+    P(tip - 3.0, yb);
+    P(tip, yb + 3.0);
+    P(tip, yb + arm + lip - 2.0);
+    P(tip - 2.0, yb + arm + lip);
+    P(tip - s.lip_t, yb + arm + lip);
+    P(tip - s.lip_t - 0.6, yb + arm + 1.2);
+    P(s.spine_t, yb + arm);
+    // spine front, top, back down to the upper clip
+    P(s.spine_t, s.spine_top);
+    P(0, s.spine_top);
+    [0, -s.pitch].forEach(function (sb) {
+      P(0, sb + s.neck_top);
+      P(nb, sb + s.neck_top);
+      P(nb, sb - s.drop + s.plate_h);
+      P(pb, sb - s.drop + s.plate_h);
+      P(pb, sb - s.drop);
+      P(pf, sb - s.drop);
+      P(pf, sb);
+      P(nb, sb);
+      P(0, sb);
+    });
+    return p;
+  }
+
+  function buildSkadis(prm) {
+    var mesh = new Mesh();
+    var s = SK;
+    var W = prm.width, tw = s.tab_w;
+    var U = skadisProfile(prm.depth, prm.lip, prm.thick); // union profile incl. clips, (u, v)
+
+    // Body profile without clips: spine + front hook, with the spine back split
+    // where the clips meet it, so interface faces share vertices.
+    var tip = s.spine_t + prm.depth, yb = s.spine_bot, arm = prm.thick, lip = prm.lip;
+    var B = [[0, yb], [tip - 3.0, yb], [tip, yb + 3.0], [tip, yb + arm + lip - 2.0],
+      [tip - 2.0, yb + arm + lip], [tip - s.lip_t, yb + arm + lip],
+      [tip - s.lip_t - 0.6, yb + arm + 1.2], [s.spine_t, yb + arm],
+      [s.spine_t, s.spine_top], [0, s.spine_top]];
+    [0, -s.pitch].forEach(function (sb) { B.push([0, sb + s.neck_top]); B.push([0, sb]); });
+
+    // Clip parts behind the spine (u <= 0), one polygon per clip.
+    var pb = -s.board_gap - s.plate_t, pf = -s.board_gap + 0.01, nb = -s.board_gap - 0.01;
+    var clips = [0, -s.pitch].map(function (sb) {
+      return [[pb, sb - s.drop], [pf, sb - s.drop], [pf, sb], [nb, sb], [0, sb],
+        [0, sb + s.neck_top], [nb, sb + s.neck_top], [nb, sb - s.drop + s.plate_h], [pb, sb - s.drop + s.plate_h]];
+    });
+
+    var uMin = Infinity, vMin = Infinity;
+    U.forEach(function (q) { uMin = Math.min(uMin, q[0]); vMin = Math.min(vMin, q[1]); });
+    function M(poly) { return poly.map(function (q) { return [q[0] - uMin, q[1] - vMin]; }); }
+    U = M(U); B = M(B); clips = clips.map(M);
+    if (signedArea(U) < 0) U.reverse();
+    if (signedArea(B) < 0) B.reverse();
+    clips.forEach(function (c) { if (signedArea(c) < 0) c.reverse(); });
+
+    // Clip columns along X: one at x = 0, a second at x = 40 mm when the hook is wide enough.
+    var cols = [[0, tw]];
+    if (W >= s.col_pitch + tw - 1e-9) cols.push([s.col_pitch, s.col_pitch + tw]);
+    function inCol(x) { return cols.some(function (c) { return x > c[0] - 1e-9 && x < c[1] + 1e-9; }); }
+
+    var xs = [0, W];
+    cols.forEach(function (c) { c.forEach(function (x) { if (x > 1e-9 && x < W - 1e-9) xs.push(x); }); });
+    xs.sort(function (a, b) { return a - b; });
+    xs = xs.filter(function (x, i) { return i === 0 || x - xs[i - 1] > 1e-9; });
+
+    // Vertex cache per x plane, keyed by (Y, Z).
+    var planes = {};
+    function vid(x, p) {
+      var k = x.toFixed(5);
+      var pl = planes[k] || (planes[k] = new Map());
+      var pk = p[0].toFixed(5) + "," + p[1].toFixed(5);
+      if (!pl.has(pk)) pl.set(pk, mesh.vert(x, p[0], p[1]));
+      return pl.get(pk);
+    }
+    // Cap in plane x. (Y, Z, X) right-handed: CCW polygon in (Y, Z) faces +X.
+    function cap(x, poly, plusX) {
+      var ids = poly.map(function (p) { return vid(x, p); });
+      earClip(poly).forEach(function (t) {
+        if (plusX) mesh.tri(ids[t[0]], ids[t[1]], ids[t[2]]);
+        else mesh.tri(ids[t[0]], ids[t[2]], ids[t[1]]);
+      });
+    }
+    function walls(x0, x1, poly) {
+      for (var i = 0; i < poly.length; i++) {
+        var p = poly[i], q = poly[(i + 1) % poly.length];
+        var a = vid(x0, p), b = vid(x1, p), c = vid(x1, q), d = vid(x0, q);
+        mesh.quad(a, d, c, b);
+      }
+    }
+    for (var k = 0; k < xs.length - 1; k++) {
+      var x0 = xs[k], x1 = xs[k + 1];
+      walls(x0, x1, inCol((x0 + x1) / 2) ? U : B);
+    }
+    // End caps
+    cap(0, inCol(1e-6) ? U : B, false);
+    cap(W, inCol(W - 1e-6) ? U : B, true);
+    // Interfaces where the profile changes: exposed clip faces.
+    for (k = 1; k < xs.length - 1; k++) {
+      var left = inCol(xs[k] - 1e-6), right = inCol(xs[k] + 1e-6);
+      if (left === right) continue;
+      var x = xs[k];
+      clips.forEach(function (c) {
+        // left union, right body: clip continues on the left, exposed face looks +X
+        cap(x, c, left && !right);
+      });
+    }
+    return { mesh: mesh, columns: cols.length };
+  }
+
+  /* ------------------------------------------------------------------
+     Gridfinity bin. Lofted rounded rectangles, base profile from
+     gridfinity-1x1-test-bin.scad. One closed shell: separate feet below
+     z = 4.75, body with cavity above, underside of the body in the gaps
+     between feet.
+     ------------------------------------------------------------------ */
+  var GF = {
+    pitch: 42, clearance: 0.5, corner_r: 3.75,
+    ch_low: 0.80, straight: 1.80, ch_high: 2.15,
+    unit_h: 7, arc_n: 12
+  };
+  GF.foot = GF.pitch - GF.clearance;            // 41.5
+  GF.base_h = GF.ch_low + GF.straight + GF.ch_high; // 4.75
+
+  function roundedRect(cx, cy, sx, sy, r, n) {
+    r = Math.max(0.05, Math.min(r, sx / 2 - 0.01, sy / 2 - 0.01));
+    var hx = sx / 2 - r, hy = sy / 2 - r, pts = [];
+    var corners = [[cx + hx, cy + hy, 0], [cx - hx, cy + hy, 90], [cx - hx, cy - hy, 180], [cx + hx, cy - hy, 270]];
+    corners.forEach(function (c) {
+      for (var i = 0; i <= n; i++) {
+        var ang = (c[2] + 90 * i / n) * Math.PI / 180;
+        pts.push([c[0] + r * Math.cos(ang), c[1] + r * Math.sin(ang)]);
+      }
+    });
+    return pts; // CCW
+  }
+  function avg(pts, k) { var t = 0; pts.forEach(function (p) { t += p[k]; }); return t / pts.length; }
+
+  function pointInPoly(pt, poly) {
+    var inside = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      var a = poly[i], b = poly[j];
+      if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+    }
+    return inside;
+  }
+
+  /* Region inside outer polygon and outside hole polygons, all at height z.
+     Faces point down (-Z). Boundary edges are split at shared vertices. */
+  function underside(mesh, outer, holes, z) {
+    var EPS = 1e-6;
+    var polys = [outer].concat(holes);
+    var segs = [];
+    polys.forEach(function (p) {
+      for (var i = 0; i < p.length; i++) segs.push([p[i], p[(i + 1) % p.length]]);
+    });
+    var verts = [];
+    polys.forEach(function (p) { p.forEach(function (q) { verts.push(q); }); });
+    function pk(p) { return Math.round(p[0] * 1e5) + "," + Math.round(p[1] * 1e5); }
+    var atoms = new Map();
+    segs.forEach(function (sg) {
+      var a = sg[0], b = sg[1];
+      var dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
+      var ts = [0, 1];
+      verts.forEach(function (v) {
+        var t = ((v[0] - a[0]) * dx + (v[1] - a[1]) * dy) / L2;
+        if (t <= EPS || t >= 1 - EPS) return;
+        var px = a[0] + t * dx, py = a[1] + t * dy;
+        if (Math.hypot(px - v[0], py - v[1]) < 1e-5) ts.push(t);
+      });
+      ts.sort(function (p, q) { return p - q; });
+      for (var i = 0; i < ts.length - 1; i++) {
+        if (ts[i + 1] - ts[i] < EPS) continue;
+        var p = [a[0] + ts[i] * dx, a[1] + ts[i] * dy], q = [a[0] + ts[i + 1] * dx, a[1] + ts[i + 1] * dy];
+        var kp = pk(p), kq = pk(q);
+        var id = kp < kq ? kp + "|" + kq : kq + "|" + kp;
+        if (!atoms.has(id)) atoms.set(id, [p, q]);
+      }
+    });
+    function exposed(pt) {
+      if (!pointInPoly(pt, outer)) return false;
+      for (var i = 0; i < holes.length; i++) if (pointInPoly(pt, holes[i])) return false;
+      return true;
+    }
+    var directed = [];
+    atoms.forEach(function (sg) {
+      var p = sg[0], q = sg[1];
+      var mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      var dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy);
+      var nx = -dy / L, ny = dx / L, e = 0.001;
+      var left = exposed([mx + nx * e, my + ny * e]);
+      var right = exposed([mx - nx * e, my - ny * e]);
+      if (left && !right) directed.push([p, q]);
+      else if (right && !left) directed.push([q, p]);
+    });
+    // stitch loops
+    var out = new Map();
+    directed.forEach(function (d, i) { var k = pk(d[0]); if (!out.has(k)) out.set(k, []); out.get(k).push(i); });
+    var used = directed.map(function () { return false; });
+    var loops = [];
+    directed.forEach(function (d, i0) {
+      if (used[i0]) return;
+      var loop = [], i = i0, guard = 0;
+      while (!used[i] && guard++ < 100000) {
+        used[i] = true;
+        loop.push(directed[i][0]);
+        var cands = (out.get(pk(directed[i][1])) || []).filter(function (c) { return !used[c]; });
+        if (!cands.length) break;
+        i = cands[0];
+      }
+      if (loop.length >= 3) loops.push(loop);
+    });
+    if (!loops.length) return;
+    // Positive loops bound a connected part of the underside; negative loops are
+    // holes (feet that do not touch the outer wall). A row or column of cells
+    // has several separate gap regions.
+    var parts = loops.filter(function (l) { return signedArea(l) > 0; }).map(function (l) { return { outer: l, holes: [] }; });
+    loops.filter(function (l) { return signedArea(l) < 0; }).forEach(function (h) {
+      var best = null;
+      parts.forEach(function (pt) {
+        if (pointInPoly(h[0], pt.outer) && (!best || Math.abs(signedArea(pt.outer)) < Math.abs(signedArea(best.outer)))) best = pt;
+      });
+      if (best) best.holes.push(h);
+    });
+    parts.forEach(function (pt) {
+      var merged = bridgeHoles(pt.outer, pt.holes);
+      var ids = merged.map(function (p) { return mesh.vert(p[0], p[1], z); });
+      earClip(merged).forEach(function (t) {
+        mesh.tri(ids[t[0]], ids[t[2]], ids[t[1]]); // downward
+      });
+    });
+  }
+
+  function segIntersect(a, b, c, d) {
+    var r = [b[0] - a[0], b[1] - a[1]], s = [d[0] - c[0], d[1] - c[1]];
+    var den = r[0] * s[1] - r[1] * s[0];
+    if (Math.abs(den) < 1e-12) return null;
+    var t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / den;
+    var u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den;
+    if (t < -1e-9 || t > 1 + 1e-9 || u < -1e-9 || u > 1 + 1e-9) return null;
+    return { t: t, p: [a[0] + t * r[0], a[1] + t * r[1]] };
+  }
+
+  /* Bridge CW holes into a CCW outer loop (mapbox earcut approach, simplified). */
+  function bridgeHoles(outer, holes) {
+    var poly = outer.slice();
+    holes = holes.slice().sort(function (a, b) {
+      return Math.max.apply(null, b.map(function (p) { return p[0]; })) - Math.max.apply(null, a.map(function (p) { return p[0]; }));
+    });
+    holes.forEach(function (hole) {
+      // rightmost hole vertex
+      var mi = 0;
+      hole.forEach(function (p, i) { if (p[0] > hole[mi][0] || (p[0] === hole[mi][0] && p[1] < hole[mi][1])) mi = i; });
+      var m = hole[mi];
+      // closest intersection of ray from m to +X with polygon edges
+      var best = null;
+      for (var i = 0; i < poly.length; i++) {
+        var a = poly[i], b = poly[(i + 1) % poly.length];
+        if ((a[1] > m[1]) === (b[1] > m[1])) continue;
+        var x = a[0] + (m[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]);
+        if (x < m[0] - 1e-9) continue;
+        if (!best || x < best.x) best = { x: x, i: a[1] < b[1] ? i : (i + 1) % poly.length, a: a, b: b };
+      }
+      if (!best) return;
+      var cand = poly[best.i];
+      // find a visible vertex if the intersection is not a vertex
+      var ix = [best.x, m[1]];
+      if (Math.hypot(cand[0] - ix[0], cand[1] - ix[1]) > 1e-9) {
+        var tri = [m, ix, cand];
+        var bestAng = Infinity, bestIdx = best.i;
+        for (var j = 0; j < poly.length; j++) {
+          var p = poly[j];
+          if (p[0] < m[0] - 1e-9 || p[0] > best.x + 1e-9) continue;
+          if (Math.abs(p[0] - m[0]) < 1e-12 && Math.abs(p[1] - m[1]) < 1e-12) continue;
+          var inside = pointInTri(p, tri[0], tri[1], tri[2]);
+          if (!inside) continue;
+          var ang = Math.abs(p[1] - m[1]) / Math.max(p[0] - m[0], 1e-12);
+          if (ang < bestAng) { bestAng = ang; bestIdx = j; }
+        }
+        cand = poly[bestIdx];
+        best.i = bestIdx;
+      }
+      // splice hole into polygon at bridge
+      var hrot = hole.slice(mi).concat(hole.slice(0, mi));
+      poly = poly.slice(0, best.i + 1).concat(hrot, [hrot[0]], poly.slice(best.i));
+    });
+    return poly;
+  }
+  function pointInTri(p, a, b, c) {
+    var d1 = cross2(a, b, p), d2 = cross2(b, c, p), d3 = cross2(c, a, p);
+    var neg = d1 < -1e-12 || d2 < -1e-12 || d3 < -1e-12;
+    var pos = d1 > 1e-12 || d2 > 1e-12 || d3 > 1e-12;
+    return !(neg && pos);
+  }
+
+  function splitRingAtPoints(ring, pts) {
+    var out = [];
+    for (var i = 0; i < ring.length; i++) {
+      var a = ring[i], b = ring[(i + 1) % ring.length];
+      out.push(a);
+      var dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
+      var hits = [];
+      pts.forEach(function (v) {
+        var t = ((v[0] - a[0]) * dx + (v[1] - a[1]) * dy) / L2;
+        if (t <= 1e-7 || t >= 1 - 1e-7) return;
+        if (Math.hypot(a[0] + t * dx - v[0], a[1] + t * dy - v[1]) < 1e-5) hits.push(t);
+      });
+      hits.sort(function (p, q) { return p - q; });
+      hits.forEach(function (t, k) {
+        if (k && t - hits[k - 1] < 1e-7) return;
+        out.push([a[0] + t * dx, a[1] + t * dy]);
+      });
+    }
+    return out;
+  }
+
+  /* Top rim between outer ring (CCW) and inner ring (CCW), possibly different
+     point counts. Both rings are star-shaped around the origin. Upward faces. */
+  function rimBetween(mesh, outerPts, outerIds, innerPts, innerIds) {
+    var no = outerPts.length, ni = innerPts.length;
+    function ang(p) { var a = Math.atan2(p[1], p[0]); return a < 0 ? a + 2 * Math.PI : a; }
+    // start at the outer vertex with smallest angle, and the inner vertex with smallest angle
+    var so = 0, si = 0;
+    for (var q = 1; q < no; q++) if (ang(outerPts[q]) < ang(outerPts[so])) so = q;
+    for (q = 1; q < ni; q++) if (ang(innerPts[q]) < ang(innerPts[si])) si = q;
+    var io = 0, ii = 0;
+    while (io < no || ii < ni) {
+      var oCur = (so + io) % no, iCur = (si + ii) % ni;
+      var oNextA = io + 1 < no ? ang(outerPts[(so + io + 1) % no]) : Infinity;
+      var iNextA = ii + 1 < ni ? ang(innerPts[(si + ii + 1) % ni]) : Infinity;
+      if (io >= no) oNextA = Infinity;
+      if (ii >= ni) iNextA = Infinity;
+      var advanceOuter;
+      if (io >= no) advanceOuter = false;
+      else if (ii >= ni) advanceOuter = true;
+      else advanceOuter = oNextA <= iNextA;
+      if (advanceOuter) {
+        var oNext = (so + io + 1) % no;
+        mesh.tri(outerIds[oCur], outerIds[oNext], innerIds[iCur]);
+        io++;
+      } else {
+        var iNext = (si + ii + 1) % ni;
+        mesh.tri(outerIds[oCur], innerIds[iNext], innerIds[iCur]);
+        ii++;
+      }
+    }
+  }
+
+  function buildGridfinity(prm) {
+    var mesh = new Mesh();
+    var nx = prm.gx, ny = prm.gy, n = GF.arc_n;
+    var H = prm.units * GF.unit_h;
+    var wall = prm.wall;
+    var floorT = Math.max(1.2, wall);
+    var floorZ = GF.base_h + floorT;
+    var sx = nx * GF.pitch - GF.clearance, sy = ny * GF.pitch - GF.clearance;
+
+    var outer = roundedRect(0, 0, sx, sy, GF.corner_r, n);
+    // Split the body outline where a foot outline meets it, so the wall,
+    // rim and underside share the same edge pieces (no T-junctions).
+    var footTopPts = [];
+    for (var fa = 0; fa < nx; fa++) for (var fb = 0; fb < ny; fb++) {
+      roundedRect((fa - (nx - 1) / 2) * GF.pitch, (fb - (ny - 1) / 2) * GF.pitch, GF.foot, GF.foot, GF.corner_r, n)
+        .forEach(function (p) { footTopPts.push(p); });
+    }
+    outer = splitRingAtPoints(outer, footTopPts);
+    var innerR = Math.max(GF.corner_r - wall, 0.6);
+    var inner = roundedRect(0, 0, sx - 2 * wall, sy - 2 * wall, innerR, n);
+    var mo = outer.length, mi = inner.length, i, j;
+    var ob = [], ot = [], ib = [], it = [];
+    for (i = 0; i < mo; i++) ob.push(mesh.vert(outer[i][0], outer[i][1], GF.base_h));
+    for (i = 0; i < mo; i++) ot.push(mesh.vert(outer[i][0], outer[i][1], H));
+    for (i = 0; i < mi; i++) ib.push(mesh.vert(inner[i][0], inner[i][1], floorZ));
+    for (i = 0; i < mi; i++) it.push(mesh.vert(inner[i][0], inner[i][1], H));
+    for (i = 0; i < mo; i++) {
+      j = (i + 1) % mo;
+      mesh.quad(ob[i], ob[j], ot[j], ot[i]);
+    }
+    for (i = 0; i < mi; i++) {
+      j = (i + 1) % mi;
+      mesh.quad(ib[i], it[i], it[j], ib[j]);
+    }
+    rimBetween(mesh, outer, ot, inner, it);
+    var cf = mesh.vert(0, 0, floorZ);
+    for (i = 0; i < mi; i++) mesh.tri(cf, ib[i], ib[(i + 1) % mi]);
+
+    var size_top = GF.foot;
+    var size_mid = size_top - 2 * GF.ch_high;
+    var size_bot = size_mid - 2 * GF.ch_low;
+    var r_top = GF.corner_r, r_mid = r_top - GF.ch_high, r_bot = r_mid - GF.ch_low;
+    var footTops = [];
+    for (var a = 0; a < nx; a++) {
+      for (var b = 0; b < ny; b++) {
+        var cx = (a - (nx - 1) / 2) * GF.pitch, cy = (b - (ny - 1) / 2) * GF.pitch;
+        var layers = [
+          { z: 0, pts: roundedRect(cx, cy, size_bot, size_bot, r_bot, n) },
+          { z: GF.ch_low, pts: roundedRect(cx, cy, size_mid, size_mid, r_mid, n) },
+          { z: GF.ch_low + GF.straight, pts: roundedRect(cx, cy, size_mid, size_mid, r_mid, n) },
+          { z: GF.base_h, pts: roundedRect(cx, cy, size_top, size_top, r_top, n) }
+        ];
+        footTops.push(layers[3].pts);
+        var rings = layers.map(function (L) { return L.pts.map(function (p) { return mesh.vert(p[0], p[1], L.z); }); });
+        for (var k = 0; k < rings.length - 1; k++) {
+          var mf = rings[k].length;
+          for (i = 0; i < mf; i++) {
+            j = (i + 1) % mf;
+            mesh.quad(rings[k][i], rings[k][j], rings[k + 1][j], rings[k + 1][i]);
+          }
+        }
+        var c0 = mesh.vert(cx, cy, 0);
+        var mb = rings[0].length;
+        for (i = 0; i < mb; i++) mesh.tri(c0, rings[0][(i + 1) % mb], rings[0][i]);
+      }
+    }
+
+    if (nx === 1 && ny === 1) {
+      // Foot top equals the body outline: join foot wall directly to body wall. No underside.
+    } else {
+      underside(mesh, outer, footTops, GF.base_h);
+    }
+    return { mesh: mesh, height: H, floorZ: floorZ };
+  }
+
+  /* ------------------------------------------------------------------
+     Checks, volume, binary STL
+     ------------------------------------------------------------------ */
+  function key(p) { return Math.round(p[0] * 1e4) + "," + Math.round(p[1] * 1e4) + "," + Math.round(p[2] * 1e4); }
+
+  function analyse(mesh) {
+    var edges = new Map(), shells = [], parent = [], degen = 0, bad = 0;
+    var vol = 0, min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+    function find(x) { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+    mesh.v.forEach(function () { parent.push(parent.length); });
+    mesh.f.forEach(function (f) {
+      var A = mesh.v[f[0]], B = mesh.v[f[1]], C = mesh.v[f[2]];
+      [A, B, C].forEach(function (p) {
+        for (var k = 0; k < 3; k++) {
+          if (!isFinite(p[k])) bad++;
+          min[k] = Math.min(min[k], p[k]); max[k] = Math.max(max[k], p[k]);
+        }
+      });
+      var ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2];
+      var vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      if (Math.sqrt(nx * nx + ny * ny + nz * nz) / 2 < 1e-9) degen++;
+      vol += (A[0] * (B[1] * C[2] - B[2] * C[1]) - A[1] * (B[0] * C[2] - B[2] * C[0]) + A[2] * (B[0] * C[1] - B[1] * C[0])) / 6;
+      var ks = [key(A), key(B), key(C)];
+      for (var e = 0; e < 3; e++) {
+        var p = ks[e], q = ks[(e + 1) % 3];
+        var id = p < q ? p + "|" + q : q + "|" + p;
+        var rec = edges.get(id) || { n: 0, dir: 0 };
+        rec.n++; rec.dir += p < q ? 1 : -1;
+        edges.set(id, rec);
+        var ra = find(f[e]), rb = find(f[(e + 1) % 3]);
+        if (ra !== rb) parent[ra] = rb;
+      }
+    });
+    var open = 0, nonManifold = 0, flipped = 0;
+    edges.forEach(function (r) { if (r.n === 1) open++; else if (r.n > 2) nonManifold++; else if (r.dir !== 0) flipped++; });
+    var set = {};
+    mesh.f.forEach(function (f) { set[find(f[0])] = 1; });
+    return {
+      triangles: mesh.f.length, openEdges: open, nonManifoldEdges: nonManifold, flippedEdges: flipped,
+      degenerate: degen, nonFinite: bad, shells: Object.keys(set).length,
+      volumeMm3: vol, min: min, max: max,
+      watertight: open === 0 && nonManifold === 0 && flipped === 0 && degen === 0 && bad === 0
+    };
+  }
+
+  function toBinarySTL(mesh, label) {
+    var n = mesh.f.length;
+    var buf = new ArrayBuffer(84 + 50 * n);
+    var dv = new DataView(buf);
+    var header = "ROSASEN AS parametric generator - " + label;
+    for (var h = 0; h < 80; h++) dv.setUint8(h, h < header.length ? header.charCodeAt(h) & 0x7f : 0);
+    dv.setUint32(80, n, true);
+    var o = 84;
+    for (var i = 0; i < n; i++) {
+      var f = mesh.f[i], A = mesh.v[f[0]], B = mesh.v[f[1]], C = mesh.v[f[2]];
+      var ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2];
+      var vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      var len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+      dv.setFloat32(o, nx / len, true); dv.setFloat32(o + 4, ny / len, true); dv.setFloat32(o + 8, nz / len, true);
+      var vs = [A, B, C];
+      for (var k = 0; k < 3; k++) {
+        dv.setFloat32(o + 12 + k * 12, vs[k][0], true);
+        dv.setFloat32(o + 16 + k * 12, vs[k][1], true);
+        dv.setFloat32(o + 20 + k * 12, vs[k][2], true);
+      }
+      dv.setUint16(o + 48, 0, true);
+      o += 50;
+    }
+    return buf;
+  }
+
+  /* ------------------------------------------------------------------
+     Preview: isometric canvas
+     ------------------------------------------------------------------ */
+  var canvas = document.getElementById("view");
+  function draw(mesh, info, title) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cssW = canvas.clientWidth || 320;
+    var cssH = Math.round(cssW * 0.75);
+    canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
+    canvas.style.height = cssH + "px";
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    var cx = (info.min[0] + info.max[0]) / 2, cy = (info.min[1] + info.max[1]) / 2;
+    var ca = Math.cos(Math.PI / 6), sa = Math.sin(Math.PI / 6);
+    function proj(p) {
+      var x = p[0] - cx, y = p[1] - cy, z = p[2];
+      return [(x - y) * ca, (x + y) * sa - z, (x + y) * ca + z * 0.5];
+    }
+    var pts = mesh.v.map(proj);
+    var bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+    pts.forEach(function (p) { bx0 = Math.min(bx0, p[0]); bx1 = Math.max(bx1, p[0]); by0 = Math.min(by0, p[1]); by1 = Math.max(by1, p[1]); });
+    var pad = 46;
+    var scale = Math.min((cssW - 2 * pad) / Math.max(bx1 - bx0, 1e-6), (cssH - 2 * pad - 10) / Math.max(by1 - by0, 1e-6));
+    var ox = cssW / 2 - (bx0 + bx1) / 2 * scale, oy = cssH / 2 - (by0 + by1) / 2 * scale + 4;
+    function S(p) { return [ox + p[0] * scale, oy + p[1] * scale]; }
+
+    var light = [-0.35, -0.5, 0.79];
+    var faces = mesh.f.map(function (f, i) {
+      var A = mesh.v[f[0]], B = mesh.v[f[1]], C = mesh.v[f[2]];
+      var ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2];
+      var vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      var l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+      var d = proj(A)[2] + proj(B)[2] + proj(C)[2];
+      return { f: f, d: d / 3, s: Math.max(0, (nx * light[0] + ny * light[1] + nz * light[2]) / l), i: i };
+    });
+    faces.sort(function (p, q) { return p.d - q.d; });
+    var cam = [Math.cos(Math.PI / 6), Math.cos(Math.PI / 6), 0.5];
+    faces.forEach(function (fc) {
+      var A = mesh.v[fc.f[0]], B = mesh.v[fc.f[1]], C = mesh.v[fc.f[2]];
+      var ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2];
+      var vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      if (nx * cam[0] + ny * cam[1] + nz * cam[2] <= 0) return; // back face
+      var t = fc.s;
+      var r = Math.round(120 + 80 * t), g = Math.round(128 + 70 * t), b = Math.round(112 + 62 * t);
+      ctx.beginPath();
+      for (var k = 0; k < 3; k++) { var p = S(pts[fc.f[k]]); if (k === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); }
+      ctx.closePath();
+      ctx.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(47,74,58,0.18)";
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+    });
+
+    // dimension labels
+    ctx.fillStyle = "#1f1d1a";
+    ctx.font = "600 13px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+    ctx.textAlign = "left";
+    var size = info.max.map(function (v, k) { return v - info.min[k]; });
+    ctx.fillText(title, 12, 20);
+    ctx.font = "13px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+    ctx.fillStyle = "#5b554c";
+    ctx.fillText("X " + fmt(size[0]) + " · Y " + fmt(size[1]) + " · Z " + fmt(size[2]) + " mm", 12, 38);
+    // axis marker
+    var org = [cssW - 58, cssH - 22];
+    var axes = [[[1, 0, 0], "X"], [[0, 1, 0], "Y"], [[0, 0, 1], "Z"]];
+    ctx.strokeStyle = "#5b554c"; ctx.fillStyle = "#5b554c"; ctx.lineWidth = 1.2;
+    axes.forEach(function (ax) {
+      var p = proj([ax[0][0] * 22, ax[0][1] * 22, ax[0][2] * 22]);
+      var o = proj([0, 0, 0]);
+      var ex = org[0] + p[0] - o[0], ey = org[1] + p[1] - o[1];
+      ctx.beginPath(); ctx.moveTo(org[0], org[1]); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.fillText(ax[1], ex + (ex >= org[0] ? 3 : -11), ey + 4);
+    });
+  }
+  function fmt(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+
+  /* ------------------------------------------------------------------
+     UI
+     ------------------------------------------------------------------ */
+  var state = { mode: "skadis" };
+  var current = null;
+
+  var defs = {
+    skadis: [
+      { id: "sk-depth", key: "depth", min: 15, max: 80, step: 0.5, def: 25 },
+      { id: "sk-lip", key: "lip", min: 3, max: 30, step: 0.5, def: 8 },
+      { id: "sk-width", key: "width", min: 4.6, max: 84.6, step: 0.1, def: 4.6 },
+      { id: "sk-thick", key: "thick", min: 3, max: 12, step: 0.5, def: 5 }
+    ],
+    gridfinity: [
+      { id: "gf-x", key: "gx", min: 1, max: 4, step: 1, def: 1 },
+      { id: "gf-y", key: "gy", min: 1, max: 4, step: 1, def: 1 },
+      { id: "gf-u", key: "units", min: 2, max: 8, step: 1, def: 3 },
+      { id: "gf-wall", key: "wall", min: 0.8, max: 3, step: 0.1, def: 1.2 }
+    ]
+  };
+
+  function clamp(v, d) {
+    v = Number(v);
+    if (!isFinite(v)) v = d.def;
+    v = Math.min(d.max, Math.max(d.min, v));
+    v = Math.round(v / d.step) * d.step;
+    return Math.round(v * 1000) / 1000;
+  }
+  function readParams(mode) {
+    var p = {};
+    defs[mode].forEach(function (d) { p[d.key] = clamp(document.getElementById(d.id).value, d); });
+    return p;
+  }
+  function build(mode, p) {
+    return mode === "skadis" ? buildSkadis(p) : buildGridfinity(p);
+  }
+  function fileName(mode, p) {
+    if (mode === "skadis") return "skadis-hook-d" + p.depth + "-lip" + p.lip + "-w" + p.width + "-t" + p.thick + ".stl";
+    return "gridfinity-bin-" + p.gx + "x" + p.gy + "-" + p.units + "u-wall" + p.wall + ".stl";
+  }
+
+  function update() {
+    var mode = state.mode;
+    var p = readParams(mode);
+    var res = build(mode, p);
+    var info = analyse(res.mesh);
+    current = { mode: mode, params: p, mesh: res.mesh, info: info, res: res };
+    draw(res.mesh, info, mode === "skadis" ? "SKÅDIS hook" : "Gridfinity bin");
+    var size = info.max.map(function (v, k) { return v - info.min[k]; });
+    document.getElementById("st-size").textContent = fmt(size[0]) + " × " + fmt(size[1]) + " × " + fmt(size[2]) + " mm";
+    document.getElementById("st-vol").textContent = (info.volumeMm3 / 1000).toFixed(1) + " cm³";
+    document.getElementById("st-fil").textContent = "about " + (info.volumeMm3 / 1000 * 1.24).toFixed(1) + " g solid, less with infill";
+    document.getElementById("st-tri").textContent = String(info.triangles);
+    document.getElementById("st-mesh").textContent = info.watertight
+      ? "Closed, Z min " + info.min[2].toFixed(1) + " mm"
+      : "Check failed";
+    var warn = document.getElementById("warn");
+    var msg = "";
+    if (mode === "skadis" && p.width > SK.tab_w + 1e-9 && res.columns === 1) {
+      msg = "Wider than 4.6 mm, the hook is wider than one slot column. A second pair of clips is added from " + (SK.col_pitch + SK.tab_w) + " mm width.";
+    }
+    warn.hidden = !msg;
+    warn.textContent = msg;
+    canvas.setAttribute("aria-label", (mode === "skadis" ? "SKÅDIS hook" : "Gridfinity bin") + ", " + fmt(size[0]) + " by " + fmt(size[1]) + " by " + fmt(size[2]) + " millimetres");
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    ["skadis", "gridfinity"].forEach(function (m) {
+      var tab = document.getElementById("tab-" + m);
+      var on = m === mode;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+      document.getElementById("panel-" + m).hidden = !on;
+    });
+    document.getElementById("status").textContent = "";
+    update();
+  }
+
+  Object.keys(defs).forEach(function (mode) {
+    defs[mode].forEach(function (d) {
+      var r = document.getElementById(d.id), num = document.getElementById(d.id + "-n");
+      r.addEventListener("input", function () { num.value = r.value; update(); });
+      num.addEventListener("input", function () {
+        if (num.value === "") return;
+        var v = Number(num.value);
+        if (!isFinite(v)) return;
+        r.value = String(Math.min(d.max, Math.max(d.min, v)));
+        update();
+      });
+      num.addEventListener("change", function () { var v = clamp(num.value, d); num.value = v; r.value = v; update(); });
+    });
+  });
+
+  ["skadis", "gridfinity"].forEach(function (m) {
+    document.getElementById("tab-" + m).addEventListener("click", function () { setMode(m); });
+  });
+  document.querySelector(".tabs").addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      setMode(state.mode === "skadis" ? "gridfinity" : "skadis");
+      document.getElementById("tab-" + state.mode).focus();
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-reset]"), function (btn) {
+    btn.addEventListener("click", function () {
+      defs[btn.getAttribute("data-reset")].forEach(function (d) {
+        document.getElementById(d.id).value = d.def;
+        document.getElementById(d.id + "-n").value = d.def;
+      });
+      update();
+    });
+  });
+  window.addEventListener("resize", function () { if (current) draw(current.mesh, current.info, current.mode === "skadis" ? "SKÅDIS hook" : "Gridfinity bin"); });
+
+  document.getElementById("download").addEventListener("click", function () {
+    var status = document.getElementById("status");
+    try {
+      update();
+      if (!current.info.watertight) throw new Error("mesh check failed");
+      var buf = toBinarySTL(current.mesh, fileName(current.mode, current.params));
+      var blob = new Blob([buf], { type: "model/stl" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = fileName(current.mode, current.params);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      status.classList.remove("error");
+      status.textContent = "Saved " + a.download + " (" + current.info.triangles + " triangles).";
+    } catch (err) {
+      status.classList.add("error");
+      status.textContent = "Could not create the STL file.";
+    }
+  });
+
+  // Exposed for automated tests.
+  window.STLGenerator = {
+    build: function (mode, params) {
+      var p = {};
+      defs[mode].forEach(function (d) { p[d.key] = params && params[d.key] != null ? clamp(params[d.key], d) : d.def; });
+      var res = build(mode, p);
+      return { params: p, mesh: res.mesh, info: analyse(res.mesh), stl: toBinarySTL(res.mesh, fileName(mode, p)), fileName: fileName(mode, p) };
+    },
+    current: function () { return current; }
+  };
+
+  update();
+})();
+</script>
+</body>
+</html>

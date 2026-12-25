@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gratis fakturagenerator med KID (MOD10/MOD11) – lag PDF-faktura | ROSÅSEN AS</title>
+<meta name="description" content="Gratis norsk fakturagenerator: lag faktura med automatisk KID etter MOD10 eller MOD11, MVA 25, 15, 12 eller 0 %, forfallsdato og forhåndsvisning. Lagre som PDF med utskrift. Alt skjer i nettleseren.">
+<link rel="canonical" href="https://rosaasen.github.io/faktura.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Gratis fakturagenerator med KID (MOD10/MOD11)">
+<meta property="og:description" content="Gratis norsk fakturagenerator: lag faktura med automatisk KID etter MOD10 eller MOD11, MVA 25, 15, 12 eller 0 %, forfallsdato og forhåndsvisning. Lagre som PDF med utskrift. Alt skjer i nettleseren.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/faktura.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gratis fakturagenerator med KID (MOD10/MOD11)">
+<meta name="twitter:description" content="Gratis norsk fakturagenerator: lag faktura med automatisk KID etter MOD10 eller MOD11, MVA 25, 15, 12 eller 0 %, forfallsdato og forhåndsvisning. Lagre som PDF med utskrift. Alt skjer i nettleseren.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fakturagenerator med KID (MOD10/MOD11)",
+  "url": "https://rosaasen.github.io/faktura.html",
+  "description": "Gratis norsk fakturagenerator: lag faktura med automatisk KID etter MOD10 eller MOD11, MVA 25, 15, 12 eller 0 %, forfallsdato og forhåndsvisning. Lagre som PDF med utskrift. Alt skjer i nettleseren.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb-NO",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+<style>
+#faktura-skjema { max-width: 52rem; }
+textarea { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid #9c9385; border-radius: var(--radius); padding: .6rem .7rem; min-height: 4.2rem; resize: vertical; }
+.linjer-wrap { overflow-x: auto; margin-top: .5rem; }
+table.linjer input, table.linjer select { min-width: 0; padding: .45rem .5rem; }
+table.linjer .l-besk { min-width: 9rem; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+button.fjern { margin: 0; padding: .35rem .6rem; min-height: 2.4rem; background: transparent; color: var(--error); border-color: var(--error); font-size: .9rem; }
+button.sekundaer { background: transparent; color: var(--accent); }
+.hint.ok, .kid-status.ok { color: var(--accent); font-weight: 600; }
+.hint.feil, .kid-status.feil { color: var(--error); font-weight: 600; }
+.kid-status { margin: .5rem 0 0; }
+#kid-ut { margin-top: .8rem; }
+.sumlinje { font-weight: 700; margin-top: .8rem; }
+.forhandsvisning { background: #fff; color: #111; border: 1px solid var(--line); padding: 1.5rem; margin-top: 1rem; max-width: 52rem; }
+.inv-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-bottom: 2px solid #222; padding-bottom: .8rem; }
+.inv-title { font-family: Georgia, "Times New Roman", serif; font-size: 2rem; margin: 0; font-weight: 500; }
+.inv-seller { text-align: right; }
+.inv-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin: 1.2rem 0; }
+.inv-label { color: #555; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+.forhandsvisning table { background: #fff; font-size: .95rem; }
+.inv-facts th, .inv-facts td, .inv-sum th, .inv-sum td { border: 0; padding: .15rem .6rem .15rem 0; }
+.inv-lines { margin: 1rem 0; }
+.inv-lines th, .inv-lines td { border-left: 0; border-right: 0; }
+.inv-sum { margin-left: auto; width: auto; }
+.inv-sum td { text-align: right; padding-left: 1.5rem; }
+.inv-total th, .inv-total td { border-top: 2px solid #222; font-weight: 700; font-size: 1.1rem; }
+.inv-pay { margin-top: 1.2rem; border-top: 1px solid #ccc; padding-top: .6rem; }
+.inv-note { margin-top: .8rem; }
+.cta-blokk { margin-top: 1.5rem; }
+@media (max-width: 600px) {
+  .inv-seller { text-align: left; }
+  table.linjer thead { display: none; }
+  table.linjer, table.linjer tbody, table.linjer tr, table.linjer td { display: block; width: 100%; }
+  table.linjer tr.linje { border: 1px solid var(--line); padding: .5rem; margin-bottom: .6rem; }
+  table.linjer td { border: 0; padding: .25rem 0; text-align: left; }
+  table.linjer td[data-label]::before { content: attr(data-label); display: block; font-size: .85rem; color: var(--muted); font-weight: 600; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .skip, .top, .back, .hero, .skjema-del, .cta-blokk, .toolnav, .foot, .no-print, .preview-title { display: none !important; }
+  main.wrap { width: 100%; margin: 0; }
+  section { padding: 0; border: 0; }
+  .forhandsvisning { border: 0; padding: 0; margin: 0; max-width: none; }
+  .inv-seller { text-align: right; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="faktura.html" aria-current="page">Faktura</a>
+      <a href="skattekort-2027.html">Skattekort 2027</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Faktura</p>
+    <h1>Gratis fakturagenerator med KID</h1>
+    <p class="lead">Lag en norsk faktura med automatisk KID etter MOD10 eller MOD11, MVA per linje og forfallsdato. Lagre som PDF med «Skriv ut». Alt skjer i nettleseren din.</p>
+  </section>
+
+  <section class="tool skjema-del" aria-labelledby="h-skjema">
+    <h2 id="h-skjema">Fyll ut fakturaen</h2>
+    <p>Feltene er fylt ut med fiktive eksempeldata. Bytt dem ut med dine egne opplysninger. Ingenting sendes eller lagres.</p>
+    <form id="faktura-skjema" novalidate>
+      <fieldset>
+        <legend>Selger</legend>
+        <label for="selger">Firmanavn</label>
+        <input type="text" id="selger" value="Eksempel AS" autocomplete="off">
+        <div class="row">
+          <div><label for="orgnr">Organisasjonsnummer (9 sifre)</label><input type="text" inputmode="numeric" id="orgnr" value="999 888 777" autocomplete="off"><p class="hint" id="orgnr-status"></p></div>
+          <div><label class="check" for="mva-reg"><input type="checkbox" id="mva-reg" checked> Registrert i Merverdiavgiftsregisteret</label><p class="hint">Vises som «<span id="mva-status">MVA</span>» etter org.nr.</p></div>
+        </div>
+        <label for="selger-adr">Adresse</label>
+        <textarea id="selger-adr" autocomplete="off">Eksempelveien 1
+4700 Eksempelstad</textarea>
+        <label for="selger-kontakt">E-post / telefon (valgfritt)</label>
+        <input type="text" id="selger-kontakt" value="post@eksempel.example" autocomplete="off">
+        <label for="konto">Bankkontonummer (11 sifre)</label>
+        <input type="text" inputmode="numeric" id="konto" value="" placeholder="XXXX.XX.XXXXX" autocomplete="off" aria-describedby="konto-status">
+        <p class="hint" id="konto-status"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kjøper</legend>
+        <label for="kjoper">Navn / firma</label>
+        <input type="text" id="kjoper" value="Kunde Eksempel" autocomplete="off">
+        <label for="kjoper-adr">Adresse</label>
+        <textarea id="kjoper-adr" autocomplete="off">Kundegata 2
+4700 Eksempelstad</textarea>
+        <label for="kjoper-ref">Referanse / kontaktperson (valgfritt)</label>
+        <input type="text" id="kjoper-ref" value="" autocomplete="off">
+      </fieldset>
+
+      <fieldset>
+        <legend>Fakturadetaljer</legend>
+        <div class="row">
+          <div><label for="fakturanr">Fakturanummer</label><input type="text" id="fakturanr" value="1001" autocomplete="off"></div>
+          <div><label for="kundenr">Kundenummer</label><input type="text" inputmode="numeric" id="kundenr" value="123" autocomplete="off"></div>
+        </div>
+        <div class="row">
+          <div><label for="fakturadato">Fakturadato</label><input type="date" id="fakturadato" value="2026-12-25"></div>
+          <div><label for="frist">Betalingsfrist (dager)</label><input type="number" id="frist" value="14" min="0" step="1" inputmode="numeric"></div>
+        </div>
+        <p class="hint">Forfallsdato: <strong id="forfall-ut">–</strong></p>
+        <label for="leveringsdato">Leveringsdato (valgfritt)</label>
+        <input type="date" id="leveringsdato">
+        <label for="notat">Merknad på fakturaen (valgfritt)</label>
+        <textarea id="notat"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>KID</legend>
+        <label for="kid-metode">KID-type</label>
+        <select id="kid-metode">
+          <option value="mod10">MOD10 (Luhn)</option>
+          <option value="mod11">MOD11</option>
+          <option value="ingen">Ingen KID</option>
+        </select>
+        <label for="kid-kilde">Grunnlag</label>
+        <select id="kid-kilde">
+          <option value="bygg">Kundenummer + fakturanummer</option>
+          <option value="egen">Eget grunnlag</option>
+        </select>
+        <div id="kid-bygg-wrap"><p class="hint">Grunnlaget blir kundenummer etterfulgt av fakturanummer. Bare sifre brukes.</p></div>
+        <div id="kid-egen-wrap" hidden>
+          <label for="kid-egen">Eget grunnlag (1–24 sifre)</label>
+          <input type="text" inputmode="numeric" id="kid-egen" value="" autocomplete="off">
+        </div>
+        <div id="kid-unngaa-wrap" hidden>
+          <label class="check" for="kid-unngaa"><input type="checkbox" id="kid-unngaa"> Unngå bindestrek: juster grunnlaget hvis MOD11 gir «-»</label>
+        </div>
+        <div id="kid-ut" class="result" role="status" aria-live="polite"></div>
+        <label for="kid-sjekk">Verifiser en KID</label>
+        <input type="text" id="kid-sjekk" inputmode="numeric" placeholder="Lim inn KID" autocomplete="off" aria-describedby="kid-sjekk-ut">
+        <p class="kid-status" id="kid-sjekk-ut" role="status" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Varelinjer</legend>
+        <div class="linjer-wrap">
+        <table class="linjer">
+          <thead><tr><th scope="col">Beskrivelse</th><th scope="col">Antall</th><th scope="col">Pris eks. MVA</th><th scope="col">MVA</th><th scope="col">Sum eks. MVA</th><th scope="col"><span class="skip">Fjern</span></th></tr></thead>
+          <tbody id="linjer"></tbody>
+        </table>
+        </div>
+        <button type="button" id="legg-til" class="sekundaer">Legg til linje</button>
+        <p class="sumlinje" id="sum-ut" role="status" aria-live="polite"></p>
+        <p class="hint">Er selger ikke MVA-registrert, låses alle linjer til 0 % MVA.</p>
+      </fieldset>
+      <button type="button" id="skriv-ut">Skriv ut / lagre som PDF</button>
+    </form>
+    <details class="sources">
+      <summary>Krav til faktura og KID</summary>
+      <p class="note">Etter bokføringsforskriften § 5-1-1 skal salgsdokumentet blant annet inneholde nummer og dato, partenes navn og adresse, selgers organisasjonsnummer (med «MVA» hvis registrert i Merverdiavgiftsregisteret), ytelsens art og omfang, tidspunkt og sted for levering, pris og eventuell merverdiavgift, og forfallsdato. KID er frivillig og avtales med banken. KID har 2–25 tegn inkludert kontrollsiffer. MOD10 bruker vektene 2, 1, 2, 1 … fra høyre. MOD11 bruker vektene 2, 3, 4, 5, 6, 7 fra høyre; rest 0 gir 0 og rest 1 gir «-». Kontroller alltid fakturaen før den sendes.</p>
+    </details>
+  </section>
+
+  <section class="preview-del" aria-labelledby="h-forh">
+    <h2 id="h-forh" class="preview-title no-print">Forhåndsvisning</h2>
+    <div id="forhandsvisning" class="forhandsvisning" aria-live="polite"></div>
+  </section>
+
+  <section class="cta-blokk" aria-labelledby="h-cta">
+    <h2 id="h-cta">Mer for regnskapet</h2>
+    <p>Ferdige Excel-pakker fra ROSÅSEN AS for årsoppgjør, skatt og byggekalkyler.</p>
+    <p class="cta-row">
+      <a class="btn" href="https://buy.stripe.com/3cIdR86Ro42x3q52CI77O01" rel="noopener">Kjøp Årsoppgjør- og Skattepakke (390 kr)</a>
+      <a class="btn secondary" href="https://buy.stripe.com/6oU3cu8ZwbuZ4u95OU77O02" rel="noopener">Kjøp ByggKalk v1 (390 kr)</a>
+    </p>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+      <li><a href="faktura.html">Fakturagenerator med KID</a></li>
+      <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+<script src="faktura.js" defer></script>
+</body>
+</html>
