@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purring på faktura og inkassovarsel: forsinkelsesrente 2027, purregebyr og frister | ROSÅSEN AS</title>
+<meta name="description" content="Gratis kalkulator for purring på faktura og inkassovarsel: forsinkelsesrente 12,25 % (2026) og 12,50 % (2027) med splitt over årsskiftet, purregebyr 38 kr, betalingsoppfordring 113 kr, standardkompensasjon og lovlige fristdatoer.">
+<link rel="canonical" href="https://rosaasen.github.io/purring-inkasso.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Purring på faktura og inkassovarsel: forsinkelsesrente 2027, purregebyr og frister">
+<meta property="og:description" content="Regn ut forsinkelsesrente for 2026 og 2027, purregebyr, gebyr for betalingsoppfordring og standardkompensasjon, og se tidligste lovlige datoer for purring og inkassovarsel.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/purring-inkasso.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Purring på faktura og inkassovarsel: forsinkelsesrente 2027">
+<meta name="twitter:description" content="Regn ut forsinkelsesrente for 2026 og 2027, purregebyr, gebyr for betalingsoppfordring og standardkompensasjon, og se tidligste lovlige datoer for purring og inkassovarsel.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kalkulator for purring, inkassovarsel og forsinkelsesrente 2027",
+  "url": "https://rosaasen.github.io/purring-inkasso.html",
+  "description": "Gratis kalkulator for purring på faktura og inkassovarsel: forsinkelsesrente 12,25 % (2026) og 12,50 % (2027) med splitt over årsskiftet, purregebyr 38 kr, betalingsoppfordring 113 kr, standardkompensasjon og lovlige fristdatoer.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "browserRequirements": "Krever JavaScript",
+  "inLanguage": "nb",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+<style>
+.eksempler { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.eksempler button { margin-top: 0; background: transparent; color: var(--accent); font-weight: 500; font-size: .95rem; padding: .45rem .8rem; }
+.pakke { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.25rem; max-width: 44rem; }
+.pakke ul { margin: .4rem 0 .6rem; padding-left: 1.2rem; }
+.faq h3 { margin-top: 1.2rem; }
+.faq p { max-width: 68ch; }
+.row > * { min-width: 0; }
+input[type="date"], select { max-width: 100%; min-width: 0; }
+.result .sum { border-top: 1px solid var(--line); padding-top: .4rem; margin-top: .2rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="faktura.html">Faktura</a>
+      <a href="skattekort-2027.html">Skattekort 2027</a>
+      <a href="purring-inkasso.html" aria-current="page">Purring og inkasso</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Purring, inkassovarsel og forsinkelsesrente</p>
+    <h1>Purring på faktura: rente, gebyr og frister</h1>
+    <p class="lead">Regn ut forsinkelsesrente for 2026 og 2027, purregebyr, gebyr for betalingsoppfordring og standardkompensasjon, og se tidligste lovlige datoer. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Fyll inn hovedstol, forfallsdato og datoen renten skal regnes til. Velg skyldnertype og hvilket varsel som sendes, så viser kalkulatoren rente, lovlige gebyrer og fristdatoer.</p>
+    <div class="eksempler" aria-label="Eksempler">
+      <button type="button" class="eks" data-eks="aarsskifte">Eksempel: over årsskiftet 2026/2027</button>
+      <button type="button" class="eks" data-eks="forbruker">Eksempel: forbruker, purring</button>
+      <button type="button" class="eks" data-eks="b2b">Eksempel: bedrift, betalingsoppfordring</button>
+    </div>
+    <form id="form-purring" novalidate>
+      <fieldset>
+        <legend>Kravet</legend>
+        <div class="row">
+          <div><label for="hovedstol">Hovedstol (kr)</label><input type="text" inputmode="decimal" id="hovedstol" name="hovedstol" value="10000"></div>
+          <div><label for="skyldner">Skyldner</label>
+            <select id="skyldner" name="skyldner">
+              <option value="forbruker">Forbruker</option>
+              <option value="b2b" selected>Næringsdrivende (B2B)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div><label for="forfall">Forfallsdato</label><input type="date" id="forfall" name="forfall" value="2026-12-15"></div>
+          <div><label for="betaling">Betalingsdato / rente beregnes til</label><input type="date" id="betaling" name="betaling" value="2027-01-15"></div>
+        </div>
+        <p class="hint">Rentedager telles fra dagen etter forfallsdato til og med betalingsdato.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Varsel og gebyr</legend>
+        <label for="varsel">Hva sendes?</label>
+        <select id="varsel" name="varsel">
+          <option value="ingen">Bare rente, ingen gebyr</option>
+          <option value="purring" selected>Purring eller inkassovarsel (purregebyr / inkassovarselgebyr)</option>
+          <option value="oppfordring">Betalingsoppfordring ved egeninkasso</option>
+        </select>
+        <div class="row">
+          <div><label for="sendt">Utsendelsesdato for purring/inkassovarsel</label><input type="date" id="sendt" name="sendt" value="2027-01-15"></div>
+          <div id="boks-oppfordring"><label for="sendtOppfordring">Utsendelsesdato for betalingsoppfordring</label><input type="date" id="sendtOppfordring" name="sendtOppfordring" value="2027-01-15"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="komp" name="komp"> Krev også standardkompensasjon etter forsinkelsesrenteloven § 3a (bare næringsdrivende)</label>
+      </fieldset>
+      <button type="submit">Beregn</button>
+    </form>
+    <div id="ut-purring" class="result" role="status" aria-live="polite" hidden></div>
+
+    <details class="sources">
+      <summary>Regler, satser og kilder (sjekket 25.12.2026)</summary>
+      <div class="tablewrap">
+        <table>
+          <caption>Satser brukt i kalkulatoren</caption>
+          <thead><tr><th scope="col">Sats</th><th scope="col">Periode</th><th scope="col">Beløp</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Forsinkelsesrente</th><td>01.07.2026–31.12.2026</td><td>12,25 % p.a.</td></tr>
+            <tr><th scope="row">Forsinkelsesrente</th><td>01.01.2027–30.06.2027</td><td>12,50 % p.a.</td></tr>
+            <tr><th scope="row">Standardkompensasjon § 3a (B2B)</th><td>Krav forfalt 01.07.2026–31.12.2026</td><td>430 kr</td></tr>
+            <tr><th scope="row">Standardkompensasjon § 3a (B2B)</th><td>Krav forfalt 01.01.2027–30.06.2027</td><td>420 kr</td></tr>
+            <tr><th scope="row">Inkassosatsen</th><td>Fra 01.01.2026</td><td>750 kr</td></tr>
+            <tr><th scope="row">Purregebyr / inkassovarselgebyr</th><td>1/20 av inkassosatsen, avrundet</td><td>38 kr</td></tr>
+            <tr><th scope="row">Betalingsoppfordring, egeninkasso</th><td>3/20 av inkassosatsen, avrundet</td><td>113 kr</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Forsinkelsesrenten fastsettes hvert halvår (forsinkelsesrenteloven § 3). Endret sats gjelder også krav som allerede løper, derfor deles renten per periode. Renten regnes per kalenderdag med 365 dager i året, og 366 i skuddår. For perioden etter 30.06.2027 brukes 12,50 % foreløpig, til ny sats fastsettes i juni 2027.</p>
+      <p class="note">Standardkompensasjonen følger satsen som gjaldt da kravet forfalt, fordi retten til kompensasjon oppstår når kravet ikke blir betalt ved forfall (§ 3a, jf. § 2). Den gjelder bare når skyldneren er næringsdrivende, ikke forbruker (§ 4 bokstav d). Kreves både § 3a-kompensasjon og gebyr, går det ene til fradrag i det andre (inkassoforskriften § 2-6), slik at summen blir det høyeste av de to.</p>
+      <p class="note">Purregebyr og inkassovarselgebyr kan kreves når varselet er sendt tidligst 14 dager etter forfall (inkassoforskriften § 1-2). Inkassovarselet skal gi minst 14 dagers betalingsfrist fra utsendelsen (inkassoloven § 9). Gebyr for betalingsoppfordring ved egeninkasso kan kreves når skyldneren har oversittet en betalingsfrist på minst 14 dager i purring eller inkassovarsel (§ 1-2 tredje ledd, inkassoloven § 10). Gebyret følger inkassosatsen da varselet ble sendt. Egen inkassosats for 2027 var ikke kunngjort per 25.12.2026, så 750 kr brukes til ny sats er fastsatt.</p>
+      <p class="note">Inkassoloven av 1988 §§ 9 og 10 gjelder fortsatt. Ny inkassolov (lov 22.05.2026 nr. 19) står som «Ikke i kraft» på Lovdata per 25.12.2026.</p>
+      <p class="note">Kilder: <a href="https://lovdata.no/dokument/NL/lov/1976-12-17-100">Lovdata, forsinkelsesrenteloven</a>, <a href="https://lovdata.no/dokument/NL/lov/1988-05-13-26">Lovdata, inkassoloven</a>, <a href="https://lovdata.no/dokument/SF/forskrift/1989-07-14-562">Lovdata, inkassoforskriften</a>, <a href="https://lovdata.no/dokument/NL/lov/2026-05-22-19">Lovdata, ny inkassolov</a>, <a href="https://www.finanstilsynet.no/analyser-og-statistikk/forsinkelsesrente-og-standardkompensasjon">Finanstilsynet, forsinkelsesrente og standardkompensasjon</a>. Kalkulatoren er et hjelpemiddel og ikke juridisk rådgivning.</p>
+    </details>
+  </section>
+
+  <section class="tool" aria-labelledby="h-pakke">
+    <h2 id="h-pakke">Maler for faktura, purring og inkassovarsel</h2>
+    <div class="pakke">
+      <h3>Faktura-, Purre- og Inkassopakke for små AS/ENK 2027 – 290 kr</h3>
+      <ul>
+        <li>Excel-mal for faktura, med og uten MVA, med automatisk KID etter MOD10 eller MOD11 og forfallsdato.</li>
+        <li>Maler i DOCX og PDF for purring, inkassovarsel etter inkassoloven § 9 og betalingsoppfordring etter § 10.</li>
+        <li>Sjekkliste for salgsdokument etter bokføringsforskriften § 5-1.</li>
+      </ul>
+      <p class="note">Fra ROSÅSEN AS. Nedlastbar pakke.</p>
+      <a class="btn" id="stripe-cta" href="https://buy.stripe.com/28E9AScbIaqV9Otcdi77O08" rel="noopener">Kjøp pakken (290 kr)</a>
+    </div>
+  </section>
+
+  <section class="tool faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Purring på faktura, inkassovarsel og forsinkelsesrente 2027</h2>
+    <h3>Når kan du sende purring på faktura med purregebyr?</h3>
+    <p>En purring kan sendes når som helst etter forfall, men purregebyr på 38 kr kan bare kreves når purringen er sendt tidligst 14 dager etter forfallsdato. Kalkulatoren viser denne datoen og setter gebyret til 0 kr hvis purringen sendes før.</p>
+    <h3>Hva må et inkassovarsel inneholde?</h3>
+    <p>Inkassovarselet skal være skriftlig, varsle at inkasso vil bli satt i verk, og gi skyldneren en betalingsfrist på minst 14 dager regnet fra utsendelsen (inkassoloven § 9). Inkassovarselgebyret er 38 kr, med samme vilkår som purregebyr. Betalingsoppfordringen etter § 10 skal gi minst 14 nye dager til å betale eller komme med innsigelser.</p>
+    <h3>Hva er forsinkelsesrenten i 2027?</h3>
+    <p>Forsinkelsesrenten er 12,50 % per år fra 01.01.2027 til 30.06.2027, og 12,25 % fra 01.07.2026 til 31.12.2026. Går forsinkelsen over årsskiftet, regnes hver dag med satsen som gjaldt den dagen. Eksempel: 10 000 kr med forfall 15.12.2026 og betaling 15.01.2027 gir 16 dager med 12,25 % og 15 dager med 12,50 %, til sammen 105,07 kr.</p>
+    <h3>Kan du kreve både purregebyr og standardkompensasjon?</h3>
+    <p>Overfor næringsdrivende kan du kreve standardkompensasjon på 430 kr (krav forfalt i andre halvår 2026) eller 420 kr (krav forfalt i første halvår 2027). Krever du også purregebyr, går beløpene til fradrag i hverandre, så du får i praksis det høyeste av dem. Overfor forbrukere gjelder ikke standardkompensasjonen.</p>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+      <li><a href="faktura.html">Fakturagenerator med KID</a></li>
+      <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+
+<script>
+(function (root) {
+  "use strict";
+  var DAY = 86400000;
+  var INKASSOSATS = 750;
+
+  function PurringError(msg) { var e = new Error(msg); e.name = "PurringError"; return e; }
+
+  function parseDate(s, label) {
+    if (s instanceof Date) return s;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim());
+    if (!m) throw PurringError(label + ": fyll inn en gyldig dato.");
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) throw PurringError(label + ": fyll inn en gyldig dato.");
+    return d;
+  }
+  function addDays(d, n) { return new Date(d.getTime() + n * DAY); }
+  function diffDays(a, b) { return Math.round((b.getTime() - a.getTime()) / DAY); }
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  function maxDate(a, b) { return a.getTime() >= b.getTime() ? a : b; }
+  function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+
+  // Forsinkelsesrente per periode (Finanstilsynet). Siste sats brukes foreløpig etter 30.06.2027.
+  var RATES = [
+    { from: "0000-01-01", rate: null },
+    { from: "2025-01-01", rate: 0.1250 },
+    { from: "2025-07-01", rate: 0.1225 },
+    { from: "2026-01-01", rate: 0.1200 },
+    { from: "2026-07-01", rate: 0.1225 },
+    { from: "2027-01-01", rate: 0.1250 }
+  ];
+  function rateFor(d) {
+    var s = iso(d), r = null;
+    for (var i = 0; i < RATES.length; i++) if (s >= RATES[i].from) r = RATES[i].rate;
+    return r;
+  }
+  // Standardkompensasjon § 3a etter forfallsdato.
+  var KOMP = [
+    { from: "2025-01-01", kr: 470 },
+    { from: "2025-07-01", kr: 460 },
+    { from: "2026-01-01", kr: 460 },
+    { from: "2026-07-01", kr: 430 },
+    { from: "2027-01-01", kr: 420 }
+  ];
+  function kompFor(due) {
+    var s = iso(due), k = null;
+    for (var i = 0; i < KOMP.length; i++) if (s >= KOMP[i].from) k = KOMP[i].kr;
+    return k;
+  }
+
+  function parseAmount(v) {
+    if (typeof v === "number") { if (!isFinite(v) || v < 0) throw PurringError("Hovedstol: fyll inn et beløp på 0 kr eller mer."); return v; }
+    var s = String(v == null ? "" : v).replace(/[\s\u00a0]/g, "").replace(",", ".");
+    if (!s) throw PurringError("Hovedstol: fyll inn beløpet.");
+    if (!/^\d+(\.\d+)?$/.test(s)) throw PurringError("Hovedstol: fyll inn et gyldig beløp, for eksempel 10 000 eller 10 000,50.");
+    return parseFloat(s);
+  }
+  function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+
+  /**
+   * Forsinkelsesrente fra dagen etter forfall til og med betalingsdato,
+   * delt per satsperiode og med 365/366 dager etter kalenderåret.
+   */
+  function interest(principal, due, pay) {
+    var total = Math.max(0, diffDays(due, pay));
+    var segs = [], notes = [];
+    var sum = 0;
+    for (var i = 1; i <= total; i++) {
+      var d = addDays(due, i);
+      var r = rateFor(d);
+      var y = d.getUTCFullYear();
+      var basis = isLeap(y) ? 366 : 365;
+      var last = segs[segs.length - 1];
+      if (last && last.rate === r && last.basis === basis) { last.days++; last.to = iso(d); }
+      else segs.push({ from: iso(d), to: iso(d), days: 1, rate: r, basis: basis, year: y });
+    }
+    segs.forEach(function (s) {
+      if (s.rate === null) { s.amount = 0; notes.push("For rentedager før 01.01.2025 er satsen ikke lagt inn; disse dagene er ikke renteberegnet."); }
+      else s.amount = principal * s.rate * s.days / s.basis;
+      sum += s.amount;
+    });
+    if (segs.some(function (s) { return s.rate !== null && s.from < "2026-07-01"; })) notes.push("Perioden har rentedager før 01.07.2026. Disse er regnet med historisk sats fra Finanstilsynet (12,00 % i første halvår 2026).");
+    if (segs.some(function (s) { return s.to >= "2027-07-01"; })) notes.push("For rentedager etter 30.06.2027 brukes 12,50 % foreløpig, til ny sats fastsettes i juni 2027.");
+    if (segs.some(function (s) { return s.basis === 366; })) notes.push("Skuddår: rentedager i skuddår er delt på 366.");
+    var years = {};
+    segs.forEach(function (s) { years[s.year] = (years[s.year] || 0) + s.days; });
+    return { days: total, segments: segs, daysByYear: years, amount: round2(sum), raw: sum, notes: notes };
+  }
+
+  /**
+   * input: { hovedstol, forfall, betaling, skyldner: "forbruker"|"b2b",
+   *          varsel: "ingen"|"purring"|"oppfordring", sendt, sendtOppfordring, kompensasjon: bool }
+   */
+  function calculate(input) {
+    var principal = parseAmount(input.hovedstol);
+    var due = parseDate(input.forfall, "Forfallsdato");
+    var pay = parseDate(input.betaling, "Betalingsdato");
+    var b2b = input.skyldner === "b2b";
+    var type = input.varsel || "ingen";
+    var warnings = [], notes = [];
+    var r = interest(principal, due, pay);
+
+    var earliestFee = addDays(due, 14);
+    var sent = input.sendt ? parseDate(input.sendt, "Utsendelsesdato for purring/inkassovarsel") : null;
+    var sentOpp = input.sendtOppfordring ? parseDate(input.sendtOppfordring, "Utsendelsesdato for betalingsoppfordring") : null;
+    var newDue = sent ? addDays(sent, 14) : null;
+    var earliestDemand = maxDate(addDays(due, 28), sent ? addDays(sent, 14) : addDays(due, 28));
+    var demandNewDue = sentOpp ? addDays(sentOpp, 14) : null;
+
+    var fee = 0, feeLabel = "", feeOk = null;
+    if (type === "purring") {
+      feeLabel = "Purregebyr / inkassovarselgebyr";
+      if (!sent) throw PurringError("Utsendelsesdato for purring/inkassovarsel: fyll inn datoen.");
+      var d1 = diffDays(due, sent);
+      if (d1 >= 14) { fee = Math.round(INKASSOSATS / 20); feeOk = true; }
+      else {
+        feeOk = false;
+        warnings.push("Purringen/inkassovarselet er sendt " + d1 + " dager etter forfall. Gebyr kan bare kreves når varselet er sendt tidligst 14 dager etter forfall (" + fmtDate(earliestFee) + "). Gebyret er satt til 0 kr.");
+      }
+    } else if (type === "oppfordring") {
+      feeLabel = "Gebyr for betalingsoppfordring (egeninkasso)";
+      if (!sentOpp) throw PurringError("Utsendelsesdato for betalingsoppfordring: fyll inn datoen.");
+      var d2 = diffDays(due, sentOpp);
+      if (sentOpp.getTime() >= earliestDemand.getTime() && d2 >= 28) { fee = Math.round(INKASSOSATS * 3 / 20); feeOk = true; }
+      else {
+        feeOk = false;
+        var why = d2 < 28 ? "Betalingsoppfordringen er sendt " + d2 + " dager etter forfall." : "Betalingsoppfordringen er sendt før betalingsfristen i purring/inkassovarsel er løpt ut.";
+        warnings.push(why + " Gebyr for betalingsoppfordring kan først kreves fra " + fmtDate(earliestDemand) + ", når skyldneren har oversittet en frist på minst 14 dager. Gebyret er satt til 0 kr.");
+      }
+      if (sent && diffDays(due, sent) < 14) notes.push("Purringen/inkassovarselet ble sendt før 14 dager etter forfall. Fristen på minst 14 dager i varselet gjelder likevel, men gebyr for det varselet kan ikke kreves.");
+    }
+
+    var komp = 0, kompOk = null, kompRate = null;
+    if (input.kompensasjon) {
+      if (!b2b) {
+        kompOk = false;
+        warnings.push("Standardkompensasjon etter § 3a gjelder ikke når skyldneren er forbruker (forsinkelsesrenteloven § 4 bokstav d). Kompensasjonen er satt til 0 kr.");
+      } else if (r.days === 0) {
+        kompOk = false;
+        notes.push("Standardkompensasjon kan kreves når forsinkelsesrente kan kreves, altså når kravet ikke er betalt ved forfall. Kravet er ikke forsinket, så kompensasjonen er satt til 0 kr.");
+      } else {
+        kompRate = kompFor(due);
+        if (kompRate === null) { kompOk = false; notes.push("Standardkompensasjon for krav forfalt før 2025 er ikke lagt inn."); }
+        else {
+          komp = kompRate; kompOk = true;
+          if (iso(due) < "2026-07-01") notes.push("Kravet forfalt før 01.07.2026. Standardkompensasjonen er " + kompRate + " kr etter satsen som gjaldt da.");
+          if (iso(due) >= "2027-07-01") notes.push("For krav som forfaller etter 30.06.2027 brukes 420 kr foreløpig, til ny sats fastsettes i juni 2027.");
+        }
+      }
+    }
+
+    var tillegg = fee + komp, fradrag = 0;
+    if (fee > 0 && komp > 0) {
+      tillegg = Math.max(fee, komp);
+      fradrag = Math.min(fee, komp);
+      notes.push("Standardkompensasjon og gebyr går til fradrag i hverandre (inkassoforskriften § 2-6). Samlet tillegg blir " + fmtKr(tillegg) + ", ikke " + fmtKr(fee + komp) + ".");
+    }
+    if (type !== "ingen" && sent && newDue && (newDue.getUTCDay() === 0 || newDue.getUTCDay() === 6)) notes.push("Betalingsfristen " + fmtDate(newDue) + " faller på en " + (newDue.getUTCDay() === 6 ? "lørdag" : "søndag") + ". Fristen må være minst 14 dager; vurder å gi frist til neste virkedag.");
+
+    return {
+      principal: principal, due: iso(due), pay: iso(pay), b2b: b2b, type: type,
+      interest: r,
+      earliestFee: iso(earliestFee),
+      sent: sent ? iso(sent) : null,
+      newDue: newDue ? iso(newDue) : null,
+      earliestDemand: iso(earliestDemand),
+      sentOppfordring: sentOpp ? iso(sentOpp) : null,
+      demandNewDue: demandNewDue ? iso(demandNewDue) : null,
+      fee: fee, feeLabel: feeLabel, feeOk: feeOk,
+      kompensasjon: komp, kompensasjonOk: kompOk,
+      tillegg: tillegg, fradrag: fradrag,
+      total: round2(principal + r.amount + tillegg),
+      warnings: warnings, notes: notes.concat(r.notes)
+    };
+  }
+
+  function fmtKr(n) { return n.toLocaleString("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " kr"; }
+  function fmtPct(r) { return (r * 100).toLocaleString("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %"; }
+  function fmtDate(d) { if (typeof d === "string") d = parseDate(d, ""); return String(d.getUTCDate()).padStart(2, "0") + "." + String(d.getUTCMonth() + 1).padStart(2, "0") + "." + d.getUTCFullYear(); }
+
+  var api = { calculate: calculate, interest: interest, parseDate: parseDate, addDays: addDays, iso: iso, fmtKr: fmtKr, fmtDate: fmtDate, rateFor: rateFor, kompFor: kompFor };
+  root.PurringInkasso = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (typeof document === "undefined") return;
+
+  var form = document.getElementById("form-purring");
+  var out = document.getElementById("ut-purring");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function row(dt, dd, id) { return "<dt>" + esc(dt) + "</dt><dd" + (id ? ' id="' + id + '"' : "") + ">" + esc(dd) + "</dd>"; }
+  function val(id) { return document.getElementById(id).value; }
+
+  function toggleOpp() {
+    var opp = val("varsel") === "oppfordring";
+    document.getElementById("boks-oppfordring").hidden = !opp;
+  }
+
+  function render() {
+    var input = {
+      hovedstol: val("hovedstol"), forfall: val("forfall"), betaling: val("betaling"),
+      skyldner: val("skyldner"), varsel: val("varsel"), sendt: val("sendt"),
+      sendtOppfordring: val("sendtOppfordring"), kompensasjon: document.getElementById("komp").checked
+    };
+    var res;
+    try { res = calculate(input); }
+    catch (e) {
+      out.hidden = false; out.className = "result error";
+      out.innerHTML = "<p>" + esc(e && e.name === "PurringError" ? e.message : "Kunne ikke beregne. Kontroller feltene.") + "</p>";
+      return;
+    }
+    var I = res.interest;
+    var h = "<h3>Forsinkelsesrente</h3>";
+    h += '<p class="big" id="r-rente">' + esc(fmtKr(I.amount)) + "</p><dl>";
+    h += row("Dager forsinket", String(I.days), "r-dager");
+    var years = Object.keys(I.daysByYear);
+    if (years.length > 1) years.forEach(function (y) { h += row("Rentedager i " + y, String(I.daysByYear[y]), "r-dager-" + y); });
+    I.segments.forEach(function (s, i) {
+      h += row(fmtDate(s.from) + "–" + fmtDate(s.to) + ": " + s.days + " dager × " + (s.rate === null ? "ukjent sats" : fmtPct(s.rate)), fmtKr(round2(s.amount)), "r-seg-" + i);
+    });
+    h += "</dl>";
+
+    h += "<h3>Gebyr og kompensasjon</h3><dl>";
+    if (res.type !== "ingen") h += row(res.feeLabel, fmtKr(res.fee) + (res.feeOk === false ? " (ikke lovlig på valgt dato)" : ""), "r-gebyr");
+    if (input.kompensasjon) h += row("Standardkompensasjon § 3a", fmtKr(res.kompensasjon), "r-komp");
+    if (res.fradrag > 0) h += row("Fradrag etter inkassoforskriften § 2-6", "−" + fmtKr(res.fradrag), "r-fradrag");
+    h += row("Sum gebyr og kompensasjon", fmtKr(res.tillegg), "r-tillegg");
+    h += "</dl>";
+
+    h += "<h3>Fristdatoer</h3><dl>";
+    h += row("Tidligste lovlige purring/inkassovarsel med gebyr", fmtDate(res.earliestFee), "r-tidlig-gebyr");
+    if (res.sent) h += row("Purring/inkassovarsel sendt", fmtDate(res.sent), "r-sendt");
+    if (res.newDue) h += row("Tidligste lovlige nye betalingsfrist på purring/inkassovarsel", fmtDate(res.newDue), "r-ny-frist");
+    h += row("Tidligste lovlige betalingsoppfordring", fmtDate(res.earliestDemand), "r-tidlig-opp");
+    if (res.type === "oppfordring" && res.demandNewDue) h += row("Tidligste lovlige frist i betalingsoppfordringen", fmtDate(res.demandNewDue), "r-opp-frist");
+    h += "</dl>";
+
+    h += '<dl class="sum">' + row("Hovedstol + rente + tillegg", fmtKr(res.total), "r-total") + "</dl>";
+    res.warnings.forEach(function (w, i) { h += '<p class="warn" id="r-advarsel-' + i + '">' + esc(w) + "</p>"; });
+    res.notes.forEach(function (n, i) { h += '<p class="note" id="r-merknad-' + i + '">' + esc(n) + "</p>"; });
+    out.hidden = false; out.className = "result";
+    out.innerHTML = h;
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+  form.addEventListener("change", function () { toggleOpp(); render(); });
+  toggleOpp();
+
+  var examples = {
+    aarsskifte: { hovedstol: "10000", skyldner: "b2b", forfall: "2026-12-15", betaling: "2027-01-15", varsel: "purring", sendt: "2027-01-15", sendtOppfordring: "2027-01-15", komp: false },
+    forbruker: { hovedstol: "2500", skyldner: "forbruker", forfall: "2026-11-01", betaling: "2026-11-20", varsel: "purring", sendt: "2026-11-15", sendtOppfordring: "2026-11-30", komp: false },
+    b2b: { hovedstol: "40000", skyldner: "b2b", forfall: "2027-01-10", betaling: "2027-02-20", varsel: "oppfordring", sendt: "2027-01-25", sendtOppfordring: "2027-02-10", komp: true }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("button.eks"), function (b) {
+    b.addEventListener("click", function () {
+      var x = examples[b.getAttribute("data-eks")];
+      ["hovedstol", "skyldner", "forfall", "betaling", "varsel", "sendt", "sendtOppfordring"].forEach(function (k) { document.getElementById(k).value = x[k]; });
+      document.getElementById("komp").checked = x.komp;
+      toggleOpp(); render();
+    });
+  });
+  render();
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sykepenger og foreldrepenger kalkulator: 6G, 80 % eller 100 % dekning | ROSÅSEN AS</title>
+<meta name="description" content="Gratis kalkulator for foreldrepenger og sykepenger: sammenlign 100 % (49 uker) og 80 % (61 uker og 1 dag), 6G-taket på 819 294 kr, sykepenger for ansatt og selvstendig næringsdrivende og Nav-forsikring.">
+<link rel="canonical" href="https://rosaasen.github.io/sykepenger-foreldrepenger.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Sykepenger og foreldrepenger kalkulator">
+<meta property="og:description" content="Gratis kalkulator for foreldrepenger og sykepenger: sammenlign 100 % (49 uker) og 80 % (61 uker og 1 dag), 6G-taket på 819 294 kr, sykepenger for ansatt og selvstendig næringsdrivende og Nav-forsikring.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/sykepenger-foreldrepenger.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sykepenger og foreldrepenger kalkulator">
+<meta name="twitter:description" content="Gratis kalkulator for foreldrepenger og sykepenger: sammenlign 100 % (49 uker) og 80 % (61 uker og 1 dag), 6G-taket på 819 294 kr, sykepenger for ansatt og selvstendig næringsdrivende og Nav-forsikring.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sykepenger og foreldrepenger kalkulator",
+  "url": "https://rosaasen.github.io/sykepenger-foreldrepenger.html",
+  "description": "Gratis kalkulator for foreldrepenger og sykepenger: sammenlign 100 % (49 uker) og 80 % (61 uker og 1 dag), 6G-taket på 819 294 kr, sykepenger for ansatt og selvstendig næringsdrivende og Nav-forsikring.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="faktura.html">Faktura</a>
+      <a href="skattekort-2027.html">Skattekort 2027</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Nav-ytelser · 6G = 819 294 kr</p>
+    <h1>Sykepenger og foreldrepenger</h1>
+    <p class="lead">Sammenlign 80 % og 100 % foreldrepenger, og se hva Nav dekker ved sykdom. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-fp">
+    <h2 id="h-fp">Del A – Foreldrepenger: 80 % eller 100 %</h2>
+    <p>Når begge foreldrene har rett til foreldrepenger for ett barn, er perioden 49 uker med 100 % dekning eller 61 uker og 1 dag med 80 % dekning. Nav dekker inntekt opp til 6G (819 294 kr). Alle beløp er før skatt.</p>
+    <form id="form-fp" novalidate>
+      <label for="fp-lonn">Årslønn (kr)</label>
+      <input type="text" inputmode="decimal" id="fp-lonn" name="lonn" value="600000">
+      <label for="fp-rett">Hvem har rett til foreldrepenger?</label>
+      <select id="fp-rett" name="rett">
+        <option value="begge">Begge foreldrene (49 uker / 61 uker og 1 dag)</option>
+        <option value="en">Bare én forelder, barn født 1. juli 2024 eller senere (40 uker / 52 uker og 1 dag)</option>
+      </select>
+      <label for="fp-dekker">Dekker arbeidsgiver lønn over 6G?</label>
+      <select id="fp-dekker" name="dekker">
+        <option value="nei">Nei</option>
+        <option value="ja">Ja</option>
+      </select>
+      <p class="hint">Nav betaler aldri mer enn 6G. Noen arbeidsgivere dekker differansen opp til full lønn etter avtale eller tariff.</p>
+      <label for="fp-uker">Antall uker som skal beregnes (valgfritt)</label>
+      <input type="text" inputmode="decimal" id="fp-uker" name="uker" value="" placeholder="Tomt = hele perioden">
+      <p class="hint">For én eller begge foreldre samlet. Tomt felt gir hele perioden for hver dekningsgrad. Flere uker enn perioden begrenses til periodens lengde.</p>
+      <button type="submit">Beregn foreldrepenger</button>
+    </form>
+    <div id="ut-fp" class="result" role="status" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="tool" aria-labelledby="h-sp">
+    <h2 id="h-sp">Del B – Sykepenger: opptil 6G</h2>
+    <p>Ansatte får 100 % av sykepengegrunnlaget fra første dag, og arbeidsgiveren betaler de første 16 kalenderdagene. Selvstendig næringsdrivende får 80 % fra 17. dag, men kan forsikre seg hos Nav. Grunnlaget er begrenset til 6G (819 294 kr). Beløpene er før skatt.</p>
+    <form id="form-sp" novalidate>
+      <label for="sp-lonn">Årslønn eller næringsinntekt (kr)</label>
+      <input type="text" inputmode="decimal" id="sp-lonn" name="lonn" value="600000">
+      <label for="sp-status">Status</label>
+      <select id="sp-status" name="status">
+        <option value="ansatt">Ansatt</option>
+        <option value="enk">Selvstendig næringsdrivende (ENK)</option>
+      </select>
+      <label for="sp-dekker">Dekker arbeidsgiver lønn over 6G? (bare ansatt)</label>
+      <select id="sp-dekker" name="dekker">
+        <option value="nei">Nei</option>
+        <option value="ja">Ja</option>
+      </select>
+      <label for="sp-dager">Antall sykedager (kalenderdager)</label>
+      <input type="text" inputmode="decimal" id="sp-dager" name="dager" value="30">
+      <label for="sp-fors">Frivillig Nav-forsikring (bare ENK)</label>
+      <select id="sp-fors" name="forsikring">
+        <option value="ingen">Ingen forsikring – 80 % fra dag 17</option>
+        <option value="f80">80 % dekning de første 16 kalenderdagene – premie 2,9 %</option>
+        <option value="f100d17">100 % dekning fra 17. dag – premie 1,24 %</option>
+        <option value="f100d1">100 % dekning fra første dag – premie 6,1 %</option>
+      </select>
+      <button type="submit">Beregn sykepenger</button>
+    </form>
+    <div id="ut-sp" class="result" role="status" aria-live="polite" hidden></div>
+    <details class="sources">
+      <summary>Regler og kilder</summary>
+      <p class="note">Grunnbeløp: 1G = 136 549 kr og 6G = 819 294 kr fra 01.05.2026. Kilde: nav.no/grunnbelopet, sjekket 25.12.2026. Grunnbeløpet for 2027 fastsettes 01.05.2027, så 6G kan endre seg for ytelser etter den datoen.</p>
+      <p class="note">Foreldrepenger: begge foreldre, ett barn, 49 uker ved 100 % og 61 uker og 1 dag ved 80 %. Bare én forelder har rett, barn født 1. juli 2024 eller senere: 40 uker ved 100 % og 52 uker og 1 dag ved 80 %. Foreldrepengene dekker inntekt opp til 819 294 kr. Feriepenger fra Nav er 10,2 % av foreldrepengene for de første 12 ukene (100 %) eller 15 ukene (80 %) av perioden, og gjelder arbeidstakere. Kilde: nav.no/foreldrepenger, sjekket 25.12.2026. Ukene regnes som 5 stønadsdager per uke.</p>
+      <p class="note">Sykepenger: arbeidsgiverperioden er de første 16 kalenderdagene. Selvstendig næringsdrivende har rett til sykepenger fra 17. dag med 80 % av sykepengegrunnlaget, og har ikke rett til feriepenger av sykepengene. Arbeidstakere får feriepenger fra Nav for de første 48 sykepengedagene per kalenderår, med 10,2 %. Kilde: nav.no/sykepenger, sjekket 25.12.2026.</p>
+      <p class="note">Frivillig forsikring for selvstendig næringsdrivende: 80 % dekning de første 16 kalenderdagene koster 2,9 %, 100 % fra 17. dag koster 1,24 %, og 100 % fra første dag koster 6,1 % av premiegrunnlaget, maks 6G. Kilde: nav.no/forsikring-sykepenger, sjekket 25.12.2026.</p>
+      <p class="note">Slik regner kalkulatoren sykedager: Nav betaler sykepenger for hverdager (mandag–fredag). Kalkulatoren regner 5 sykepengedager per 7 kalenderdager, og arbeidsgiverperioden på 16 kalenderdager som 12 sykepengedager. Dagsatsen er årsgrunnlaget delt på 260. Faktisk antall hverdager avhenger av hvilken ukedag fraværet starter. Nav fastsetter sykepengegrunnlaget ut fra inntekten før sykdom eller gjennomsnittet av de tre siste årene for næringsdrivende, så beløpet kan avvike fra årslønnen du skriver inn.</p>
+      <p class="note">Beregningen er veiledende og ikke et vedtak fra Nav.</p>
+    </details>
+  </section>
+
+  <section class="cta-blokk" aria-labelledby="h-cta">
+    <h2 id="h-cta">Regneark for økonomi, lønn og skatt</h2>
+    <p>Ferdige Excel-pakker fra ROSÅSEN AS for budsjett, boliglån, lønn og skattekort.</p>
+    <p class="cta-row">
+      <a class="btn" id="cta-privat" href="https://buy.stripe.com/dRm9AS3Fc2Yt7Gldhm77O00" rel="noopener">Kjøp Privatøkonomi og Boliglån 2027 (299 kr)</a>
+      <a class="btn secondary" id="cta-lonn" href="https://buy.stripe.com/bJebJ04JgeHb0dT5OU77O07" rel="noopener">Kjøp Lønn, Skatt &amp; Skattekort 2027 (199 kr)</a>
+    </p>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+      <li><a href="faktura.html">Fakturagenerator med KID</a></li>
+      <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+</footer>
+<script>
+/* Sykepenger og foreldrepenger. Ingen nettverkskall. */
+(function () {
+  "use strict";
+  var G = 136549, G6 = 6 * G; // 819 294
+  var kr = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var nf1 = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1 });
+  function fmtKr(x) { return kr.format(x) + " kr"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function row(label, value, id) { return "<dt>" + esc(label) + "</dt><dd" + (id ? ' id="' + id + '"' : "") + ">" + value + "</dd>"; }
+
+  function readNum(v, label, notes) {
+    if (v === null || v === undefined) return { n: 0, empty: true };
+    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    if (s === "") return { n: 0, empty: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) { notes.push(label + ": «" + String(v).trim() + "» er ikke et tall og er regnet som 0."); return { n: 0, empty: false }; }
+    var n = Number(s);
+    if (!isFinite(n)) { notes.push(label + ": tallet er for stort og er regnet som 0."); return { n: 0, empty: false }; }
+    if (n < 0) { notes.push(label + ": negative tall er regnet som 0."); return { n: 0, empty: false }; }
+    return { n: n, empty: false };
+  }
+
+  var PERIODER = {
+    begge: { p100: 49, p80: 61.2 },
+    en: { p100: 40, p80: 52.2 }
+  };
+
+  function foreldrepenger(inp) {
+    var notes = [];
+    var lonn = readNum(inp.lonn, "Årslønn", notes).n;
+    var rett = inp.rett === "en" ? "en" : "begge";
+    var dekker = inp.dekker === "ja";
+    var ukerIn = readNum(inp.uker, "Antall uker", notes);
+    var per = PERIODER[rett];
+    var grunnlag = Math.min(lonn, G6);
+    var over6G = Math.max(0, lonn - G6);
+    var gapMnd = dekker ? 0 : over6G / 12;
+    function del(grad, periode, ferieuker) {
+      var uker = ukerIn.empty ? periode : Math.min(ukerIn.n, periode);
+      if (!ukerIn.empty && ukerIn.n > periode) notes.push("Antall uker er begrenset til " + nf1.format(periode) + " uker ved " + Math.round(grad * 100) + " %.");
+      var aar = grunnlag * grad + (dekker ? over6G : 0);
+      var uke = aar / 52;
+      var total = uke * uker;
+      var feriegrunnlagUker = Math.min(ferieuker, uker);
+      var feriepenger = 0.102 * (grunnlag * grad / 52) * feriegrunnlagUker;
+      return { grad: grad, periode: periode, uker: uker, aar: aar, uke: uke, mnd: aar / 12, total: total, feriepenger: feriepenger, ferieuker: feriegrunnlagUker };
+    }
+    var a = del(1, per.p100, 12);
+    var b = del(0.8, per.p80, 15);
+    return { lonn: lonn, rett: rett, dekker: dekker, grunnlag: grunnlag, over6G: over6G, gapMnd: gapMnd, p100: a, p80: b, diff: b.total - a.total, notes: notes };
+  }
+
+  function sykepenger(inp) {
+    var notes = [];
+    var lonn = readNum(inp.lonn, "Årslønn eller næringsinntekt", notes).n;
+    var dager = readNum(inp.dager, "Antall sykedager", notes).n;
+    var status = inp.status === "enk" ? "enk" : "ansatt";
+    var dekker = status === "ansatt" && inp.dekker === "ja";
+    var fors = status === "enk" ? (inp.forsikring || "ingen") : "ingen";
+    if (["ingen", "f80", "f100d17", "f100d1"].indexOf(fors) < 0) fors = "ingen";
+    var grunnlag = Math.min(lonn, G6);
+    var over6G = Math.max(0, lonn - G6);
+    var stonadsdager = dager * 5 / 7;
+    var vente = Math.min(stonadsdager, 12);
+    var etter = Math.max(0, stonadsdager - 12);
+    var dagFull = grunnlag / 260;
+    var gradVente, gradEtter;
+    if (status === "ansatt") { gradVente = 1; gradEtter = 1; }
+    else if (fors === "f80") { gradVente = 0.8; gradEtter = 0.8; }
+    else if (fors === "f100d17") { gradVente = 0; gradEtter = 1; }
+    else if (fors === "f100d1") { gradVente = 1; gradEtter = 1; }
+    else { gradVente = 0; gradEtter = 0.8; }
+    var tilleggAG = dekker ? over6G / 260 : 0;
+    var utbetalt = dagFull * (gradVente * vente + gradEtter * etter) + tilleggAG * stonadsdager;
+    var dagsatsEtter = dagFull * gradEtter + tilleggAG;
+    var manedEtter = (grunnlag * gradEtter + (dekker ? over6G : 0)) / 12;
+    var gapMnd = dekker ? 0 : over6G / 12;
+    var feriepenger = status === "ansatt" ? 0.102 * dagFull * Math.min(stonadsdager, 48) : 0;
+    var premiegrunnlag = grunnlag;
+    var forsikringer = [
+      { id: "f80", navn: "80 % dekning de første 16 kalenderdagene", sats: 0.029, premie: 0.029 * premiegrunnlag },
+      { id: "f100d17", navn: "100 % dekning fra 17. dag", sats: 0.0124, premie: 0.0124 * premiegrunnlag },
+      { id: "f100d1", navn: "100 % dekning fra første dag", sats: 0.061, premie: 0.061 * premiegrunnlag }
+    ];
+    return { lonn: lonn, dager: dager, status: status, dekker: dekker, fors: fors, grunnlag: grunnlag, over6G: over6G,
+      stonadsdager: stonadsdager, ventedager: vente, dagerEtter: etter, dagsatsFull: dagFull, dagsatsEtter: dagsatsEtter,
+      manedEtter: manedEtter, utbetalt: utbetalt, gapMnd: gapMnd, feriepenger: feriepenger, forsikringer: forsikringer,
+      gradEtter: gradEtter, gradVente: gradVente, notes: notes };
+  }
+
+  function renderFp(r) {
+    var h = '<p class="big" id="fp-grunnlag">Foreldrepengegrunnlag: ' + fmtKr(r.grunnlag) + "</p><dl>";
+    h += row("Årslønn", fmtKr(r.lonn));
+    h += row("6G-tak (1G = 136 549 kr)", fmtKr(G6));
+    h += "</dl>";
+    h += '<h3>100 % dekning</h3><dl>';
+    h += row("Full periode", nf1.format(r.p100.periode) + " uker");
+    h += row("Uker beregnet", nf1.format(r.p100.uker) + " uker", "fp-uker100");
+    h += row("Per uke før skatt", fmtKr(r.p100.uke), "fp-uke100");
+    h += row("Per måned før skatt", fmtKr(r.p100.mnd), "fp-mnd100");
+    h += row("Samlet utbetaling før skatt", fmtKr(r.p100.total), "fp-sum100");
+    h += row("Feriepenger fra Nav (10,2 % av de første " + nf1.format(r.p100.ferieuker) + " ukene)", fmtKr(r.p100.feriepenger), "fp-ferie100");
+    h += "</dl><h3>80 % dekning</h3><dl>";
+    h += row("Full periode", r.rett === "en" ? "52 uker og 1 dag" : "61 uker og 1 dag");
+    h += row("Uker beregnet", nf1.format(r.p80.uker) + " uker", "fp-uker80");
+    h += row("Per uke før skatt", fmtKr(r.p80.uke), "fp-uke80");
+    h += row("Per måned før skatt", fmtKr(r.p80.mnd), "fp-mnd80");
+    h += row("Samlet utbetaling før skatt", fmtKr(r.p80.total), "fp-sum80");
+    h += row("Feriepenger fra Nav (10,2 % av de første " + nf1.format(r.p80.ferieuker) + " ukene)", fmtKr(r.p80.feriepenger), "fp-ferie80");
+    h += "</dl><h3>Forskjell og 6G</h3><dl>";
+    h += row(r.diff >= 0 ? "80 % gir mer samlet enn 100 %" : "100 % gir mer samlet enn 80 %", fmtKr(Math.abs(r.diff)), "fp-diff");
+    h += row("Inntekt over 6G per år", fmtKr(r.over6G), "fp-over");
+    h += row("Månedlig 6G-gap (ikke dekket av Nav)", fmtKr(r.gapMnd), "fp-gap");
+    h += "</dl>";
+    if (r.over6G > 0 && r.dekker) h += '<p class="note">Arbeidsgiver er satt til å dekke lønn over 6G. Beløpene over inkluderer denne dekningen.</p>';
+    if (r.over6G > 0 && !r.dekker) h += '<p class="note">Lønnen er over 6G, og Nav dekker bare opp til 819 294 kr. Differansen er ' + fmtKr(r.gapMnd) + " per måned.</p>";
+    h += '<p class="note">Feriepenger fra Nav gjelder arbeidstakere. Selvstendig næringsdrivende og frilansere får ikke feriepenger av foreldrepengene.</p>';
+    for (var i = 0; i < r.notes.length; i++) h += '<p class="note">' + esc(r.notes[i]) + "</p>";
+    return h;
+  }
+
+  function renderSp(r) {
+    var h = '<p class="big" id="sp-utbetalt">Sykepenger for ' + nf1.format(r.dager) + " kalenderdager: " + fmtKr(r.utbetalt) + "</p><dl>";
+    h += row("Sykepengegrunnlag per år (tak 6G = 819 294 kr)", fmtKr(r.grunnlag), "sp-grunnlag");
+    h += row("Sykepengedager (hverdager, 5 per 7 kalenderdager)", nf1.format(r.stonadsdager), "sp-stonad");
+    if (r.status === "ansatt") {
+      h += row("Arbeidsgiverperiode", "16 kalenderdager (regnet som " + nf1.format(r.ventedager) + " sykepengedager), betalt av arbeidsgiver med 100 %");
+      h += row("Dekning", "100 % fra dag 1");
+    } else {
+      h += row("Ventetid uten forsikring", "Ingen sykepenger de første 16 kalenderdagene; Nav betaler fra dag 17");
+      h += row("Dekning de første 16 kalenderdagene", Math.round(r.gradVente * 100) + " %", "sp-gradvente");
+      h += row("Dekning fra dag 17", Math.round(r.gradEtter * 100) + " %", "sp-gradetter");
+    }
+    h += row("Dagsats fra dag 17", fmtKr(r.dagsatsEtter), "sp-dagsats");
+    h += row("Per måned fra dag 17", fmtKr(r.manedEtter), "sp-mnd");
+    h += row("Utbetalt for perioden", fmtKr(r.utbetalt), "sp-sum");
+    h += row("Inntekt over 6G per år", fmtKr(r.over6G));
+    h += row("Månedlig tap over 6G", fmtKr(r.gapMnd), "sp-gap");
+    if (r.status === "ansatt") h += row("Feriepenger fra Nav (10,2 % av inntil 48 sykepengedager)", fmtKr(r.feriepenger), "sp-ferie");
+    else h += row("Feriepenger fra Nav", "Selvstendig næringsdrivende får ikke feriepenger av sykepengene", "sp-ferie");
+    h += "</dl>";
+    if (r.status === "enk") {
+      h += "<h3>Frivillig Nav-forsikring for selvstendig næringsdrivende</h3><dl>";
+      for (var j = 0; j < r.forsikringer.length; j++) {
+        var f = r.forsikringer[j];
+        h += row(f.navn + " – premie " + (f.sats * 100).toLocaleString("nb-NO") + " % per år", fmtKr(f.premie), "sp-premie-" + f.id);
+      }
+      h += "</dl><p class='note'>Premien er regnet av sykepengegrunnlaget, maks 6G. Nav kan fastsette et annet premiegrunnlag. Premien er fradragsberettiget.</p>";
+    }
+    if (r.over6G > 0 && r.status === "ansatt" && !r.dekker) h += '<p class="note">Lønnen er over 6G. Uten dekning fra arbeidsgiver mister du ' + fmtKr(r.gapMnd) + " per måned.</p>";
+    for (var i = 0; i < r.notes.length; i++) h += '<p class="note">' + esc(r.notes[i]) + "</p>";
+    return h;
+  }
+
+  function bind(formId, outId, compute, render) {
+    var form = document.getElementById(formId);
+    var out = document.getElementById(outId);
+    function run() {
+      var f = form.elements, inp = {};
+      for (var i = 0; i < f.length; i++) { if (f[i].name) inp[f[i].name] = f[i].value; }
+      out.className = "result";
+      out.innerHTML = render(compute(inp));
+      out.hidden = false;
+    }
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
+    form.addEventListener("input", run);
+    form.addEventListener("change", run);
+    run();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    bind("form-fp", "ut-fp", foreldrepenger, renderFp);
+    bind("form-sp", "ut-sp", sykepenger, renderSp);
+  });
+  window.NavYtelser = { foreldrepenger: foreldrepenger, sykepenger: sykepenger, G6: G6 };
+})();
+</script>
+</body>
+</html>
