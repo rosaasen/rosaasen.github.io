@@ -53,15 +53,18 @@ input[type="range"] { width: 100%; min-height: 2.75rem; accent-color: var(--acce
 .kort .card p { margin: 0; }
 .kort .card .netto { font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; color: var(--ink); margin: .2rem 0 .4rem; }
 .miks { margin-top: 1rem; }
-td.num, th.num { text-align: right; }
+td.num, th.num { text-align: right; white-space: nowrap; }
 .beste { font-weight: 700; }
+.mobil-tabell { display: none; }
+.mobil-tabell h3 { margin-top: 1.2rem; }
+.mobil-tabell table { table-layout: auto; }
+.mobil-tabell td.num { white-space: nowrap; width: 45%; }
 @media (max-width: 48rem) { .kort { grid-template-columns: 1fr; } }
 .row label { overflow-wrap: anywhere; hyphens: auto; }
 @media (max-width: 34rem) {
   form .row { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .sammenlign { table-layout: auto; width: max-content; min-width: 100%; font-size: .8rem; }
-  .sammenlign th, .sammenlign td { white-space: nowrap; overflow-wrap: normal; }
-  .sammenlign th, .sammenlign td { padding: .35rem .25rem; }
+  .tablewrap.bred { display: none; }
+  .mobil-tabell { display: block; }
 }
 </style>
 </head>
@@ -530,7 +533,7 @@ td.num, th.num { text-align: right; }
     html += "</div>";
 
     var cols = best.map(function (b) { return b[1]; });
-    html += '<div class="tablewrap"><table class="sammenlign" id="tabell-sammenlign"><caption>Sammenligning for ' + r.year + ", overskudd " + kr(r.overskudd) + "</caption><thead><tr><th scope=\"col\">Post</th>" + best.map(function (b) { return '<th scope="col" class="num">' + b[0] + "</th>"; }).join("") + "</tr></thead><tbody>";
+    html += '<div class="tablewrap bred"><table class="sammenlign" id="tabell-sammenlign"><caption>Sammenligning for ' + r.year + ", overskudd " + kr(r.overskudd) + "</caption><thead><tr><th scope=\"col\">Post</th>" + best.map(function (b) { return '<th scope="col" class="num">' + b[0] + "</th>"; }).join("") + "</tr></thead><tbody>";
     html += rad("Bruttolønn", function (c) { return kr(c.lonn); }, cols);
     html += rad("OTP-innskudd", function (c) { return kr(c.otp); }, cols);
     html += rad("Arbeidsgiveravgift", function (c) { return kr(c.aga); }, cols);
@@ -545,6 +548,20 @@ td.num, th.num { text-align: right; }
     html += rad("Pensjon folketrygden (18,1 % opptil 7,1G)", function (c) { return kr(c.pensjon); }, cols);
     html += rad("Netto i hånda", function (c) { return '<span' + (Math.abs(c.netto - hoyest) < 0.005 ? ' class="beste"' : "") + ">" + kr(c.netto) + "</span>"; }, cols, "sum");
     html += "</tbody></table></div>";
+    html += '<div class="mobil-tabell" id="mobil-sammenlign"><p class="note">Sammenligning for ' + r.year + ", overskudd " + kr(r.overskudd) + "</p>";
+    best.forEach(function (b) {
+      var c = b[1];
+      var rows = [
+        ["Bruttolønn", kr(c.lonn)], ["OTP-innskudd", kr(c.otp)], ["Arbeidsgiveravgift", kr(c.aga)],
+        ["Selskapsskatt 22 %", kr(c.selskapsskatt)], ["Utbytte før skatt", kr(c.utbytte)], ["Skatt på lønn", kr(c.lonnsskatt.sum)],
+        ["Utbytteskatt", kr(c.utbytteskatt)], ["Total skatt + AGA", kr(c.totalSkatt)], ["Effektiv skattesats", pst(c.effektiv)],
+        ["Marginalskatt neste krone som lønn", pst(c.margLonn)], ["Marginalskatt neste krone som utbytte", pst(c.margUtbytte)],
+        ["Pensjon folketrygden (18,1 % opptil 7,1G)", kr(c.pensjon)],
+        ["Netto i hånda", '<span' + (Math.abs(c.netto - hoyest) < 0.005 ? ' class="beste"' : "") + ">" + kr(c.netto) + "</span>"]
+      ];
+      html += "<h3>" + b[0] + '</h3><table><tbody>' + rows.map(function (x) { return '<tr><th scope="row">' + x[0] + '</th><td class="num">' + x[1] + "</td></tr>"; }).join("") + "</tbody></table>";
+    });
+    html += "</div>";
 
     html += '<div class="miks" id="detalj-miks"><h3>Din valgte miks, detaljer</h3><dl>';
     html += "<dt>Bruttolønn</dt><dd id=\"d-lonn\">" + kr(v.lonn) + "</dd>";
