@@ -34,6 +34,15 @@
   "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
 }
 </script>
+<style>
+/* FM-212: mobil-overflow 375 px – datofeltet «Fødselsdato» i .row */
+.row > * { min-width: 0; }
+input, select, textarea { min-width: 0; max-width: 100%; box-sizing: border-box; }
+input[type="date"] { width: 100%; }
+@media (max-width: 34rem) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#innhold">Hopp til innhold</a>

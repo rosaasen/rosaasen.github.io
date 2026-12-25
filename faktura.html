@@ -81,6 +81,16 @@ button.sekundaer { background: transparent; color: var(--accent); }
   .forhandsvisning { border: 0; padding: 0; margin: 0; max-width: none; }
   .inv-seller { text-align: right; }
 }
+/* FM-212: mobil-overflow 375 px – fieldset har min-width: min-content i nettleseren */
+fieldset { min-width: 0; min-inline-size: 0; }
+#faktura-skjema, #faktura-skjema .row > * { min-width: 0; }
+#faktura-skjema input, #faktura-skjema select, #faktura-skjema textarea { min-width: 0; max-width: 100%; box-sizing: border-box; }
+#faktura-skjema input[type="date"] { width: 100%; }
+.kjop-pakke-faktura { max-width: 52rem; }
+@media (max-width: 34rem) {
+  #faktura-skjema .row { grid-template-columns: minmax(0, 1fr); }
+  #faktura-skjema label.check { overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body>
@@ -209,6 +219,26 @@ button.sekundaer { background: transparent; color: var(--accent); }
   <section class="preview-del" aria-labelledby="h-forh">
     <h2 id="h-forh" class="preview-title no-print">Forhåndsvisning</h2>
     <div id="forhandsvisning" class="forhandsvisning" aria-live="polite"></div>
+  </section>
+
+  <section class="cta-blokk result kjop-pakke kjop-pakke-faktura" id="kjop-faktura-pakke" aria-labelledby="h-kjop-faktura-pakke">
+    <h2 id="h-kjop-faktura-pakke">Faktura-, Purre- og Inkassopakke for små AS/ENK 2027</h2>
+    <p class="kjop-pris"><strong>290 kr</strong> · engangsbetaling, ingen abonnement</p>
+    <h3>Dette får du i pakken</h3>
+    <ul class="kjop-filer">
+      <li>Excel-mal for faktura, med og uten MVA, med automatisk KID etter MOD10 eller MOD11 og forfallsdato.</li>
+      <li>Maler i DOCX og PDF for purring, inkassovarsel etter inkassoloven § 9 og betalingsoppfordring etter § 10.</li>
+      <li>Sjekkliste for salgsdokument etter bokføringsforskriften § 5-1.</li>
+      <li><code>LES_MEG.txt</code> – bruksanvisning og satser.</li>
+    </ul>
+    <p class="cta-row">
+      <a class="btn" id="stripe-cta-faktura-pakke" href="https://buy.stripe.com/28E9AScbIaqV9Otcdi77O08" target="_blank" rel="noopener">Kjøp Faktura-, Purre- og Inkassopakke (290 kr)</a>
+    </p>
+    <ul class="kjop-trygg">
+      <li>Selger: ROSÅSEN AS, org.nr. 938 915 741, Vennesla</li>
+      <li>Betaling hos Stripe. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen.</li>
+      <li><a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></li>
+    </ul>
   </section>
 
   <section class="cta-blokk" aria-labelledby="h-cta">

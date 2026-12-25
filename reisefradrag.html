@@ -72,14 +72,19 @@
       </select>
       <label for="km">Avstand hjem–arbeid én vei (km)</label>
       <input type="text" inputmode="decimal" id="km" name="km" value="30">
-      <p class="hint">Fradrag gis bare når reiseavstanden er minst 2,5 km hver vei.</p>
+      <p class="hint" id="hint-km">Fradrag gis bare når reiseavstanden er minst 2,5 km hver vei. Avstanden er den korteste strekningen av vei og rutegående transport (for eksempel tog eller ferge), uansett hvordan du faktisk reiser. Er strekningen langs vei lengre, kan du likevel bruke veiavstanden når bil sparer minst 2 timer reise- og ventetid tur-retur.</p>
       <label for="days">Antall arbeidsdager per år</label>
       <input type="text" inputmode="decimal" id="days" name="days" value="230">
       <p class="hint">Ved fulltidsarbeid regnes det normalt med 230 arbeidsdager i året.</p>
       <label for="toll">Årlige utgifter til bom og ferge (kr)</label>
       <input type="text" inputmode="decimal" id="toll" name="toll" value="0">
       <label class="check"><input type="checkbox" id="twoHours" name="twoHours"> Reisen med bil sparer minst 2 timer per dag tur-retur sammenlignet med kollektivtransport</label>
-      <p class="hint">Bom og ferge tas bare med når utgiftene er over 3 300 kr i året og bil er nødvendig etter 2-timersregelen. Da tas hele beløpet med.</p>
+      <p class="hint" id="hint-bom">Bom og ferge tas bare med når utgiftene er over 3 300 kr i året og bil er nødvendig etter 2-timersregelen. Da tas hele beløpet med. Fører du fergebilletten her, skal fergestrekningen ikke regnes med i avstanden: trekk fergestrekningen fra km når du fører billetten, ellers får du dobbelt fradrag for samme strekning.</p>
+      <label for="besok-km">Besøksreiser for pendlere: avstand pendlerbolig–hjem én vei (km, valgfritt)</label>
+      <input type="text" inputmode="decimal" id="besok-km" name="besokKm" value="0">
+      <label for="besok-antall">Antall besøksreiser tur-retur per år (valgfritt)</label>
+      <input type="text" inputmode="decimal" id="besok-antall" name="besokAntall" value="0">
+      <p class="hint" id="hint-besok">Er du pendler med egen bolig på arbeidsstedet, kan besøksreiser hjem føres med samme sats, 1,90 kr/km tur-retur. De deler bunnfradraget på 12 000 kr og den øvre grensen på 120 000 kr med arbeidsreisene. La feltene stå på 0 hvis du ikke har besøksreiser.</p>
       <label for="zone">Bor du i tiltakssonen (Finnmark eller Nord-Troms)?</label>
       <select id="zone" name="zone">
         <option value="nei">Nei – skatteverdi 22 %</option>
@@ -92,6 +97,7 @@
       <summary>Regler og kilder</summary>
       <p class="note">Sats 1,90 kr/km, bunnfradrag 12 000 kr og øvre grense 120 000 kr gjelder for 2026 og 2027. Kilde: Finansdepartementet, «Skattesatser 2027» (regjeringen.no, publisert 08.12.2026), og Skatteetaten, Skatte-ABC R-8 Reise mellom hjem og fast arbeidssted, kontrollert 25.12.2026.</p>
       <p class="note">Bom og ferge: faktiske kostnader tas med i tillegg til avstandsfradraget når de til sammen overstiger 3 300 kr i året og bruk av bil er nødvendig, det vil si når kollektivtransport gir minst 2 timer lengre reise- og ventetid tur-retur. Hele beløpet legges da til før bunnfradraget trekkes. Kilde: Skatteetaten, Skatte-ABC R-8-7 og FSFIN § 6-44-4, kontrollert 25.12.2026. 3 300 kr-grensen er fra Skatteetatens 2026-håndbok, ikke separat bekreftet for 2027.</p>
+      <p class="note">Reiseavstand: korteste strekning av vei og rutegående transport, uansett faktisk reisemåte; veistrekningen kan brukes når bil sparer minst 2 timer tur-retur. Fergestrekningen regnes ikke med i avstanden når det kreves fradrag for fergebilletten. Besøksreiser for pendlere beregnes i hovedsak etter de samme reglene som arbeidsreiser og deler bunnfradrag og øvre grense med dem. Kilde: Skatteetaten, Skatte-ABC R-8-4 og R-8-7, og FSFIN §§ 6-44-2, 6-44-4 og 6-44-5, kontrollert 25.12.2026.</p>
       <p class="note">Minsteavstand 2,5 km hver vei og normalt 230 arbeidsdager: Skatteetaten, Skatte-ABC R-8. Skatteverdi: reisefradraget trekkes fra alminnelig inntekt, som skattlegges med 22 %, eller 18,5 % i tiltakssonen i Finnmark og Nord-Troms (Finansdepartementet, Skattesatser 2027, 08.12.2026). Skattebesparelsen gjelder når du har alminnelig inntekt å trekke fradraget fra.</p>
       <p class="note">Beregningen er veiledende og ikke et bindende svar fra Skatteetaten.</p>
     </details>
@@ -140,7 +146,10 @@
   /** Tomt felt = 0. Ugyldig tekst = 0 med merknad. Negativt tall = 0 med merknad. */
   function readNum(v, label, notes) {
     if (v === null || v === undefined) return 0;
-    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "");
+    // RF-04: punktum som norsk tusenskille («12.000» = 12000, «12.000,50»). «2.4» er desimalpunktum.
+    if (/^[+-]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
+    s = s.replace(",", ".");
     if (s === "") return 0;
     if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) { notes.push(label + ": «" + String(v).trim() + "» er ikke et tall og er regnet som 0."); return 0; }
     var n = Number(s);
@@ -155,12 +164,18 @@
     var km = readNum(inp.km, "Avstand", notes);
     var days = readNum(inp.days, "Arbeidsdager", notes);
     var toll = readNum(inp.toll, "Bom og ferge", notes);
+    var besokKm = readNum(inp.besokKm, "Avstand besøksreise", notes);
+    var besokAntall = readNum(inp.besokAntall, "Antall besøksreiser", notes);
     var twoHours = !!inp.twoHours;
     var zone = inp.zone === "ja";
     var taxRate = zone ? 0.185 : 0.22;
     var shortTrip = km > 0 && km < MIN_KM;
     var annualKm = shortTrip ? 0 : km * 2 * days;
     var gross = annualKm * RATE;
+    // RF-03: besøksreiser for pendlere, samme sats, felles bunnfradrag og tak.
+    var besokKmAar = besokKm * 2 * besokAntall;
+    var besokBelop = besokKmAar * RATE;
+    if (shortTrip && besokBelop > 0) notes.push("Besøksreisene er tatt med selv om arbeidsreisen er under 2,5 km hver vei.");
     var tollIncluded = 0;
     if (toll > 0 && !shortTrip) {
       if (toll > BOM_GRENSE && twoHours) tollIncluded = toll;
@@ -168,11 +183,12 @@
       else notes.push("Bom og ferge er ikke tatt med, fordi 2-timersregelen ikke er krysset av.");
     }
     if (shortTrip) notes.push("Avstanden er under 2,5 km hver vei. Da gis det normalt ikke reisefradrag.");
-    var basis = gross + tollIncluded;
+    var basis = gross + besokBelop + tollIncluded;
     var capped = Math.min(basis, TAK);
     var net = Math.max(0, capped - BUNN);
     var saving = net * taxRate;
     return { year: year, km: km, days: days, toll: toll, annualKm: annualKm, gross: gross, tollIncluded: tollIncluded,
+      besokKm: besokKm, besokAntall: besokAntall, besokKmAar: besokKmAar, besokBelop: besokBelop,
       basis: basis, capped: capped, net: net, taxRate: taxRate, saving: saving, savingMonth: saving / 12,
       cappedFlag: basis > TAK, notes: notes };
   }
@@ -181,7 +197,9 @@
     var h = '<p class="big" id="r-netto">Netto reisefradrag ' + r.year + ": " + fmtKr(r.net) + "</p><dl>";
     h += row("Årlig reiseavstand tur-retur", kmf.format(r.annualKm) + " km", "r-km");
     h += row("Avstandsfradrag (" + kmf.format(r.annualKm) + " km × 1,90 kr)", fmtKr(r.gross), "r-brutto");
+    if (r.besokBelop > 0) h += row("Besøksreiser for pendlere (" + kmf.format(r.besokKmAar) + " km × 1,90 kr)", fmtKr(r.besokBelop), "r-besok");
     h += row("Bom og ferge tatt med", fmtKr(r.tollIncluded), "r-bom");
+    if (r.tollIncluded > 0) h += '<p class="note" id="r-ferge-varsel">Har du ført fergebillett, skal fergestrekningen være trukket fra km i avstandsfeltet. Fergebillett gis i stedet for kilometersats på fergestrekningen.</p>';
     h += row("Grunnlag før bunnfradrag", fmtKr(r.basis), "r-grunnlag");
     if (r.cappedFlag) h += row("Grunnlag begrenset til øvre grense", fmtKr(r.capped), "r-tak");
     h += row("Bunnfradrag", "− " + fmtKr(BUNN));
@@ -200,7 +218,7 @@
     var out = document.getElementById("ut-reise");
     function run() {
       var f = form.elements;
-      var r = beregn({ year: f.year.value, km: f.km.value, days: f.days.value, toll: f.toll.value, twoHours: f.twoHours.checked, zone: f.zone.value });
+      var r = beregn({ year: f.year.value, km: f.km.value, days: f.days.value, toll: f.toll.value, twoHours: f.twoHours.checked, zone: f.zone.value, besokKm: f.besokKm.value, besokAntall: f.besokAntall.value });
       out.className = "result";
       out.innerHTML = render(r);
       out.hidden = false;
