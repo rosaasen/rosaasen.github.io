@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilgodtgjørelse 2027: kalkulator for kjøregodtgjørelse, skattefri og skattepliktig del | ROSÅSEN AS</title>
+<meta name="description" content="Gratis kalkulator for bilgodtgjørelse (kjøregodtgjørelse) 2026 og 2027: kjørte km, utbetalt sats, skattefri del etter Skatteetatens sats 3,50 kr/km, skattepliktig overskudd, tillegg for passasjer, tilhenger og skogs- eller anleggsvei, og netto etter skatt.">
+<link rel="canonical" href="https://rosaasen.github.io/bilgodtgjorelse-2027.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Bilgodtgjørelse 2027: kalkulator for kjøregodtgjørelse">
+<meta property="og:description" content="Gratis kalkulator for bilgodtgjørelse 2026 og 2027: skattefri del, skattepliktig overskudd, tillegg og netto etter skatt.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/bilgodtgjorelse-2027.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bilgodtgjørelse 2027: kalkulator for kjøregodtgjørelse">
+<meta name="twitter:description" content="Gratis kalkulator for bilgodtgjørelse 2026 og 2027: skattefri del, skattepliktig overskudd, tillegg og netto etter skatt.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bilgodtgjørelse 2027: kalkulator for kjøregodtgjørelse",
+  "url": "https://rosaasen.github.io/bilgodtgjorelse-2027.html",
+  "description": "Gratis kalkulator for bilgodtgjørelse (kjøregodtgjørelse) 2026 og 2027: kjørte km, utbetalt sats, skattefri del etter Skatteetatens sats 3,50 kr/km, skattepliktig overskudd, tillegg for passasjer, tilhenger og skogs- eller anleggsvei, og netto etter skatt.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb-NO",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="faktura.html">Faktura</a>
+      <a href="skattekort-2027.html">Skattekort 2027</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Bilgodtgjørelse 2026 og 2027</p>
+    <h1>Bilgodtgjørelse 2027: skattefri og skattepliktig del</h1>
+    <p class="lead">Regn ut hvor mye av kjøregodtgjørelsen for bruk av privat bil i yrket som er skattefri, hvor mye som er skattepliktig overskudd, og hva du sitter igjen med etter skatt. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Skatteetatens skattefrie sats er 3,50 kr/km både i 2026 og 2027, lik for elbil og bensin- eller dieselbil, og gjelder uansett kjørelengde. Får du mer per km, er det overskytende skattepliktig lønn.</p>
+    <p class="note" id="status-satser">2027-satsene er fastsatt: skattefri sats 3,50 kr/km (satsforskriften 2027, Lovdata, fastsatt 18.11.2026) og statens sats 5,71 kr/km (PM-2026-11, regjeringen.no, 17.12.2026).</p>
+    <form id="form-bil" novalidate>
+      <label for="aar">Inntektsår</label>
+      <select id="aar" name="aar">
+        <option value="2026">2026 (skattefri 3,50 kr/km, statens sats 5,30 kr/km)</option>
+        <option value="2027" selected>2027 (skattefri 3,50 kr/km, statens sats 5,71 kr/km, fastsatt)</option>
+      </select>
+
+      <label for="km">Kjørte km i yrket</label>
+      <input type="text" inputmode="decimal" id="km" name="km" value="1000">
+      <p class="hint">Hurtigvalg km:</p>
+      <p class="cta-row" id="hurtig-km">
+        <button type="button" class="btn secondary" data-km="100">100 km</button>
+        <button type="button" class="btn secondary" data-km="500">500 km</button>
+        <button type="button" class="btn secondary" data-km="2000">2 000 km</button>
+        <button type="button" class="btn secondary" data-km="10000">10 000 km</button>
+      </p>
+
+      <label for="sats">Utbetalt sats per km (kr/km)</label>
+      <input type="text" inputmode="decimal" id="sats" name="sats" value="5,71">
+      <p class="hint">Hurtigvalg sats, eller skriv inn arbeidsgivers egen sats:</p>
+      <p class="cta-row" id="hurtig-sats">
+        <button type="button" class="btn secondary" id="btn-skattefri" data-sats="skattefri">Skattefri sats 3,50</button>
+        <button type="button" class="btn secondary" id="btn-stat" data-sats="stat">Statens sats 5,71</button>
+      </p>
+
+      <fieldset>
+        <legend>Tillegg (valgfritt)</legend>
+        <p class="hint">Skattefri sats øker med 1,00 kr/km per passasjer, 1,00 kr/km for skogs- og anleggsvei og 1,00 kr/km for tilhenger eller utstyr, når du faktisk har fått tillegget.</p>
+        <div class="row">
+          <div><label for="passasjerer">Antall passasjerer</label><input type="text" inputmode="decimal" id="passasjerer" name="passasjerer" value="0"></div>
+          <div><label for="kmPass">Km med passasjerer</label><input type="text" inputmode="decimal" id="kmPass" name="kmPass" value="" placeholder="Tomt = alle km"></div>
+        </div>
+        <label for="tilleggPass">Utbetalt passasjertillegg (kr/km per passasjer)</label>
+        <input type="text" inputmode="decimal" id="tilleggPass" name="tilleggPass" value="1,00">
+        <div class="row">
+          <div><label for="kmSkog">Km på skogs- eller anleggsvei</label><input type="text" inputmode="decimal" id="kmSkog" name="kmSkog" value="0"></div>
+          <div><label for="tilleggSkog">Utbetalt tillegg skogs-/anleggsvei (kr/km)</label><input type="text" inputmode="decimal" id="tilleggSkog" name="tilleggSkog" value="1,00"></div>
+        </div>
+        <div class="row">
+          <div><label for="kmTilhenger">Km med tilhenger eller utstyr</label><input type="text" inputmode="decimal" id="kmTilhenger" name="kmTilhenger" value="0"></div>
+          <div><label for="tilleggTilhenger">Utbetalt tillegg tilhenger/utstyr (kr/km)</label><input type="text" inputmode="decimal" id="tilleggTilhenger" name="tilleggTilhenger" value="1,00"></div>
+        </div>
+      </fieldset>
+
+      <label for="marginal">Marginalskatt på skattepliktig del (%)</label>
+      <input type="text" inputmode="decimal" id="marginal" name="marginal" value="" placeholder="Valgfritt, for eksempel 34">
+      <p class="hint">Hurtigvalg marginalskatt. 22 % er bare skatt på alminnelig inntekt. 47,4 % er høyeste effektive marginalskatt på lønn i 2026 og 2027. Din egen marginalskatt står i lønnskalkulatoren.</p>
+      <p class="cta-row" id="hurtig-marg">
+        <button type="button" class="btn secondary" data-marg="22">22 %</button>
+        <button type="button" class="btn secondary" data-marg="34">34 %</button>
+        <button type="button" class="btn secondary" data-marg="47,4">47,4 %</button>
+      </p>
+      <button type="submit">Beregn bilgodtgjørelse</button>
+    </form>
+    <div id="ut-bil" class="result" role="status" aria-live="polite" hidden></div>
+
+    <details class="sources" open>
+      <summary>Satser og kilder 2026 og 2027</summary>
+      <div class="tablewrap">
+      <table id="kildetabell">
+        <caption>Satser per km, bekreftet 25.12.2026</caption>
+        <thead><tr><th scope="col">Sats</th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">Kilde</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Skattefri bilgodtgjørelse, bil også elbil</th><td>3,50 kr/km</td><td>3,50 kr/km (fastsatt)</td><td>Satsforskriften 2026 § 4 (Lovdata, fastsatt 07.11.2025) og satsforskriften 2027 § 4 (Lovdata, fastsatt 18.11.2026). Skatteetaten, bilsatser bilgodtgjørelse, valgt år 2026.</td></tr>
+          <tr><th scope="row">Passasjertillegg, skattefritt</th><td>1,00 kr/km per passasjer</td><td>1,00 kr/km per passasjer</td><td>Satsforskriften 2026 og 2027 § 4</td></tr>
+          <tr><th scope="row">Skogs- og anleggsvei, skattefritt</th><td>1,00 kr/km</td><td>1,00 kr/km</td><td>Satsforskriften 2026 og 2027 § 4</td></tr>
+          <tr><th scope="row">Tilhenger eller utstyr, skattefritt</th><td>1,00 kr/km</td><td>1,00 kr/km</td><td>Satsforskriften 2026 og 2027 § 4</td></tr>
+          <tr><th scope="row">Statens særavtale, egen bil innenlands</th><td>5,30 kr/km</td><td>5,71 kr/km (fastsatt)</td><td>PM-2025-12 (regjeringen.no, 19.12.2025) og DFØ, statens satser innenlands (oppdatert 07.08.2026). PM-2026-11 (regjeringen.no, 17.12.2026).</td></tr>
+          <tr><th scope="row">Statens tillegg (passasjer, tilhenger, skogs-/anleggsvei)</th><td>1,00 kr/km</td><td>1,00 kr/km</td><td>Særavtalen om reise og kost innenlands § 6, gjelder 01.01.2026–31.12.2027. PM-2026-11 endrer bare grunnsatsen.</td></tr>
+          <tr><th scope="row">Kilometergrense</th><td>Ingen</td><td>Ingen</td><td>Satsforskriften § 4: «uansett kjørelengde». Grensen på 10 000 km gjelder ikke.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Skattefrihet forutsetter yrkeskjøring og kjørebok/legitimasjon etter skattebetalingsforskriften § 5-6-12. Kjøring mellom hjem og arbeid er ikke yrkeskjøring. Er satsen lavere enn eller lik den skattefrie satsen, er hele utbetalingen skattefri.</p>
+      <p class="note">Beregningen er veiledende. Skatt på skattepliktig del er skattepliktig del ganget med marginalskatten du legger inn.</p>
+    </details>
+  </section>
+
+  <section class="cta-blokk" aria-labelledby="h-cta">
+    <h2 id="h-cta">Regneark for lønn, skatt og økonomi</h2>
+    <p>Ferdig Excel-pakke fra ROSÅSEN AS.</p>
+    <p class="cta-row">
+      <a class="btn" id="cta-lonn" href="https://buy.stripe.com/bJebJ04JgeHb0dT5OU77O07" rel="noopener">Kjøp Lønn, Skatt &amp; Skattekort 2027 (199 kr)</a>
+    </p>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="lonnskalkulator-2027.html">Lønnskalkulator 2027</a></li>
+      <li><a href="reisefradrag.html">Reisefradrag</a></li>
+      <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+      <li><a href="sykepenger-foreldrepenger.html">Sykepenger og foreldrepenger</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+        </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var SATSER = {
+    "2026": { skattefri: 3.50, stat: 5.30, tillegg: 1.00 },
+    "2027": { skattefri: 3.50, stat: 5.71, tillegg: 1.00 }
+  };
+  var kr = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var satsFmt = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  function fmtKr(x) { return kr.format(x) + " kr"; }
+  function fmtSats(x) { return satsFmt.format(x) + " kr/km"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /** Tomt felt = standard (eller 0). Ugyldig tekst og negative tall = 0 med merknad. */
+  function readNum(v, label, notes, emptyValue) {
+    if (v === null || v === undefined) return emptyValue || 0;
+    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    if (s === "") return emptyValue || 0;
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) { notes.push(label + ": «" + String(v).trim() + "» er ikke et tall og er regnet som 0."); return 0; }
+    var n = Number(s);
+    if (!isFinite(n)) { notes.push(label + ": tallet er for stort og er regnet som 0."); return 0; }
+    if (n < 0) { notes.push(label + ": negative tall er regnet som 0."); return 0; }
+    return n;
+  }
+
+  function beregn(inp) {
+    var notes = [];
+    var aar = inp.aar === "2026" ? "2026" : "2027";
+    var S = SATSER[aar];
+    var km = readNum(inp.km, "Kjørte km", notes);
+    var sats = readNum(inp.sats, "Utbetalt sats", notes);
+    var pass = readNum(inp.passasjerer, "Antall passasjerer", notes);
+    var kmPassRaw = inp.kmPass;
+    var kmPassEmpty = kmPassRaw === null || kmPassRaw === undefined || String(kmPassRaw).trim() === "";
+    var kmPass = kmPassEmpty ? km : readNum(kmPassRaw, "Km med passasjerer", notes);
+    if (kmPass > km) { notes.push("Km med passasjerer er satt ned til kjørte km."); kmPass = km; }
+    var tPass = readNum(inp.tilleggPass, "Passasjertillegg", notes, S.tillegg);
+    var kmSkog = readNum(inp.kmSkog, "Km på skogs- eller anleggsvei", notes);
+    if (kmSkog > km) { notes.push("Km på skogs- eller anleggsvei er satt ned til kjørte km."); kmSkog = km; }
+    var tSkog = readNum(inp.tilleggSkog, "Tillegg skogs-/anleggsvei", notes, S.tillegg);
+    var kmTilh = readNum(inp.kmTilhenger, "Km med tilhenger eller utstyr", notes);
+    if (kmTilh > km) { notes.push("Km med tilhenger eller utstyr er satt ned til kjørte km."); kmTilh = km; }
+    var tTilh = readNum(inp.tilleggTilhenger, "Tillegg tilhenger/utstyr", notes, S.tillegg);
+
+    var grunnlag = sats * km;
+    var tilleggUtbetalt = pass * kmPass * tPass + kmSkog * tSkog + kmTilh * tTilh;
+    var samlet = grunnlag + tilleggUtbetalt;
+
+    // Tillegg øker den skattefrie satsen bare når tillegget faktisk er utbetalt.
+    var friPass = (pass > 0 && tPass > 0) ? S.tillegg * pass * kmPass : 0;
+    var friSkog = (kmSkog > 0 && tSkog > 0) ? S.tillegg * kmSkog : 0;
+    var friTilh = (kmTilh > 0 && tTilh > 0) ? S.tillegg * kmTilh : 0;
+    var skattefriGrense = S.skattefri * km + friPass + friSkog + friTilh;
+    var skattefri = Math.min(samlet, skattefriGrense);
+    var skattepliktig = Math.max(0, samlet - skattefriGrense);
+
+    var margRaw = inp.marginal;
+    var margEmpty = margRaw === null || margRaw === undefined || String(margRaw).trim() === "";
+    var marginal = null;
+    if (!margEmpty) {
+      var mn = [];
+      var m = readNum(margRaw, "Marginalskatt", mn);
+      if (mn.length) { notes.push(mn[0] + " Skatt er ikke beregnet."); }
+      else if (m > 100) { notes.push("Marginalskatt over 100 % er ikke brukt. Skatt er ikke beregnet."); }
+      else { marginal = m; }
+    }
+    var skatt = marginal === null ? null : skattepliktig * marginal / 100;
+    var netto = skatt === null ? samlet : samlet - skatt;
+    var nettoPerKm = km > 0 ? netto / km : 0;
+    var skattefriSatsEffektiv = km > 0 ? skattefriGrense / km : S.skattefri;
+
+    return {
+      aar: aar, km: km, sats: sats, passasjerer: pass, kmPass: kmPass,
+      grunnlag: grunnlag, tilleggUtbetalt: tilleggUtbetalt, samlet: samlet,
+      skattefriGrense: skattefriGrense, skattefri: skattefri, skattepliktig: skattepliktig,
+      marginal: marginal, skatt: skatt, netto: netto, nettoPerKm: nettoPerKm,
+      skattefriSats: S.skattefri, statSats: S.stat, skattefriSatsEffektiv: skattefriSatsEffektiv,
+      notes: notes
+    };
+  }
+
+  function dd(id, text, value) {
+    return '<dd id="' + id + '" data-value="' + (value === null ? "" : String(Math.round(value * 1e9) / 1e9)) + '">' + text + "</dd>";
+  }
+
+  function render(r) {
+    var h = '<p class="big" id="r-samlet-big">Samlet bilgodtgjørelse: ' + fmtKr(r.samlet) + "</p><dl>";
+    h += '<dt>Inntektsår</dt><dd id="r-aar">' + r.aar + "</dd>";
+    h += '<dt>Kjørte km</dt>' + dd("r-km", kr.format(r.km) + " km", r.km);
+    h += '<dt>Utbetalt sats</dt>' + dd("r-sats", fmtSats(r.sats), r.sats);
+    h += '<dt>Samlet bilgodtgjørelse</dt>' + dd("r-samlet", fmtKr(r.samlet), r.samlet);
+    if (r.tilleggUtbetalt > 0) h += '<dt>Herav tillegg</dt>' + dd("r-tillegg", fmtKr(r.tilleggUtbetalt), r.tilleggUtbetalt);
+    h += '<dt>Skattefri del</dt>' + dd("r-skattefri", fmtKr(r.skattefri), r.skattefri);
+    h += '<dt>Skattepliktig del (overskudd)</dt>' + dd("r-skattepliktig", fmtKr(r.skattepliktig), r.skattepliktig);
+    if (r.skatt === null) {
+      h += '<dt>Estimert skatt på skattepliktig del</dt><dd id="r-skatt" data-value="">Ikke beregnet (legg inn marginalskatt)</dd>';
+      h += '<dt>Netto utbetalt før skatt</dt>' + dd("r-netto", fmtKr(r.netto), r.netto);
+    } else {
+      h += '<dt>Estimert skatt på skattepliktig del (' + satsFmt.format(r.marginal) + ' %)</dt>' + dd("r-skatt", fmtKr(r.skatt), r.skatt);
+      h += '<dt>Netto utbetalt etter skatt</dt>' + dd("r-netto", fmtKr(r.netto), r.netto);
+    }
+    h += '<dt>Effektiv netto per km</dt>' + dd("r-perkm", fmtSats(r.nettoPerKm), r.nettoPerKm);
+    h += '<dt>Skattefri sats ' + r.aar + '</dt>' + dd("r-frisats", fmtSats(r.skattefriSats), r.skattefriSats);
+    h += '<dt>Statens sats ' + r.aar + '</dt>' + dd("r-statsats", fmtSats(r.statSats), r.statSats);
+    h += "</dl>";
+    if (r.skattepliktig === 0 && r.samlet > 0) h += '<p class="note" id="r-helt-fri">Utbetalingen er innenfor den skattefrie satsen, så hele beløpet er skattefritt.</p>';
+    if (r.skattepliktig > 0) h += '<p class="note">Skattepliktig del er det som er utbetalt over skattefri grense på ' + fmtKr(r.skattefriGrense) + ".</p>";
+    for (var j = 0; j < r.notes.length; j++) h += '<p class="note warn">' + esc(r.notes[j]) + "</p>";
+    return h;
+  }
+
+  function oppdaterSatsKnapper(aar) {
+    var S = SATSER[aar] || SATSER["2027"];
+    document.getElementById("btn-stat").textContent = "Statens sats " + satsFmt.format(S.stat);
+    document.getElementById("btn-skattefri").textContent = "Skattefri sats " + satsFmt.format(S.skattefri);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("form-bil");
+    var out = document.getElementById("ut-bil");
+    function run() {
+      var f = form.elements;
+      var r = beregn({
+        aar: f.aar.value, km: f.km.value, sats: f.sats.value,
+        passasjerer: f.passasjerer.value, kmPass: f.kmPass.value, tilleggPass: f.tilleggPass.value,
+        kmSkog: f.kmSkog.value, tilleggSkog: f.tilleggSkog.value,
+        kmTilhenger: f.kmTilhenger.value, tilleggTilhenger: f.tilleggTilhenger.value,
+        marginal: f.marginal.value
+      });
+      out.className = "result";
+      out.innerHTML = render(r);
+      out.hidden = false;
+      oppdaterSatsKnapper(r.aar);
+    }
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
+    form.addEventListener("input", run);
+    form.addEventListener("change", run);
+    function bind(sel, attr, target) {
+      var btns = document.querySelectorAll(sel);
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          var v = this.getAttribute(attr);
+          if (attr === "data-sats") {
+            var aar = form.elements.aar.value === "2026" ? "2026" : "2027";
+            v = satsFmt.format(SATSER[aar][v]);
+          }
+          document.getElementById(target).value = v;
+          run();
+        });
+      }
+    }
+    bind("#hurtig-km button", "data-km", "km");
+    bind("#hurtig-sats button", "data-sats", "sats");
+    bind("#hurtig-marg button", "data-marg", "marginal");
+    run();
+  });
+  window.Bilgodtgjorelse = { beregn: beregn };
+})();
+</script>
+</body>
+</html>

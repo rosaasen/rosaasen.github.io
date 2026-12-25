@@ -77,13 +77,29 @@
         <option value="nei">Nei</option>
         <option value="ja">Ja</option>
       </select>
-      <p class="hint">Nav betaler aldri mer enn 6G. Noen arbeidsgivere dekker differansen opp til full lønn etter avtale eller tariff.</p>
+      <p class="hint">Nav betaler aldri mer enn 6G. Noen arbeidsgivere dekker differansen opp til full lønn etter avtale eller tariff. Tillegget over 6G følger arbeidsavtalen eller tariffavtalen; her regnes det med samme dekningsgrad (100 % eller 80 %).</p>
       <label for="fp-uker">Antall uker som skal beregnes (valgfritt)</label>
       <input type="text" inputmode="decimal" id="fp-uker" name="uker" value="" placeholder="Tomt = hele perioden">
       <p class="hint">For én eller begge foreldre samlet. Tomt felt gir hele perioden for hver dekningsgrad. Flere uker enn perioden begrenses til periodens lengde.</p>
       <button type="submit">Beregn foreldrepenger</button>
     </form>
     <div id="ut-fp" class="result" role="status" aria-live="polite" hidden></div>
+    <details class="sources" id="fp-fordeling">
+      <summary>Fordeling av foreldrepengeperioden og opptjeningskrav</summary>
+      <div class="tablewrap">
+        <table>
+          <caption>Fordeling når begge foreldrene har rett, ett barn</caption>
+          <thead><tr><th scope="col">Del</th><th scope="col">100 % dekning</th><th scope="col">80 % dekning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mødrekvote</th><td>15 uker</td><td>19 uker</td></tr>
+            <tr><th scope="row">Fedrekvote</th><td>15 uker</td><td>19 uker</td></tr>
+            <tr><th scope="row">Fellesperiode</th><td>16 uker</td><td>20 uker og 1 dag</td></tr>
+            <tr><th scope="row">Før fødsel (av mødrekvoten)</th><td>3 uker</td><td>3 uker</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Du må ha vært i arbeid i minst 6 av de siste 10 månedene før perioden starter for å ha rett til foreldrepenger. Kilde: nav.no/foreldrepenger, sjekket 25.12.2026.</p>
+    </details>
   </section>
 
   <section class="tool" aria-labelledby="h-sp">
@@ -120,7 +136,8 @@
       <p class="note">Foreldrepenger: begge foreldre, ett barn, 49 uker ved 100 % og 61 uker og 1 dag ved 80 %. Bare én forelder har rett, barn født 1. juli 2024 eller senere: 40 uker ved 100 % og 52 uker og 1 dag ved 80 %. Foreldrepengene dekker inntekt opp til 819 294 kr. Feriepenger fra Nav er 10,2 % av foreldrepengene for de første 12 ukene (100 %) eller 15 ukene (80 %) av perioden, og gjelder arbeidstakere. Kilde: nav.no/foreldrepenger, sjekket 25.12.2026. Ukene regnes som 5 stønadsdager per uke.</p>
       <p class="note">Sykepenger: arbeidsgiverperioden er de første 16 kalenderdagene. Selvstendig næringsdrivende har rett til sykepenger fra 17. dag med 80 % av sykepengegrunnlaget, og har ikke rett til feriepenger av sykepengene. Arbeidstakere får feriepenger fra Nav for de første 48 sykepengedagene per kalenderår, med 10,2 %. Kilde: nav.no/sykepenger, sjekket 25.12.2026.</p>
       <p class="note">Frivillig forsikring for selvstendig næringsdrivende: 80 % dekning de første 16 kalenderdagene koster 2,9 %, 100 % fra 17. dag koster 1,24 %, og 100 % fra første dag koster 6,1 % av premiegrunnlaget, maks 6G. Kilde: nav.no/forsikring-sykepenger, sjekket 25.12.2026.</p>
-      <p class="note">Slik regner kalkulatoren sykedager: Nav betaler sykepenger for hverdager (mandag–fredag). Kalkulatoren regner 5 sykepengedager per 7 kalenderdager, og arbeidsgiverperioden på 16 kalenderdager som 12 sykepengedager. Dagsatsen er årsgrunnlaget delt på 260. Faktisk antall hverdager avhenger av hvilken ukedag fraværet starter. Nav fastsetter sykepengegrunnlaget ut fra inntekten før sykdom eller gjennomsnittet av de tre siste årene for næringsdrivende, så beløpet kan avvike fra årslønnen du skriver inn.</p>
+      <p class="note">Slik regner kalkulatoren sykedager: Nav betaler sykepenger for hverdager (mandag–fredag). Kalkulatoren regner 5 sykepengedager per 7 kalenderdager. For ansatte regnes arbeidsgiverperioden på 16 kalenderdager som 12 sykepengedager. For selvstendig næringsdrivende regnes dagene etter ventetiden fra dag 17, altså (sykedager − 16) × 5/7. Nav betaler sykepenger i opptil 248 sykepengedager (folketrygdloven § 8-12). Sykepenger og foreldrepenger gis ikke når inntekten er under ½G (68 274,50 kr). Dagsatsen er årsgrunnlaget delt på 260. Faktisk antall hverdager avhenger av hvilken ukedag fraværet starter. Nav fastsetter sykepengegrunnlaget ut fra inntekten før sykdom eller gjennomsnittet av de tre siste årene for næringsdrivende, så beløpet kan avvike fra årslønnen du skriver inn.</p>
+      <p class="note">Alder og feriepenger: fra året du fyller 59 år er feriepengene fra Nav 12,5 % i stedet for 10,2 %. Mellom 67 og 70 år kan du få sykepenger i opptil 60 sykepengedager, og fra 70 år gis det ikke sykepenger. Kalkulatoren regner med 10,2 % og uten disse aldersgrensene.</p>
       <p class="note">Beregningen er veiledende og ikke et vedtak fra Nav.</p>
     </details>
   </section>
@@ -147,18 +164,21 @@
       <li><a href="elbil-lading.html">Elbil-lading</a></li>
       <li><a href="faktura.html">Fakturagenerator med KID</a></li>
       <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+          <li><a href="bilgodtgjorelse-2027.html">Bilgodtgjørelse og kjøregodtgjørelse 2027</a></li>
     </ul>
   </nav>
 </main>
 
 <footer class="foot">
-  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></div>
 </footer>
 <script>
 /* Sykepenger og foreldrepenger. Ingen nettverkskall. */
 (function () {
   "use strict";
   var G = 136549, G6 = 6 * G; // 819 294
+  var HALV_G = G / 2; // 68 274,50: nedre inntektsgrense for sykepenger og foreldrepenger
+  var MAKS_NAV_DAGER = 248; // ftrl. § 8-12
   var kr = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   var nf1 = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1 });
   function fmtKr(x) { return kr.format(x) + " kr"; }
@@ -194,16 +214,20 @@
     function del(grad, periode, ferieuker) {
       var uker = ukerIn.empty ? periode : Math.min(ukerIn.n, periode);
       if (!ukerIn.empty && ukerIn.n > periode) notes.push("Antall uker er begrenset til " + nf1.format(periode) + " uker ved " + Math.round(grad * 100) + " %.");
-      var aar = grunnlag * grad + (dekker ? over6G : 0);
+      // SP-01: dekker arbeidsgiver over 6G, følger tillegget dekningsgraden (80 % ved 80 %). Tillegget er avtalestyrt.
+      var aar = grunnlag * grad + (dekker ? over6G * grad : 0);
+      if (underHalvG) aar = 0; // SP-04
       var uke = aar / 52;
       var total = uke * uker;
       var feriegrunnlagUker = Math.min(ferieuker, uker);
       var feriepenger = 0.102 * (grunnlag * grad / 52) * feriegrunnlagUker;
       return { grad: grad, periode: periode, uker: uker, aar: aar, uke: uke, mnd: aar / 12, total: total, feriepenger: feriepenger, ferieuker: feriegrunnlagUker };
     }
+    var underHalvG = lonn < HALV_G;
+    if (underHalvG) notes.push("Årslønnen er under ½G (68 274,50 kr), som er nedre inntektsgrense for foreldrepenger. Foreldrepenger fra Nav blir derfor 0 kr. Har du ikke rett til foreldrepenger, kan du ha rett til engangsstønad.");
     var a = del(1, per.p100, 12);
     var b = del(0.8, per.p80, 15);
-    return { lonn: lonn, rett: rett, dekker: dekker, grunnlag: grunnlag, over6G: over6G, gapMnd: gapMnd, p100: a, p80: b, diff: b.total - a.total, notes: notes };
+    return { lonn: lonn, rett: rett, dekker: dekker, grunnlag: grunnlag, over6G: over6G, gapMnd: gapMnd, p100: a, p80: b, diff: b.total - a.total, underHalvG: underHalvG, notes: notes };
   }
 
   function sykepenger(inp) {
@@ -217,8 +241,14 @@
     var grunnlag = Math.min(lonn, G6);
     var over6G = Math.max(0, lonn - G6);
     var stonadsdager = dager * 5 / 7;
-    var vente = Math.min(stonadsdager, 12);
-    var etter = Math.max(0, stonadsdager - 12);
+    // SP-05: ventetiden/arbeidsgiverperioden er 16 kalenderdager. Dagene etter regnes fra dag 17.
+    var etter = Math.max(0, dager - 16) * 5 / 7;
+    // Ansatte: arbeidsgiverperioden er resten av 5/7-dagene, slik at summen blir dager × 5/7 (maks 12 sykepengedager).
+    var vente = status === "ansatt" ? Math.min(12, Math.max(0, stonadsdager - etter)) : Math.min(dager, 16) * 5 / 7;
+    // SP-03: Nav betaler sykepenger i opptil 248 sykepengedager (ftrl. § 8-12).
+    var etterNav = Math.min(etter, MAKS_NAV_DAGER);
+    var overMaks = etter > MAKS_NAV_DAGER + 1e-9;
+    if (overMaks) notes.push("Sykefraværet er lengre enn maksgrensen: Nav betaler sykepenger i opptil 248 sykepengedager etter arbeidsgiverperioden/ventetiden (folketrygdloven § 8-12). Dagene over 248 er ikke regnet med.");
     var dagFull = grunnlag / 260;
     var gradVente, gradEtter;
     if (status === "ansatt") { gradVente = 1; gradEtter = 1; }
@@ -227,11 +257,22 @@
     else if (fors === "f100d1") { gradVente = 1; gradEtter = 1; }
     else { gradVente = 0; gradEtter = 0.8; }
     var tilleggAG = dekker ? over6G / 260 : 0;
-    var utbetalt = dagFull * (gradVente * vente + gradEtter * etter) + tilleggAG * stonadsdager;
+    var dagerMedTillegg = status === "ansatt" ? vente + etterNav : etterNav;
+    var utbetalt = dagFull * (gradVente * vente + gradEtter * etterNav) + tilleggAG * dagerMedTillegg;
+    // Ansatte får 100 % både i arbeidsgiverperioden og fra Nav: behold dager × 5/7 når taket på 248 ikke slår inn.
+    if (status === "ansatt" && !overMaks) utbetalt = dagFull * stonadsdager + tilleggAG * stonadsdager;
+    if (status === "ansatt" && overMaks) utbetalt = dagFull * (12 + MAKS_NAV_DAGER) + tilleggAG * (12 + MAKS_NAV_DAGER);
     var dagsatsEtter = dagFull * gradEtter + tilleggAG;
     var manedEtter = (grunnlag * gradEtter + (dekker ? over6G : 0)) / 12;
     var gapMnd = dekker ? 0 : over6G / 12;
-    var feriepenger = status === "ansatt" ? 0.102 * dagFull * Math.min(stonadsdager, 48) : 0;
+    // SP-02: feriepenger fra Nav bare av sykepengene Nav betaler etter arbeidsgiverperioden.
+    var feriepenger = status === "ansatt" ? 0.102 * dagFull * Math.min(etterNav, 48) : 0;
+    // SP-04: nedre inntektsgrense ½G.
+    var underHalvG = lonn < HALV_G;
+    if (underHalvG) {
+      utbetalt = 0; feriepenger = 0; dagsatsEtter = 0; manedEtter = 0;
+      notes.push("Inntekten er under ½G (68 274,50 kr), som er nedre inntektsgrense for sykepenger. Sykepenger fra Nav blir derfor 0 kr.");
+    }
     var premiegrunnlag = grunnlag;
     var forsikringer = [
       { id: "f80", navn: "80 % dekning de første 16 kalenderdagene", sats: 0.029, premie: 0.029 * premiegrunnlag },
@@ -241,7 +282,7 @@
     return { lonn: lonn, dager: dager, status: status, dekker: dekker, fors: fors, grunnlag: grunnlag, over6G: over6G,
       stonadsdager: stonadsdager, ventedager: vente, dagerEtter: etter, dagsatsFull: dagFull, dagsatsEtter: dagsatsEtter,
       manedEtter: manedEtter, utbetalt: utbetalt, gapMnd: gapMnd, feriepenger: feriepenger, forsikringer: forsikringer,
-      gradEtter: gradEtter, gradVente: gradVente, notes: notes };
+      gradEtter: gradEtter, gradVente: gradVente, dagerEtterNav: etterNav, overMaks: overMaks, underHalvG: underHalvG, notes: notes };
   }
 
   function renderFp(r) {
@@ -268,7 +309,7 @@
     h += row("Inntekt over 6G per år", fmtKr(r.over6G), "fp-over");
     h += row("Månedlig 6G-gap (ikke dekket av Nav)", fmtKr(r.gapMnd), "fp-gap");
     h += "</dl>";
-    if (r.over6G > 0 && r.dekker) h += '<p class="note">Arbeidsgiver er satt til å dekke lønn over 6G. Beløpene over inkluderer denne dekningen.</p>';
+    if (r.over6G > 0 && r.dekker) h += '<p class="note">Arbeidsgiver er satt til å dekke lønn over 6G. Beløpene over inkluderer denne dekningen, regnet med samme dekningsgrad (100 % eller 80 %). Hvor mye arbeidsgiver dekker over 6G, og om tillegget følger dekningsgraden, står i arbeidsavtalen eller tariffavtalen.</p>';
     if (r.over6G > 0 && !r.dekker) h += '<p class="note">Lønnen er over 6G, og Nav dekker bare opp til 819 294 kr. Differansen er ' + fmtKr(r.gapMnd) + " per måned.</p>";
     h += '<p class="note">Feriepenger fra Nav gjelder arbeidstakere. Selvstendig næringsdrivende og frilansere får ikke feriepenger av foreldrepengene.</p>';
     for (var i = 0; i < r.notes.length; i++) h += '<p class="note">' + esc(r.notes[i]) + "</p>";
@@ -292,7 +333,7 @@
     h += row("Utbetalt for perioden", fmtKr(r.utbetalt), "sp-sum");
     h += row("Inntekt over 6G per år", fmtKr(r.over6G));
     h += row("Månedlig tap over 6G", fmtKr(r.gapMnd), "sp-gap");
-    if (r.status === "ansatt") h += row("Feriepenger fra Nav (10,2 % av inntil 48 sykepengedager)", fmtKr(r.feriepenger), "sp-ferie");
+    if (r.status === "ansatt") h += row("Feriepenger fra Nav (10,2 % av inntil 48 sykepengedager etter arbeidsgiverperioden)", fmtKr(r.feriepenger), "sp-ferie");
     else h += row("Feriepenger fra Nav", "Selvstendig næringsdrivende får ikke feriepenger av sykepengene", "sp-ferie");
     h += "</dl>";
     if (r.status === "enk") {
@@ -303,6 +344,9 @@
       }
       h += "</dl><p class='note'>Premien er regnet av sykepengegrunnlaget, maks 6G. Nav kan fastsette et annet premiegrunnlag. Premien er fradragsberettiget.</p>";
     }
+    if (r.overMaks) h += '<p class="warn" id="sp-maks">Sykefraværet overstiger maksgrensen på 248 sykepengedager fra Nav. Bare 248 sykepengedager etter arbeidsgiverperioden/ventetiden er regnet med.</p>';
+    if (r.underHalvG) h += '<p class="warn" id="sp-halvg">Inntekt under ½G (68 274,50 kr): ingen rett til sykepenger fra Nav.</p>';
+    if (r.over6G > 0 && r.status === "ansatt" && r.dekker) h += '<p class="note">Arbeidsgiver er satt til å dekke lønn over 6G. Hvor mye arbeidsgiver dekker, følger arbeidsavtalen eller tariffavtalen.</p>';
     if (r.over6G > 0 && r.status === "ansatt" && !r.dekker) h += '<p class="note">Lønnen er over 6G. Uten dekning fra arbeidsgiver mister du ' + fmtKr(r.gapMnd) + " per måned.</p>";
     for (var i = 0; i < r.notes.length; i++) h += '<p class="note">' + esc(r.notes[i]) + "</p>";
     return h;

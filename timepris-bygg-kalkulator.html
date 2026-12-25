@@ -79,9 +79,9 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
         </select>
         <p class="hint" id="hint-form">Valget setter feriepenger, arbeidsgiveravgift og OTP til vanlige verdier for selskapsformen. Du kan endre dem etterpå.</p>
 
-        <label for="lonn">Brutto årslønn / uttak (kr)</label>
+        <label for="lonn">Lønn for arbeidet tid, uten feriepenger / uttak (kr)</label>
         <input type="text" inputmode="decimal" id="lonn" name="lonn" value="650000">
-        <p class="hint">For AS: brutto årslønn før skatt. For ENK: det du vil ta ut til deg selv i året, før skatt og trygdeavgift.</p>
+        <p class="hint">For AS: årslønn for arbeidet tid, uten feriepenger (vanlig årslønn er ofte 12 × månedslønn og er uten feriepenger). Feriepengene legges til med satsen under. For ENK: det du vil ta ut til deg selv i året, før skatt og trygdeavgift.</p>
 
         <label for="ferie">Feriepenger (%)</label>
         <input type="text" inputmode="decimal" id="ferie" name="ferie" value="12,0">
@@ -95,7 +95,7 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
         <label for="sone">Sone for arbeidsgiveravgift</label>
         <select id="sone" name="sone">
           <option value="14,1" selected>Sone I – 14,1 %</option>
-          <option value="14,1">Sone Ia – 14,1 % (10,6 % til fribeløpet er brukt)</option>
+          <option value="10,6">Sone Ia – 10,6 % til fribeløpet er brukt (deretter 14,1 %)</option>
           <option value="10,6">Sone II – 10,6 %</option>
           <option value="6,4">Sone III – 6,4 %</option>
           <option value="5,1">Sone IV – 5,1 %</option>
@@ -106,6 +106,7 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
         </select>
         <label for="aga">Arbeidsgiveravgift (%)</label>
         <input type="text" inputmode="decimal" id="aga" name="aga" value="14,1">
+        <p class="hint" id="hint-sone">Sone Ia: 10,6 % gjelder til fribeløpet på 850 000 kr per foretak er brukt (avgiftsgrunnlag ca. 24,3 mill. kr). Over fribeløpet er satsen 14,1 %. For små byggfirma gjelder derfor 10,6 %.</p>
 
         <label for="otp">OTP / tjenestepensjon (%)</label>
         <input type="text" inputmode="decimal" id="otp" name="otp" value="2,0">
@@ -143,14 +144,14 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
           <input type="text" inputmode="decimal" id="grad" name="grad" value="78,26">
           <p class="hint">Faktureringsgrad er andelen av arbeidstiden du får fakturert. Resten går til tilbud, kjøring, rydding, kurs og administrasjon.</p>
         </div>
-        <p class="hint" id="timer-info">1 350 timer tilsvarer 77,1 % av 1 750 årsverkstimer.</p>
+        <p class="hint" id="timer-info">1 350 timer tilsvarer 78,3 % av 1 725 årsverkstimer.</p>
       </fieldset>
 
       <fieldset>
         <legend>Fortjeneste på arbeid</legend>
-        <label for="margin">Ønsket dekningsgrad / fortjenestemargin på arbeid (%)</label>
+        <label for="margin">Ønsket fortjenestemargin på arbeid (%)</label>
         <input type="text" inputmode="decimal" id="margin" name="margin" value="15">
-        <p class="hint">Dekningsgrad regnes av timeprisen: timepris = selvkost ÷ (1 − dekningsgrad). 15 % dekningsgrad tilsvarer 17,65 % påslag på selvkost.</p>
+        <p class="hint">Fortjenestemarginen regnes av timeprisen: timepris = selvkost ÷ (1 − fortjenestemargin). Selvkost inkluderer lønn og faste kostnader. 15 % fortjenestemargin tilsvarer 17,65 % påslag på selvkost.</p>
       </fieldset>
 
       <fieldset>
@@ -178,13 +179,13 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
 
     <details class="sources">
       <summary>Slik regner kalkulatoren</summary>
-      <p class="note">Feriepenger = brutto årslønn × feriepengesats.</p>
-      <p class="note">OTP = brutto årslønn × OTP-sats. Kalkulatoren regner OTP av årslønnen uten feriepenger. Har pensjonsordningen et annet grunnlag, juster satsen.</p>
-      <p class="note">Grunnlag for arbeidsgiveravgift = brutto årslønn + feriepenger + OTP. Arbeidsgiveravgift skal betales av lønn og feriepenger, og av arbeidsgivers tilskudd til tjenestepensjon (Skatteetaten, avgiftsgrunnlaget for arbeidsgiveravgift).</p>
-      <p class="note">Arbeidsgiveravgift = grunnlag × sats. Total lønnskostnad = brutto årslønn + feriepenger + OTP + arbeidsgiveravgift.</p>
+      <p class="note">Feriepenger = lønn for arbeidet tid × feriepengesats.</p>
+      <p class="note">OTP = (lønn for arbeidet tid + feriepenger, opptil 12G = 1 638 588 kr) × OTP-sats. Har pensjonsordningen et annet grunnlag, juster satsen.</p>
+      <p class="note">Grunnlag for arbeidsgiveravgift = lønn for arbeidet tid + feriepenger + OTP. Arbeidsgiveravgift skal betales av lønn og feriepenger, og av arbeidsgivers tilskudd til tjenestepensjon (Skatteetaten, avgiftsgrunnlaget for arbeidsgiveravgift).</p>
+      <p class="note">Arbeidsgiveravgift = grunnlag × sats. Total lønnskostnad = lønn for arbeidet tid + feriepenger + OTP + arbeidsgiveravgift.</p>
       <p class="note">Selvkost per fakturerbar time = (total lønnskostnad + faste driftskostnader) ÷ fakturerbare timer.</p>
-      <p class="note">Anbefalt timepris eks. MVA = selvkost ÷ (1 − dekningsgrad). Anbefalt timepris inkl. MVA = timepris eks. MVA × 1,25.</p>
-      <p class="note">Dekningsbidrag per time = timepris eks. MVA − selvkost. Dekningsbidrag per år = dekningsbidrag per time × fakturerbare timer.</p>
+      <p class="note">Anbefalt timepris eks. MVA = selvkost ÷ (1 − fortjenestemargin). Anbefalt timepris inkl. MVA = timepris eks. MVA × 1,25.</p>
+      <p class="note">Fortjeneste per time = timepris eks. MVA − selvkost. Fortjeneste per år = fortjeneste per time × fakturerbare timer.</p>
       <p class="note">Materialer: utsalgspris eks. MVA = innkjøpspris × (1 + påslag). Påslag i kroner = utsalgspris eks. MVA − innkjøpspris.</p>
       <p class="note">Satser for arbeidsgiveravgift: sone I 14,1 %, Ia 14,1 % (10,6 % til fribeløpet er brukt), II 10,6 %, III 6,4 %, IV 5,1 %, IVa 7,9 %, V 0 %. Kilde: Skatteetaten, satser for arbeidsgiveravgift, sjekket 25.12.2026. Beregningen er veiledende.</p>
     </details>
@@ -200,16 +201,16 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
 
   <section aria-labelledby="h-faq">
     <h2 id="h-faq">Vanlige feil når timeprisen settes</h2>
-    <h3>Hvorfor 1 750 timer ikke er fakturerbare timer</h3>
-    <p>Et årsverk er ofte regnet som om lag 1 750 timer: 230 arbeidsdager × 7,5 timer, før ferie er trukket fra på ulike måter. Av disse går tid til tilbud, befaring, kjøring mellom oppdrag, henting av materialer, rydding, kurs, sykefravær og administrasjon. Det som kan faktureres, er ofte 1 200–1 400 timer. Deler du lønnskostnaden på 1 750 i stedet for de fakturerbare timene, blir selvkosten for lav og timeprisen for lav.</p>
+    <h3>Hvorfor 1 725 timer ikke er fakturerbare timer</h3>
+    <p>Et årsverk etter ferie er 230 arbeidsdager × 7,5 timer = 1 725 timer. Av disse går tid til tilbud, befaring, kjøring mellom oppdrag, henting av materialer, rydding, kurs, sykefravær og administrasjon. Det som kan faktureres, er ofte 1 200–1 400 timer. Deler du lønnskostnaden på 1 725 i stedet for de fakturerbare timene, blir selvkosten for lav og timeprisen for lav.</p>
     <h3>Arbeidsgiveravgift etter sone</h3>
     <p>Satsen følger sonen der virksomheten hører hjemme. Sone I har 14,1 %, sone II 10,6 %, sone III 6,4 %, sone IV 5,1 %, sone IVa 7,9 % og sone V 0 %. I sone Ia er satsen 10,6 % til et fribeløp per foretak er brukt, deretter 14,1 %. Avgiften regnes av lønn, feriepenger og tilskudd til tjenestepensjon. Eier av enkeltpersonforetak betaler ikke arbeidsgiveravgift av eget uttak, men trygdeavgift gjennom skatten.</p>
     <h3>Påslag er ikke det samme som margin</h3>
-    <p>Påslag regnes av kostnaden: 100 kr med 15 % påslag blir 115 kr. Dekningsgrad eller margin regnes av salgsprisen: 15 % margin betyr at kostnaden er 85 % av prisen, så 100 kr i selvkost gir 117,65 kr. Et påslag på 15 % gir bare 13,04 % margin. Kalkulatoren bruker dekningsgrad på arbeid og påslag på materialer.</p>
+    <p>Påslag regnes av kostnaden: 100 kr med 15 % påslag blir 115 kr. Dekningsgrad eller margin regnes av salgsprisen: 15 % margin betyr at kostnaden er 85 % av prisen, så 100 kr i selvkost gir 117,65 kr. Et påslag på 15 % gir bare 13,04 % margin. Kalkulatoren bruker fortjenestemargin på arbeid og påslag på materialer.</p>
     <h3>Feriepenger og pensjon er en del av lønnskostnaden</h3>
-    <p>Feriepenger på 12 % og OTP på 2 % kommer i tillegg til bruttolønnen, og arbeidsgiveravgiften regnes også av disse. For en lønn på 650 000 kr i sone I blir lønnskostnaden derfor om lag 845 000 kr, ikke 650 000 kr.</p>
+    <p>Feriepenger på 12 % og OTP på 2 % kommer i tillegg til lønnen for arbeidet tid, og arbeidsgiveravgiften regnes også av disse. For en lønn på 650 000 kr i sone I blir lønnskostnaden derfor om lag 845 000 kr, ikke 650 000 kr.</p>
     <h3>Materialpåslag dekker håndtering, svinn og risiko</h3>
-    <p>Påslaget på materialer skal dekke innkjøp, transport, lagring, svinn og risiko for prisendring. Det kommer i tillegg til dekningsbidraget fra timene, og bør ikke brukes til å skjule en timepris som er satt for lavt.</p>
+    <p>Påslaget på materialer skal dekke innkjøp, transport, lagring, svinn og risiko for prisendring. Det kommer i tillegg til fortjenesten fra timene, og bør ikke brukes til å skjule en timepris som er satt for lavt.</p>
   </section>
 
   <nav class="toolnav" aria-label="Andre kalkulatorer">
@@ -225,18 +226,19 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
       <li><a href="elbil-lading.html">Elbil-lading</a></li>
       <li><a href="faktura.html">Fakturagenerator med KID</a></li>
       <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+          <li><a href="bilgodtgjorelse-2027.html">Bilgodtgjørelse og kjøregodtgjørelse 2027</a></li>
     </ul>
   </nav>
 </main>
 
 <footer class="foot">
-  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></div>
 </footer>
 <script>
 /* Timepris for bygg og håndverk. Ingen nettverkskall. */
 (function () {
   "use strict";
-  var MVA = 0.25, ARSVERK = 1750, UKE_DAGER = 5;
+  var MVA = 0.25, ARSVERK = 1725, UKE_DAGER = 5;
   var STANDARD = {
     selskapsform: "as", lonn: "650000", ferie: "12,0", soneIndex: 0, aga: "14,1", otp: "2,0",
     bil: "90000", verktoy: "30000", annet: "40000", timemodus: "direkte", timer: "1350",
@@ -253,7 +255,10 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
   function readNum(v, label, notes, opts) {
     opts = opts || {};
     if (v === null || v === undefined) return opts.fallback !== undefined ? opts.fallback : 0;
-    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "");
+    // TB-05: punktum som norsk tusenskille («1.350» = 1350, «650.000» = 650 000, «1.350,5»).
+    if (/^[+-]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
+    s = s.replace(",", ".");
     if (s === "") {
       if (opts.fallback !== undefined) { notes.push(label + " er tomt og er satt til " + String(opts.fallback).replace(".", ",") + "."); return opts.fallback; }
       return 0;
@@ -274,7 +279,7 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
     var bil = readNum(inp.bil, "Yrkesbil", notes);
     var verktoy = readNum(inp.verktoy, "Verktøy", notes);
     var annet = readNum(inp.annet, "Forsikring og annet", notes);
-    var marginPct = readNum(inp.margin, "Dekningsgrad", notes);
+    var marginPct = readNum(inp.margin, "Fortjenestemargin", notes);
     var material = readNum(inp.material, "Materialkostnad", notes);
     var paslagPct = readNum(inp.paslag, "Påslag på materialer", notes);
     var dager = readNum(inp.dager, "Arbeidsdager", notes, { fallback: 230 });
@@ -291,7 +296,10 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
     if (agaPct > 20) notes.push("Arbeidsgiveravgift over 20 % er høyere enn alle sonesatser.");
 
     var feriepenger = lonn * feriePct / 100;
-    var otp = lonn * otpPct / 100;
+    // TB-06: OTP regnes av lønn og feriepenger, opptil 12G (innskuddspensjonsloven § 5-5).
+    var G12 = 12 * 136549;
+    var otpGrunnlag = Math.min(lonn + feriepenger, G12);
+    var otp = otpGrunnlag * otpPct / 100;
     var agaGrunnlag = lonn + feriepenger + otp;
     var aga = agaGrunnlag * agaPct / 100;
     var lonnskost = lonn + feriepenger + otp + aga;
@@ -299,7 +307,7 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
     var totalKost = lonnskost + faste;
 
     if (!(timer > 0)) errors.push("Fakturerbare timer må være større enn 0.");
-    if (marginPct >= 100) errors.push("Dekningsgrad må være under 100 %.");
+    if (marginPct >= 100) errors.push("Fortjenestemargin må være under 100 %.");
     if (dager <= 0 && modus === "direkte") notes.push("Arbeidsdager er 0, så eksempelet per dag bruker 230 dager.");
 
     var selvkost = timer > 0 ? totalKost / timer : NaN;
@@ -335,7 +343,7 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
     return {
       ok: errors.length === 0,
       errors: errors, notes: notes, modus: modus,
-      lonn: lonn, feriePct: feriePct, feriepenger: feriepenger, otpPct: otpPct, otp: otp,
+      lonn: lonn, feriePct: feriePct, feriepenger: feriepenger, otpPct: otpPct, otp: otp, otpGrunnlag: otpGrunnlag,
       agaPct: agaPct, agaGrunnlag: agaGrunnlag, aga: aga, lonnskost: lonnskost,
       bil: bil, verktoy: verktoy, annet: annet, faste: faste, totalKost: totalKost,
       timer: timer, dager: dager, dagtimer: dagtimer, grad: grad, andelAv1750: andelAv1750,
@@ -354,14 +362,14 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
     }
     var h = '<div class="cards">';
     h += '<article class="card"><h3>Selvkost per fakturerbar time</h3><p class="big" id="k-selvkost">' + fmtKr(r.selvkost) + '</p><p>eks. MVA</p></article>';
-    h += '<article class="card"><h3>Anbefalt timepris eks. MVA</h3><p class="big" id="k-eks">' + fmtKr(r.prisEks) + '</p><p>med ' + fmtPct(r.marginPct) + ' dekningsgrad</p></article>';
+    h += '<article class="card"><h3>Anbefalt timepris eks. MVA</h3><p class="big" id="k-eks">' + fmtKr(r.prisEks) + '</p><p>med ' + fmtPct(r.marginPct) + ' fortjenestemargin</p></article>';
     h += '<article class="card"><h3>Anbefalt timepris inkl. 25 % MVA</h3><p class="big" id="k-inkl">' + fmtKr(r.prisInkl) + '</p><p>ut til privatkunde</p></article>';
     h += "</div>";
 
     h += "<h3>Lønnskostnad</h3><dl>";
-    h += row("Brutto årslønn / uttak", fmtKr(r.lonn), "r-lonn");
+    h += row("Lønn for arbeidet tid / uttak", fmtKr(r.lonn), "r-lonn");
     h += row("Feriepenger (" + fmtPct(r.feriePct) + ")", fmtKr(r.feriepenger), "r-ferie");
-    h += row("OTP (" + fmtPct(r.otpPct) + " av årslønn)", fmtKr(r.otp), "r-otp");
+    h += row("OTP (" + fmtPct(r.otpPct) + " av lønn og feriepenger, opptil 12G)", fmtKr(r.otp), "r-otp");
     h += row("Grunnlag for arbeidsgiveravgift", fmtKr(r.agaGrunnlag), "r-agagrunnlag");
     h += row("Arbeidsgiveravgift (" + fmtPct(r.agaPct) + ")", fmtKr(r.aga), "r-aga");
     h += row("Total lønnskostnad", fmtKr(r.lonnskost), "r-lonnskost");
@@ -375,14 +383,14 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
     h += row("Faste driftskostnader per år", fmtKr(r.faste), "r-faste");
     h += row("Faste driftskostnader per fakturerbar time", fmtKr(r.fastePerTime), "r-faste-time");
     h += row("Fakturerbare timer per år", tall.format(r.timer), "r-timer");
-    h += row("Andel av 1 750 årsverkstimer", fmtPct(r.andelAv1750), "r-andel");
+    h += row("Andel av 1 725 årsverkstimer", fmtPct(r.andelAv1750), "r-andel");
     h += row("Totale kostnader per år", fmtKr(r.totalKost), "r-totalkost");
     h += row("Selvkost per fakturerbar time", fmtKr(r.selvkost), "r-selvkost");
     h += "</dl>";
 
-    h += "<h3>Dekningsbidrag på arbeid</h3><dl>";
-    h += row("Dekningsbidrag per time", fmtKr(r.dbTime), "r-db-time");
-    h += row("Dekningsbidrag per år", fmtKr(r.dbAar), "r-db-aar");
+    h += "<h3>Fortjeneste på arbeid</h3><dl>";
+    h += row("Fortjeneste per time", fmtKr(r.dbTime), "r-db-time");
+    h += row("Fortjeneste per år", fmtKr(r.dbAar), "r-db-aar");
     h += row("Tilsvarende påslag på selvkost", fmtPct(r.selvkost > 0 ? r.dbTime / r.selvkost * 100 : 0), "r-paslag-ekv");
     h += "</dl>";
 
@@ -419,7 +427,7 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
     if (!r.ok) return "Kan ikke regne ut timeprisen: " + r.errors.join(" ");
     var L = [];
     L.push("Timepris for bygg og håndverk");
-    L.push("Brutto årslønn / uttak: " + fmtKr(r.lonn));
+    L.push("Lønn for arbeidet tid / uttak: " + fmtKr(r.lonn));
     L.push("Feriepenger (" + fmtPct(r.feriePct) + "): " + fmtKr(r.feriepenger));
     L.push("OTP (" + fmtPct(r.otpPct) + "): " + fmtKr(r.otp));
     L.push("Arbeidsgiveravgift (" + fmtPct(r.agaPct) + " av " + fmtKr(r.agaGrunnlag) + "): " + fmtKr(r.aga));
@@ -428,9 +436,9 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
     L.push("Fakturerbare timer: " + tall.format(r.timer));
     L.push("Selvkost per fakturerbar time eks. MVA: " + fmtKr(r.selvkost));
     L.push("Faste driftskostnader per fakturerbar time: " + fmtKr(r.fastePerTime));
-    L.push("Anbefalt timepris eks. MVA (" + fmtPct(r.marginPct) + " dekningsgrad): " + fmtKr(r.prisEks));
+    L.push("Anbefalt timepris eks. MVA (" + fmtPct(r.marginPct) + " fortjenestemargin): " + fmtKr(r.prisEks));
     L.push("Anbefalt timepris inkl. 25 % MVA: " + fmtKr(r.prisInkl));
-    L.push("Dekningsbidrag: " + fmtKr(r.dbTime) + " per time, " + fmtKr(r.dbAar) + " per år");
+    L.push("Fortjeneste: " + fmtKr(r.dbTime) + " per time, " + fmtKr(r.dbAar) + " per år");
     L.push("Materialer: innkjøp " + fmtKr(r.material) + " eks. MVA, utsalg " + fmtKr(r.matEks) + " eks. MVA / " + fmtKr(r.matInkl) + " inkl. MVA, påslag " + fmtKr(r.matDb));
     L.push("Eksempel 1 dag (" + tall.format(r.dag.timer) + " t) arbeid eks. MVA: " + fmtKr(r.dag.arbeidEks) + ", med materialer eks. MVA: " + fmtKr(r.dag.medMatEks));
     L.push("Eksempel 1 uke arbeid eks. MVA: " + fmtKr(r.uke.arbeidEks) + ", med materialer eks. MVA: " + fmtKr(r.uke.medMatEks));
@@ -474,7 +482,7 @@ textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); back
       out.hidden = false;
       kopiRad.hidden = !r.ok;
       document.getElementById("sum-faste").textContent = fmtKr(r.faste);
-      var info = tall.format(r.timer) + " fakturerbare timer tilsvarer " + fmtPct(r.andelAv1750) + " av 1 750 årsverkstimer.";
+      var info = tall.format(r.timer) + " fakturerbare timer tilsvarer " + fmtPct(r.andelAv1750) + " av 1 725 årsverkstimer.";
       if (r.modus === "hjelp") info = tall.format(r.dager) + " dager × " + tall.format(r.dagtimer) + " t × " + fmtPct(r.grad) + " = " + info;
       document.getElementById("timer-info").textContent = info;
       kopiTekst.value = sammendrag(r);

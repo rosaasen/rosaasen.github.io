@@ -112,6 +112,7 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
           <div><label for="sendt">Utsendelsesdato for purring/inkassovarsel</label><input type="date" id="sendt" name="sendt" value="2027-01-15"></div>
           <div id="boks-oppfordring"><label for="sendtOppfordring">Utsendelsesdato for betalingsoppfordring</label><input type="date" id="sendtOppfordring" name="sendtOppfordring" value="2027-01-15"></div>
         </div>
+        <label class="check" id="boks-tidligere"><input type="checkbox" id="tidligere" name="tidligere"> Purregebyr/inkassovarselgebyr (38 kr) er allerede krevd i forrige steg (legges til gebyret for betalingsoppfordring)</label>
         <label class="check"><input type="checkbox" id="komp" name="komp"> Krev også standardkompensasjon etter forsinkelsesrenteloven § 3a (bare næringsdrivende)</label>
       </fieldset>
       <button type="submit">Beregn</button>
@@ -137,7 +138,7 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
       </div>
       <p class="note">Forsinkelsesrenten fastsettes hvert halvår (forsinkelsesrenteloven § 3). Endret sats gjelder også krav som allerede løper, derfor deles renten per periode. Renten regnes per kalenderdag med 365 dager i året, og 366 i skuddår. For perioden etter 30.06.2027 brukes 12,50 % foreløpig, til ny sats fastsettes i juni 2027.</p>
       <p class="note">Standardkompensasjonen følger satsen som gjaldt da kravet forfalt, fordi retten til kompensasjon oppstår når kravet ikke blir betalt ved forfall (§ 3a, jf. § 2). Den gjelder bare når skyldneren er næringsdrivende, ikke forbruker (§ 4 bokstav d). Kreves både § 3a-kompensasjon og gebyr, går det ene til fradrag i det andre (inkassoforskriften § 2-6), slik at summen blir det høyeste av de to.</p>
-      <p class="note">Purregebyr og inkassovarselgebyr kan kreves når varselet er sendt tidligst 14 dager etter forfall (inkassoforskriften § 1-2). Inkassovarselet skal gi minst 14 dagers betalingsfrist fra utsendelsen (inkassoloven § 9). Gebyr for betalingsoppfordring ved egeninkasso kan kreves når skyldneren har oversittet en betalingsfrist på minst 14 dager i purring eller inkassovarsel (§ 1-2 tredje ledd, inkassoloven § 10). Gebyret følger inkassosatsen da varselet ble sendt. Egen inkassosats for 2027 var ikke kunngjort per 25.12.2026, så 750 kr brukes til ny sats er fastsatt.</p>
+      <p class="note">Purregebyr og inkassovarselgebyr kan kreves når varselet er sendt tidligst 14 dager etter forfall (inkassoforskriften § 1-2). Inkassovarselet skal gi minst 14 dagers betalingsfrist fra utsendelsen (inkassoloven § 9). Gebyr for betalingsoppfordring ved egeninkasso kan kreves når skyldneren har oversittet en betalingsfrist på minst 14 dager i purring eller inkassovarsel (§ 1-2 tredje ledd, inkassoloven § 10). Gebyret følger inkassosatsen da varselet ble sendt. Inkassosatsen er 750 kr, og 750 kr gjelder til forskriften endres.</p>
       <p class="note">Inkassoloven av 1988 §§ 9 og 10 gjelder fortsatt. Ny inkassolov (lov 22.05.2026 nr. 19) står som «Ikke i kraft» på Lovdata per 25.12.2026.</p>
       <p class="note">Kilder: <a href="https://lovdata.no/dokument/NL/lov/1976-12-17-100">Lovdata, forsinkelsesrenteloven</a>, <a href="https://lovdata.no/dokument/NL/lov/1988-05-13-26">Lovdata, inkassoloven</a>, <a href="https://lovdata.no/dokument/SF/forskrift/1989-07-14-562">Lovdata, inkassoforskriften</a>, <a href="https://lovdata.no/dokument/NL/lov/2026-05-22-19">Lovdata, ny inkassolov</a>, <a href="https://www.finanstilsynet.no/analyser-og-statistikk/forsinkelsesrente-og-standardkompensasjon">Finanstilsynet, forsinkelsesrente og standardkompensasjon</a>. Kalkulatoren er et hjelpemiddel og ikke juridisk rådgivning.</p>
     </details>
@@ -182,12 +183,13 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
       <li><a href="elbil-lading.html">Elbil-lading</a></li>
       <li><a href="faktura.html">Fakturagenerator med KID</a></li>
       <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+          <li><a href="bilgodtgjorelse-2027.html">Bilgodtgjørelse og kjøregodtgjørelse 2027</a></li>
     </ul>
   </nav>
 </main>
 
 <footer class="foot">
-  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</div>
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></div>
 </footer>
 
 <script>
@@ -242,9 +244,12 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
 
   function parseAmount(v) {
     if (typeof v === "number") { if (!isFinite(v) || v < 0) throw PurringError("Hovedstol: fyll inn et beløp på 0 kr eller mer."); return v; }
-    var s = String(v == null ? "" : v).replace(/[\s\u00a0]/g, "").replace(",", ".");
+    var s = String(v == null ? "" : v).trim().replace(/[\s\u00a0\u202f]/g, "");
     if (!s) throw PurringError("Hovedstol: fyll inn beløpet.");
-    if (!/^\d+(\.\d+)?$/.test(s)) throw PurringError("Hovedstol: fyll inn et gyldig beløp, for eksempel 10 000 eller 10 000,50.");
+    // PI-03: punktum som norsk tusenskille («10.000» = 10 000, «10.000,50» = 10 000,50). «10000.5» er desimalpunktum.
+    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
+    s = s.replace(",", ".");
+    if (!/^\d+(\.\d+)?$/.test(s)) throw PurringError("Hovedstol: fyll inn et gyldig beløp, for eksempel 10 000, 10.000 eller 10 000,50.");
     return parseFloat(s);
   }
   function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
@@ -281,7 +286,7 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
 
   /**
    * input: { hovedstol, forfall, betaling, skyldner: "forbruker"|"b2b",
-   *          varsel: "ingen"|"purring"|"oppfordring", sendt, sendtOppfordring, kompensasjon: bool }
+   *          varsel: "ingen"|"purring"|"oppfordring", sendt, sendtOppfordring, kompensasjon: bool, tidligerePurregebyr: bool }
    */
   function calculate(input) {
     var principal = parseAmount(input.hovedstol);
@@ -296,7 +301,12 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
     var sent = input.sendt ? parseDate(input.sendt, "Utsendelsesdato for purring/inkassovarsel") : null;
     var sentOpp = input.sendtOppfordring ? parseDate(input.sendtOppfordring, "Utsendelsesdato for betalingsoppfordring") : null;
     var newDue = sent ? addDays(sent, 14) : null;
-    var earliestDemand = maxDate(addDays(due, 28), sent ? addDays(sent, 14) : addDays(due, 28));
+    // PI-01/PI-07: gebyr for betalingsoppfordring først dagen etter at fristen i purring/inkassovarsel er oversittet (sendt + 15).
+    // Uten kjent utsendelsesdato brukes forfall + 29 (purring tidligst dag 14, frist 14 dager, dagen etter).
+    var earliestDemand = sent ? addDays(sent, 15) : addDays(due, 29);
+    var purregebyr = Math.round(INKASSOSATS / 20);
+    var oppfordringsgebyr = Math.round(INKASSOSATS * 3 / 20);
+    var tidligereGebyr = 0;
     var demandNewDue = sentOpp ? addDays(sentOpp, 14) : null;
 
     var fee = 0, feeLabel = "", feeOk = null;
@@ -304,8 +314,9 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
       feeLabel = "Purregebyr / inkassovarselgebyr";
       if (!sent) throw PurringError("Utsendelsesdato for purring/inkassovarsel: fyll inn datoen.");
       var d1 = diffDays(due, sent);
-      if (d1 >= 14) { fee = Math.round(INKASSOSATS / 20); feeOk = true; }
-      else {
+      if (d1 >= 14) { fee = purregebyr; feeOk = true; }
+      if (sent.getTime() <= due.getTime()) warnings.push("Purringen/inkassovarselet er sendt " + fmtDate(sent) + ", før eller på forfallsdato " + fmtDate(due) + ". Et inkassovarsel må sendes etter forfall (inkassoloven § 9), og purregebyr kan ikke kreves før kravet er forfalt.");
+      else if (d1 < 14) {
         feeOk = false;
         warnings.push("Purringen/inkassovarselet er sendt " + d1 + " dager etter forfall. Gebyr kan bare kreves når varselet er sendt tidligst 14 dager etter forfall (" + fmtDate(earliestFee) + "). Gebyret er satt til 0 kr.");
       }
@@ -313,14 +324,39 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
       feeLabel = "Gebyr for betalingsoppfordring (egeninkasso)";
       if (!sentOpp) throw PurringError("Utsendelsesdato for betalingsoppfordring: fyll inn datoen.");
       var d2 = diffDays(due, sentOpp);
-      if (sentOpp.getTime() >= earliestDemand.getTime() && d2 >= 28) { fee = Math.round(INKASSOSATS * 3 / 20); feeOk = true; }
-      else {
+      if (!sent) {
+        // PI-02: uten forutgående purring/inkassovarsel kan gebyret ikke kreves.
         feeOk = false;
-        var why = d2 < 28 ? "Betalingsoppfordringen er sendt " + d2 + " dager etter forfall." : "Betalingsoppfordringen er sendt før betalingsfristen i purring/inkassovarsel er løpt ut.";
-        warnings.push(why + " Gebyr for betalingsoppfordring kan først kreves fra " + fmtDate(earliestDemand) + ", når skyldneren har oversittet en frist på minst 14 dager. Gebyret er satt til 0 kr.");
+        warnings.push("Utsendelsesdato for purring/inkassovarsel mangler. Gebyr for betalingsoppfordring kan bare kreves når skyldneren først har fått purring eller inkassovarsel med minst 14 dagers frist og har oversittet fristen (inkassoforskriften § 1-2 tredje ledd). Gebyret er satt til 0 kr.");
+      } else if (sent.getTime() <= due.getTime()) {
+        feeOk = false;
+        warnings.push("Purringen/inkassovarselet er sendt " + fmtDate(sent) + ", før eller på forfallsdato " + fmtDate(due) + ". Et inkassovarsel må sendes etter forfall (inkassoloven § 9). Gebyr for betalingsoppfordring er satt til 0 kr.");
+      } else if (sentOpp.getTime() >= earliestDemand.getTime()) {
+        fee = oppfordringsgebyr; feeOk = true;
+      } else {
+        feeOk = false;
+        var sisteFristdag = addDays(earliestDemand, -1);
+        warnings.push("Betalingsoppfordringen er sendt " + fmtDate(sentOpp) + ". Betalingsfristen i purring/inkassovarsel løper ut " + fmtDate(sisteFristdag) + ", og gebyr for betalingsoppfordring kan først kreves fra " + fmtDate(earliestDemand) + ", dagen etter at skyldneren har oversittet fristen. Gebyret er satt til 0 kr.");
       }
-      if (sent && diffDays(due, sent) < 14) notes.push("Purringen/inkassovarselet ble sendt før 14 dager etter forfall. Fristen på minst 14 dager i varselet gjelder likevel, men gebyr for det varselet kan ikke kreves.");
+      if (sent && sent.getTime() > due.getTime() && diffDays(due, sent) < 14) notes.push("Purringen/inkassovarselet ble sendt før 14 dager etter forfall. Fristen på minst 14 dager i varselet gjelder likevel, men gebyr for det varselet kan ikke kreves.");
+      // PI-06: purregebyr/varselgebyr fra forrige steg kan kreves i tillegg.
+      if (input.tidligerePurregebyr && sent) {
+        var forrigeOk = diffDays(due, sent) >= 14 && sent.getTime() > due.getTime();
+        var payTidlig = input.betaling ? pay : null;
+        if (forrigeOk && payTidlig && sent.getTime() > payTidlig.getTime()) forrigeOk = false;
+        if (forrigeOk) tidligereGebyr = purregebyr;
+        else notes.push("Purregebyr fra forrige steg er ikke lagt til, fordi purringen/inkassovarselet ikke ga rett til gebyr (sendt før 14 dager etter forfall, før forfall eller etter betaling).");
+      }
+      void d2;
     }
+
+    // PI-04: gebyr kan ikke kreves når kravet var betalt før varselet ble sendt.
+    var varsletDato = type === "oppfordring" ? sentOpp : (type === "purring" ? sent : null);
+    if (fee > 0 && varsletDato && varsletDato.getTime() > pay.getTime()) {
+      fee = 0; feeOk = false;
+      warnings.push("Kravet ble betalt " + fmtDate(pay) + ", før varselet ble sendt " + fmtDate(varsletDato) + ". Gebyr kan ikke kreves for et varsel sendt etter at kravet er betalt. Gebyret er satt til 0 kr.");
+    }
+    if (tidligereGebyr > 0 && sent && sent.getTime() > pay.getTime()) tidligereGebyr = 0;
 
     var komp = 0, kompOk = null, kompRate = null;
     if (input.kompensasjon) {
@@ -341,11 +377,12 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
       }
     }
 
-    var tillegg = fee + komp, fradrag = 0;
-    if (fee > 0 && komp > 0) {
-      tillegg = Math.max(fee, komp);
-      fradrag = Math.min(fee, komp);
-      notes.push("Standardkompensasjon og gebyr går til fradrag i hverandre (inkassoforskriften § 2-6). Samlet tillegg blir " + fmtKr(tillegg) + ", ikke " + fmtKr(fee + komp) + ".");
+    var gebyrSum = fee + tidligereGebyr;
+    var tillegg = gebyrSum + komp, fradrag = 0;
+    if (gebyrSum > 0 && komp > 0) {
+      tillegg = Math.max(gebyrSum, komp);
+      fradrag = Math.min(gebyrSum, komp);
+      notes.push("Standardkompensasjon og gebyr går til fradrag i hverandre (inkassoforskriften § 2-6). Samlet tillegg blir " + fmtKr(tillegg) + ", ikke " + fmtKr(gebyrSum + komp) + ".");
     }
     if (type !== "ingen" && sent && newDue && (newDue.getUTCDay() === 0 || newDue.getUTCDay() === 6)) notes.push("Betalingsfristen " + fmtDate(newDue) + " faller på en " + (newDue.getUTCDay() === 6 ? "lørdag" : "søndag") + ". Fristen må være minst 14 dager; vurder å gi frist til neste virkedag.");
 
@@ -358,7 +395,7 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
       earliestDemand: iso(earliestDemand),
       sentOppfordring: sentOpp ? iso(sentOpp) : null,
       demandNewDue: demandNewDue ? iso(demandNewDue) : null,
-      fee: fee, feeLabel: feeLabel, feeOk: feeOk,
+      fee: fee, feeLabel: feeLabel, feeOk: feeOk, tidligereGebyr: tidligereGebyr, gebyrSum: gebyrSum,
       kompensasjon: komp, kompensasjonOk: kompOk,
       tillegg: tillegg, fradrag: fradrag,
       total: round2(principal + r.amount + tillegg),
@@ -384,13 +421,15 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
   function toggleOpp() {
     var opp = val("varsel") === "oppfordring";
     document.getElementById("boks-oppfordring").hidden = !opp;
+    document.getElementById("boks-tidligere").hidden = !opp;
   }
 
   function render() {
     var input = {
       hovedstol: val("hovedstol"), forfall: val("forfall"), betaling: val("betaling"),
       skyldner: val("skyldner"), varsel: val("varsel"), sendt: val("sendt"),
-      sendtOppfordring: val("sendtOppfordring"), kompensasjon: document.getElementById("komp").checked
+      sendtOppfordring: val("sendtOppfordring"), kompensasjon: document.getElementById("komp").checked,
+      tidligerePurregebyr: document.getElementById("tidligere").checked
     };
     var res;
     try { res = calculate(input); }
@@ -411,7 +450,8 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
     h += "</dl>";
 
     h += "<h3>Gebyr og kompensasjon</h3><dl>";
-    if (res.type !== "ingen") h += row(res.feeLabel, fmtKr(res.fee) + (res.feeOk === false ? " (ikke lovlig på valgt dato)" : ""), "r-gebyr");
+    if (res.type !== "ingen") h += row(res.feeLabel, fmtKr(res.fee) + (res.feeOk === false ? " (ikke lovlig med valgte datoer)" : ""), "r-gebyr");
+    if (res.tidligereGebyr > 0) h += row("Purregebyr/inkassovarselgebyr fra forrige steg", fmtKr(res.tidligereGebyr), "r-tidligere");
     if (input.kompensasjon) h += row("Standardkompensasjon § 3a", fmtKr(res.kompensasjon), "r-komp");
     if (res.fradrag > 0) h += row("Fradrag etter inkassoforskriften § 2-6", "−" + fmtKr(res.fradrag), "r-fradrag");
     h += row("Sum gebyr og kompensasjon", fmtKr(res.tillegg), "r-tillegg");
@@ -446,6 +486,7 @@ input[type="date"], select { max-width: 100%; min-width: 0; }
       var x = examples[b.getAttribute("data-eks")];
       ["hovedstol", "skyldner", "forfall", "betaling", "varsel", "sendt", "sendtOppfordring"].forEach(function (k) { document.getElementById(k).value = x[k]; });
       document.getElementById("komp").checked = x.komp;
+      document.getElementById("tidligere").checked = false;
       toggleOpp(); render();
     });
   });
