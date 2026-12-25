@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS2 eDPI Calculator: cm/360, Sensitivity Converter and 4:3 Stretched m_yaw</title>
+<meta name="description" content="Free CS2 eDPI calculator: convert DPI and sensitivity to eDPI, cm/360 and in/360, convert sensitivity to a new DPI or a target cm/360, and see what m_yaw does on 4:3 stretched. Runs in your browser.">
+<link rel="canonical" href="https://rosaasen.github.io/cs2-edpi-calculator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="CS2 eDPI, cm/360 and Stretched Sensitivity Calculator">
+<meta property="og:description" content="Free CS2 calculator for eDPI, cm/360, in/360, DPI conversion, target cm/360 and m_yaw on 4:3 stretched.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/cs2-edpi-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CS2 eDPI, cm/360 and Stretched Sensitivity Calculator">
+<meta name="twitter:description" content="Free CS2 calculator for eDPI, cm/360, in/360, DPI conversion, target cm/360 and m_yaw on 4:3 stretched.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%232f4a3a'/%3E%3Cpath d='M20 46V18h14a9 9 0 0 1 3 17.5L45 46h-8l-7-9h-3v9z' fill='%23f6f2ea'/%3E%3Cpath d='M27 24v7h6a3.5 3.5 0 0 0 0-7z' fill='%232f4a3a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "CS2 eDPI, cm/360 and Stretched Sensitivity Calculator",
+      "url": "https://rosaasen.github.io/cs2-edpi-calculator.html",
+      "description": "Free CS2 calculator for eDPI, cm/360, in/360, degrees per mouse count, zoom eDPI, DPI conversion, target cm/360 and m_yaw on 4:3 stretched.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is eDPI calculated in CS2?",
+          "acceptedAnswer": { "@type": "Answer", "text": "eDPI is mouse DPI multiplied by in-game sensitivity. 800 DPI at 1.0 sensitivity is 800 eDPI. eDPI compares sensitivity across different mouse DPI values, but it ignores m_yaw." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate cm/360 in CS2?",
+          "acceptedAnswer": { "@type": "Answer", "text": "cm/360 = 360 / (DPI x sensitivity x m_yaw) x 2.54. At 800 DPI, 1.0 sensitivity and the default m_yaw of 0.022, one full turn takes 20.4545 inches, or 51.9545 cm." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I keep the same sensitivity when I change DPI?",
+          "acceptedAnswer": { "@type": "Answer", "text": "New sensitivity = old sensitivity x old DPI / new DPI. Going from 800 DPI at 1.0 to 1600 DPI gives sensitivity 0.5. The eDPI and cm/360 stay the same." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I change m_yaw for 4:3 stretched in CS2?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most players keep the default m_yaw 0.022. Setting m_yaw to 0.0165 makes horizontal turns need 33.3% more mouse movement, while vertical movement (m_pitch 0.022) stays the same, so horizontal and vertical no longer match." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does zoom_sensitivity_ratio 0.818933 do?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It scales scoped sensitivity. A value of 0.818933 is commonly used so that the first zoom level of the AWP and SSG 08 moves about the same distance on screen as unscoped aim. The default is 1.0." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* Page-specific rules on top of styles.css. No external requests. */
+:root { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+body { overflow-wrap: break-word; }
+h1 { max-width: 24ch; }
+.tool > p, .prose { max-width: 68ch; }
+.num { color: var(--muted); font-family: var(--mono); font-size: .85rem; letter-spacing: .08em; margin: 0 0 .3rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; margin-top: 1.25rem; }
+.panel label:first-child { margin-top: 0; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1.25rem; }
+.grid2 > div { min-width: 0; }
+.presets { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.presets button, button.secondary {
+  margin: 0; background: transparent; color: var(--accent); border: 1px solid var(--accent);
+  font-weight: 600; padding: .35rem .8rem; min-height: 2.4rem;
+}
+.presets button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.actions button { margin-top: .9rem; }
+.status { color: var(--muted); font-size: .92rem; margin: .5rem 0 0; min-height: 1.4em; }
+.err { color: var(--error); font-weight: 600; margin: .6rem 0 0; }
+.err:empty { display: none; }
+.result { max-width: none; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: .4rem 0 1rem; }
+.metric { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem .75rem; }
+.metric .k { display: block; color: var(--muted); font-size: .85rem; }
+.metric .v { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+pre.code {
+  font-family: var(--mono); font-size: .92rem; line-height: 1.5;
+  background: #1f1d1a; color: #f6f2ea; border-radius: var(--radius);
+  padding: .8rem .9rem; margin: .8rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%;
+}
+code { font-family: var(--mono); font-size: .92em; background: #ece5d8; padding: .05rem .3rem; border-radius: 2px; overflow-wrap: anywhere; }
+pre.code code { background: none; padding: 0; }
+.scale { position: relative; margin: 2.1rem 0 .3rem; height: 1.1rem; border: 1px solid var(--line); border-radius: 3px; display: flex; overflow: visible; }
+.scale .seg { height: 100%; }
+.seg-low { background: #cfdccf; }
+.seg-mid { background: #8fae93; }
+.seg-high { background: #d9c39a; }
+.scale .marker { position: absolute; top: -.45rem; bottom: -.45rem; width: 3px; margin-left: -1.5px; background: var(--ink); border-radius: 2px; }
+.scale .marker::after { content: ""; position: absolute; top: -.45rem; left: -4px; border: 5.5px solid transparent; border-top-color: var(--ink); }
+.scale-labels { position: relative; height: 1.3rem; margin-bottom: .2rem; color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.scale-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.scale-labels span:first-child { transform: none; }
+.scale-labels span:last-child { transform: translateX(-100%); }
+.legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; color: var(--muted); font-size: .88rem; margin: .4rem 0 0; padding: 0; list-style: none; }
+.legend i { display: inline-block; width: .8rem; height: .8rem; border: 1px solid var(--line); vertical-align: -1px; margin-right: .3rem; }
+tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
+.tag { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--accent); color: var(--accent); padding: 0 .35rem; border-radius: 2px; margin-left: .3rem; }
+.cta { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.25rem 1.4rem; }
+.cta h2 { margin-bottom: .5rem; }
+.cta p { max-width: 66ch; }
+.topline { margin: 1rem 0 0; font-size: .95rem; color: var(--muted); }
+.faq h3 { margin-top: 1.3rem; }
+.faq p { max-width: 68ch; margin-top: .3rem; }
+.foot p { margin: .2rem 0; }
+[hidden] { display: none !important; }
+@media (max-width: 34rem) {
+  table { table-layout: auto; font-size: .84rem; }
+  th, td { overflow-wrap: normal; }
+  #ref-table td:nth-child(2), #ref-table th:nth-child(2) { white-space: nowrap; }
+}
+@media (max-width: 40rem) {
+  .grid2, .metrics { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">ROSÅSEN AS</a>
+    <nav aria-label="On this page">
+      <a href="index.html">All tools</a>
+      <a href="#calculator" aria-current="page">eDPI</a>
+      <a href="#convert">Converters</a>
+      <a href="#stretched">4:3 stretched</a>
+      <a href="#pros">Reference</a>
+      <a href="cs2-config.html">CS2 config tool</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content" class="wrap">
+  <p class="back"><a href="index.html">← Back to all tools</a></p>
+  <section class="hero">
+    <p class="kicker">Counter-Strike 2 · Free tool</p>
+    <h1>CS2 eDPI, cm/360 and stretched sensitivity calculator</h1>
+    <p class="lead">Enter your DPI and in-game sensitivity to get eDPI, cm/360 and in/360. Convert to another DPI, work backwards from a target cm/360, and see what <code>m_yaw</code> changes on 4:3 stretched. Everything runs in your browser.</p>
+    <p class="topline">Sensitivity set, but the game still stutters? The <a href="https://buy.stripe.com/dRm4gyejQ6aF7Glelq77O03" target="_blank" rel="noopener noreferrer">CS2 Frametime Guide 2027 ($9)</a> covers measuring and fixing 1% lows.</p>
+  </section>
+
+  <!-- 1. Main calculator -->
+  <section id="calculator" class="tool" aria-labelledby="h-calc">
+    <p class="num">01</p>
+    <h2 id="h-calc">CS2 eDPI and cm/360 calculator</h2>
+    <p>eDPI = DPI × sensitivity. cm/360 is the distance your mouse travels for one full 360° turn: cm/360 = 360 ÷ (DPI × sensitivity × m_yaw) × 2.54. Results update as you type.</p>
+
+    <div class="panel">
+      <div class="grid2">
+        <div>
+          <label for="dpi">Mouse DPI</label>
+          <input type="number" id="dpi" value="800" min="50" max="32000" step="any" inputmode="decimal">
+          <div class="presets" role="group" aria-label="DPI presets">
+            <button type="button" data-dpi="400" aria-pressed="false">400</button>
+            <button type="button" data-dpi="800" aria-pressed="true">800</button>
+            <button type="button" data-dpi="1600" aria-pressed="false">1600</button>
+            <button type="button" data-dpi="3200" aria-pressed="false">3200</button>
+          </div>
+        </div>
+        <div>
+          <label for="sens">In-game sensitivity (<code>sensitivity</code>)</label>
+          <input type="number" id="sens" value="1" min="0.001" max="100" step="any" inputmode="decimal">
+        </div>
+        <div>
+          <label for="aspect">Aspect ratio / <code>m_yaw</code></label>
+          <select id="aspect">
+            <option value="0.022" data-mode="169">16:9 (m_yaw 0.022)</option>
+            <option value="0.022" data-mode="43" selected>4:3 stretched, 0.022 (default)</option>
+            <option value="0.0165" data-mode="43m">4:3 stretched, 0.0165 (matched)</option>
+            <option value="custom" data-mode="custom">Custom m_yaw</option>
+          </select>
+          <p class="hint" id="aspect-hint">m_yaw 0.022 is the CS2 default and the recommended choice on 4:3 stretched.</p>
+          <div id="myaw-wrap" hidden>
+            <label for="myaw">Custom m_yaw</label>
+            <input type="number" id="myaw" value="0.022" min="0.0001" max="1" step="any" inputmode="decimal">
+          </div>
+        </div>
+        <div>
+          <label for="zoom">Zoom sensitivity ratio (<code>zoom_sensitivity_ratio</code>)</label>
+          <input type="number" id="zoom" value="1" min="0.01" max="10" step="any" inputmode="decimal">
+          <div class="presets" role="group" aria-label="Zoom sensitivity presets">
+            <button type="button" data-zoom="1" aria-pressed="true">1.0 (default)</button>
+            <button type="button" data-zoom="0.818933" aria-pressed="false">0.818933 (1:1 monitor distance, AWP zoom 1)</button>
+          </div>
+        </div>
+      </div>
+      <p class="err" id="calc-err" role="alert"></p>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <h3>Result</h3>
+      <div class="metrics">
+        <div class="metric"><span class="k">eDPI</span><span class="v" id="out-edpi">800</span></div>
+        <div class="metric"><span class="k">cm per 360°</span><span class="v" id="out-cm">51.95 cm</span></div>
+        <div class="metric"><span class="k">Inches per 360°</span><span class="v" id="out-in">20.45 in</span></div>
+      </div>
+      <dl>
+        <dt>Degrees per mouse count</dt><dd id="out-deg">0.0220°</dd>
+        <dt>Effective zoom eDPI</dt><dd id="out-zoom">800</dd>
+        <dt>m_yaw used</dt><dd id="out-myaw">0.022</dd>
+        <dt>Sensitivity range</dt><dd id="out-band">Typical pro range</dd>
+      </dl>
+
+      <div class="scale" id="scale" role="img" aria-label="Sensitivity scale from 200 to 2000 eDPI">
+        <div class="seg seg-low" style="width:22.222%"></div>
+        <div class="seg" style="width:5.556%; background:#b3c8ae"></div>
+        <div class="seg seg-mid" style="width:13.889%"></div>
+        <div class="seg" style="width:2.778%; background:#b0b183"></div>
+        <div class="seg seg-high" style="width:55.556%"></div>
+        <div class="marker" id="scale-marker" style="left:33.333%"></div>
+      </div>
+      <div class="scale-labels" aria-hidden="true"><span style="left:0">200</span><span style="left:22.222%">600</span><span style="left:33.333%">800</span><span style="left:44.444%">1000</span><span style="left:100%">2000+</span></div>
+      <ul class="legend">
+        <li><i class="seg-low"></i>Low: under 700</li>
+        <li><i class="seg-mid"></i>Typical pro range: 600–1000 (median about 800)</li>
+        <li><i class="seg-high"></i>High: over 950</li>
+      </ul>
+      <p class="note" id="scale-note"></p>
+
+      <h3>Console commands</h3>
+      <pre class="code" id="console-line"><code>sensitivity 1; zoom_sensitivity_ratio 1; m_yaw 0.022</code></pre>
+      <div class="actions">
+        <button type="button" id="copy-console">Copy console commands</button>
+      </div>
+      <p class="status" id="console-status" role="status"></p>
+    </div>
+  </section>
+
+  <!-- 2. Converters -->
+  <section id="convert" class="tool" aria-labelledby="h-conv">
+    <p class="num">02</p>
+    <h2 id="h-conv">Sensitivity converters</h2>
+    <p>Both converters use the DPI, sensitivity and <code>m_yaw</code> from the calculator above.</p>
+
+    <div class="panel">
+      <h3>Change DPI, keep the same eDPI and cm/360</h3>
+      <div class="grid2">
+        <div>
+          <label for="newdpi">New mouse DPI</label>
+          <input type="number" id="newdpi" value="1600" min="50" max="32000" step="any" inputmode="decimal">
+          <div class="presets" role="group" aria-label="New DPI presets">
+            <button type="button" data-newdpi="400">400</button>
+            <button type="button" data-newdpi="800">800</button>
+            <button type="button" data-newdpi="1600">1600</button>
+            <button type="button" data-newdpi="3200">3200</button>
+          </div>
+        </div>
+        <div>
+          <p class="note" id="conv-from" style="margin-top:1.2rem"></p>
+        </div>
+      </div>
+      <p class="err" id="conv-err" role="alert"></p>
+      <pre class="code" id="conv-cmd"><code>sensitivity 0.5</code></pre>
+      <p class="note" id="conv-detail"></p>
+      <div class="actions">
+        <button type="button" class="secondary" id="copy-conv">Copy sensitivity command</button>
+      </div>
+      <p class="status" id="conv-status" role="status"></p>
+    </div>
+
+    <div class="panel">
+      <h3>cm/360 to CS2 sensitivity</h3>
+      <div class="grid2">
+        <div>
+          <label for="target">Target distance per 360°</label>
+          <input type="number" id="target" value="51.9545" min="0.1" step="any" inputmode="decimal">
+        </div>
+        <div>
+          <label for="target-unit">Unit</label>
+          <select id="target-unit">
+            <option value="cm" selected>cm/360</option>
+            <option value="in">in/360</option>
+          </select>
+        </div>
+        <div>
+          <label for="target-dpi">Mouse DPI</label>
+          <input type="number" id="target-dpi" value="800" min="50" max="32000" step="any" inputmode="decimal">
+        </div>
+      </div>
+      <p class="note">sensitivity = (360 × 2.54) ÷ (cm/360 × DPI × m_yaw). For inches: sensitivity = 360 ÷ (in/360 × DPI × m_yaw).</p>
+      <p class="err" id="target-err" role="alert"></p>
+      <pre class="code" id="target-cmd"><code>sensitivity 1</code></pre>
+      <p class="note" id="target-detail"></p>
+      <div class="actions">
+        <button type="button" class="secondary" id="copy-target">Copy sensitivity command</button>
+      </div>
+      <p class="status" id="target-status" role="status"></p>
+    </div>
+  </section>
+
+  <!-- 3. 4:3 stretched -->
+  <section id="stretched" class="tool" aria-labelledby="h-stretch">
+    <p class="num">03</p>
+    <h2 id="h-stretch">4:3 stretched and m_yaw</h2>
+    <div class="prose">
+      <p>On 4:3 stretched, the 4:3 image is pulled sideways to fill a 16:9 screen. The horizontal stretch factor is (16 ÷ 9) ÷ (4 ÷ 3) = 4 ÷ 3 ≈ 1.333. The same horizontal turn therefore moves the image about 1.33× further across the screen than on 16:9, so horizontal aim <em>looks</em> faster.</p>
+      <p>The turn itself does not change. With <code>m_yaw 0.022</code>, one mouse count still turns the view 0.022°, and cm/360 stays the same as on 16:9. Only the picture is stretched. That is why almost all CS2 players, pros included, keep <code>m_yaw 0.022</code> on stretched resolutions: their muscle memory in degrees per centimetre stays identical across resolutions.</p>
+      <p><code>m_yaw 0.0165</code> is 0.022 × 0.75. It lowers horizontal turn per count by 25%, so a horizontal 360° needs 33.3% more mouse movement. At 800 eDPI, horizontal cm/360 goes from 51.95 cm to 69.27 cm. Vertical movement uses <code>m_pitch</code>, which stays at 0.022, so horizontal and vertical sensitivity no longer match, and switching back to 16:9 changes your horizontal aim again.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <caption>Your current DPI and sensitivity with each m_yaw</caption>
+        <thead><tr><th scope="col">Setting</th><th scope="col">m_yaw</th><th scope="col">Horizontal cm/360</th><th scope="col">Horizontal in/360</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">16:9 or 4:3 stretched, default</th><td>0.022</td><td id="cmp-cm-std">51.95 cm</td><td id="cmp-in-std">20.45 in</td></tr>
+          <tr><th scope="row">4:3 stretched, matched horizontal</th><td>0.0165</td><td id="cmp-cm-match">69.27 cm</td><td id="cmp-in-match">27.27 in</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. Reference -->
+  <section id="pros" class="tool" aria-labelledby="h-pros">
+    <p class="num">04</p>
+    <h2 id="h-pros">CS2 sensitivity reference</h2>
+    <p>Common eDPI levels and the matching cm/360 at the default <code>m_yaw 0.022</code>. These are reference points, not player setups. The row closest to your eDPI is marked.</p>
+    <div class="tablewrap">
+      <table id="ref-table">
+        <caption>eDPI levels and cm/360 at m_yaw 0.022</caption>
+        <thead><tr><th scope="col">Profile</th><th scope="col">eDPI</th><th scope="col">Example</th><th scope="col">cm/360</th><th scope="col">in/360</th></tr></thead>
+        <tbody id="ref-body"></tbody>
+      </table>
+    </div>
+    <p class="note" id="ref-note" aria-live="polite"></p>
+  </section>
+
+  <!-- CTA -->
+  <section id="guide" aria-labelledby="h-guide">
+    <div class="cta">
+      <p class="kicker">Paid guide · $9</p>
+      <h2 id="h-guide">CS2 Frametime Guide 2027</h2>
+      <p>Sensitivity decides how aim feels. Stutter is a separate problem. The guide covers Windows 11 settings, AMD and NVIDIA driver settings, how to measure 1% lows and frametime spikes with PresentMon, and a backup and rollback checklist so every change can be undone.</p>
+      <p><a class="btn" id="cta-guide" href="https://buy.stripe.com/dRm4gyejQ6aF7Glelq77O03" target="_blank" rel="noopener noreferrer">Get CS2 Frametime Guide 2027 ($9)</a></p>
+      <p class="note">Need launch options or an autoexec? Use the free <a href="cs2-config.html">CS2 config tool</a> for 4:3 stretched setup, launch options and a downloadable <code>autoexec.cfg</code>.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">CS2 eDPI and sensitivity FAQ</h2>
+
+    <h3>How is eDPI calculated in CS2?</h3>
+    <p>eDPI is mouse DPI multiplied by in-game sensitivity. 800 DPI at 1.0 sensitivity is 800 eDPI. eDPI compares sensitivity across different mouse DPI values, but it ignores m_yaw.</p>
+
+    <h3>How do I calculate cm/360 in CS2?</h3>
+    <p>cm/360 = 360 / (DPI x sensitivity x m_yaw) x 2.54. At 800 DPI, 1.0 sensitivity and the default m_yaw of 0.022, one full turn takes 20.4545 inches, or 51.9545 cm.</p>
+
+    <h3>How do I keep the same sensitivity when I change DPI?</h3>
+    <p>New sensitivity = old sensitivity x old DPI / new DPI. Going from 800 DPI at 1.0 to 1600 DPI gives sensitivity 0.5. The eDPI and cm/360 stay the same.</p>
+
+    <h3>Should I change m_yaw for 4:3 stretched in CS2?</h3>
+    <p>Most players keep the default m_yaw 0.022. Setting m_yaw to 0.0165 makes horizontal turns need 33.3% more mouse movement, while vertical movement (m_pitch 0.022) stays the same, so horizontal and vertical no longer match.</p>
+
+    <h3>What does zoom_sensitivity_ratio 0.818933 do?</h3>
+    <p>It scales scoped sensitivity. A value of 0.818933 is commonly used so that the first zoom level of the AWP and SSG 08 moves about the same distance on screen as unscoped aim. The default is 1.0.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</p>
+    <p>Not affiliated with Valve, AMD or NVIDIA. Counter-Strike is a trademark of Valve Corporation. <a href="https://buy.stripe.com/dRm4gyejQ6aF7Glelq77O03" target="_blank" rel="noopener noreferrer">CS2 Frametime Guide 2027 ($9)</a></p>
+    <p><a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- pure formulas (also used by tests) ---------- */
+  var M = {
+    edpi: function (dpi, sens) { return dpi * sens; },
+    in360: function (dpi, sens, yaw) { return 360 / (dpi * sens * yaw); },
+    cm360: function (dpi, sens, yaw) { return (360 / (dpi * sens * yaw)) * 2.54; },
+    degPerCount: function (sens, yaw) { return sens * yaw; },
+    zoomEdpi: function (dpi, sens, zoom) { return dpi * sens * zoom; },
+    sensForNewDpi: function (sens, dpi, newDpi) { return sens * dpi / newDpi; },
+    sensFromCm: function (cm, dpi, yaw) { return (360 * 2.54) / (cm * dpi * yaw); },
+    sensFromIn: function (inch, dpi, yaw) { return 360 / (inch * dpi * yaw); },
+    bands: function (edpi) {
+      var b = [];
+      if (edpi < 700) b.push("Low");
+      if (edpi >= 600 && edpi <= 1000) b.push("Typical pro range");
+      if (edpi > 950) b.push("High");
+      if (edpi > 1000) b = ["High"];
+      return b;
+    }
+  };
+  if (typeof window !== "undefined") window.CS2SensMath = M;
+
+  var $ = function (id) { return document.getElementById(id); };
+  function num(id) {
+    var v = parseFloat(String($(id).value).replace(",", "."));
+    return isFinite(v) ? v : NaN;
+  }
+  function f(n, d) { return isFinite(n) ? n.toFixed(d) : "–"; }
+  function trim(n, d) {
+    if (!isFinite(n)) return "–";
+    var s = n.toFixed(d);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s;
+  }
+  function pos(n) { return isFinite(n) && n > 0; }
+
+  function copyText(text, statusEl, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      statusEl.textContent = ok ? okMsg : "Copy failed. Select the text and copy it manually.";
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { statusEl.textContent = okMsg; }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function currentYaw() {
+    var sel = $("aspect");
+    if (sel.value === "custom") return num("myaw");
+    return parseFloat(sel.value);
+  }
+
+  var REF = [
+    { p: "Low", e: 400 },
+    { p: "Low", e: 600 },
+    { p: "Low / medium", e: 720 },
+    { p: "Medium", e: 800 },
+    { p: "Medium", e: 880 },
+    { p: "Medium / high", e: 1000 },
+    { p: "High", e: 1200 },
+    { p: "High", e: 1600 }
+  ];
+  function buildRef() {
+    var body = $("ref-body");
+    body.innerHTML = "";
+    REF.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.setAttribute("data-edpi", String(r.e));
+      var ex = r.e === 800 ? "800 DPI × 1.0" : (r.e / 2) + " DPI × 2.0 / 800 DPI × " + trim(r.e / 800, 3);
+      var cells = [
+        ["th", r.p],
+        ["td", String(r.e)],
+        ["td", ex],
+        ["td", f(M.cm360(r.e, 1, 0.022), 2) + " cm"],
+        ["td", f(M.in360(r.e, 1, 0.022), 2) + " in"]
+      ];
+      cells.forEach(function (c) {
+        var el = document.createElement(c[0]);
+        if (c[0] === "th") el.setAttribute("scope", "row");
+        el.textContent = c[1];
+        tr.appendChild(el);
+      });
+      body.appendChild(tr);
+    });
+  }
+
+  function markRef(edpi) {
+    var rows = $("ref-body").querySelectorAll("tr");
+    var best = -1, bestDiff = Infinity;
+    if (pos(edpi)) {
+      REF.forEach(function (r, i) {
+        var d = Math.abs(r.e - edpi);
+        if (d < bestDiff) { bestDiff = d; best = i; }
+      });
+    }
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].classList.remove("you");
+      var old = rows[i].querySelector(".tag");
+      if (old) old.parentNode.removeChild(old);
+    }
+    if (best >= 0) {
+      rows[best].classList.add("you");
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = "You";
+      rows[best].children[1].appendChild(tag);
+      var exact = REF[best].e === Math.round(edpi * 100) / 100;
+      $("ref-note").textContent = "Your eDPI: " + trim(edpi, 2) + ". " + (exact ? "Matches the " : "Closest reference level: ") + REF[best].e + " eDPI (" + f(M.cm360(REF[best].e, 1, 0.022), 2) + " cm/360 at m_yaw 0.022).";
+    } else {
+      $("ref-note").textContent = "";
+    }
+  }
+
+  function setPressed(attr, value) {
+    var btns = document.querySelectorAll("button[" + attr + "]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", String(parseFloat(btns[i].getAttribute(attr)) === value));
+    }
+  }
+
+  var consoleText = "", convText = "", targetText = "";
+
+  function update() {
+    var dpi = num("dpi"), sens = num("sens"), zoom = num("zoom"), yaw = currentYaw();
+    $("myaw-wrap").hidden = $("aspect").value !== "custom";
+    setPressed("data-dpi", dpi);
+    setPressed("data-zoom", zoom);
+
+    var errs = [];
+    if (!pos(dpi)) errs.push("Enter a DPI above 0.");
+    if (!pos(sens)) errs.push("Enter a sensitivity above 0.");
+    if (!pos(yaw)) errs.push("Enter an m_yaw above 0.");
+    if (!pos(zoom)) errs.push("Enter a zoom sensitivity ratio above 0.");
+    $("calc-err").textContent = errs.join(" ");
+
+    var ok = errs.length === 0;
+    var edpi = ok ? M.edpi(dpi, sens) : NaN;
+    $("out-edpi").textContent = ok ? trim(edpi, 2) : "–";
+    $("out-cm").textContent = ok ? f(M.cm360(dpi, sens, yaw), 2) + " cm" : "–";
+    $("out-in").textContent = ok ? f(M.in360(dpi, sens, yaw), 2) + " in" : "–";
+    $("out-deg").textContent = ok ? f(M.degPerCount(sens, yaw), 4) + "°" : "–";
+    $("out-zoom").textContent = ok ? trim(M.zoomEdpi(dpi, sens, zoom), 2) : "–";
+    $("out-myaw").textContent = ok ? trim(yaw, 6) : "–";
+
+    if (ok) {
+      var b = M.bands(edpi);
+      $("out-band").textContent = b.join(" · ");
+      var pct = (Math.min(Math.max(edpi, 200), 2000) - 200) / 1800 * 100;
+      $("scale-marker").style.left = pct.toFixed(3) + "%";
+      $("scale").setAttribute("aria-label", "Sensitivity scale: your eDPI is " + trim(edpi, 2) + ", " + b.join(" and "));
+      $("scale-note").textContent = edpi < 200 || edpi > 2000 ? "Your eDPI is outside the 200–2000 range shown on the scale." : "";
+    } else {
+      $("out-band").textContent = "–";
+      $("scale-note").textContent = "";
+    }
+
+    consoleText = ok ? "sensitivity " + trim(sens, 6) + "; zoom_sensitivity_ratio " + trim(zoom, 6) + "; m_yaw " + trim(yaw, 6) : "";
+    $("console-line").firstChild.textContent = consoleText || "–";
+
+    $("cmp-cm-std").textContent = ok ? f(M.cm360(dpi, sens, 0.022), 2) + " cm" : "–";
+    $("cmp-in-std").textContent = ok ? f(M.in360(dpi, sens, 0.022), 2) + " in" : "–";
+    $("cmp-cm-match").textContent = ok ? f(M.cm360(dpi, sens, 0.0165), 2) + " cm" : "–";
+    $("cmp-in-match").textContent = ok ? f(M.in360(dpi, sens, 0.0165), 2) + " in" : "–";
+
+    markRef(edpi);
+
+    /* DPI converter */
+    var nd = num("newdpi");
+    var cerr = [];
+    if (!ok) cerr.push("Fix the values in the calculator above first.");
+    if (!pos(nd)) cerr.push("Enter a new DPI above 0.");
+    $("conv-err").textContent = cerr.join(" ");
+    if (cerr.length === 0) {
+      var ns = M.sensForNewDpi(sens, dpi, nd);
+      convText = "sensitivity " + trim(ns, 4);
+      $("conv-cmd").firstChild.textContent = convText;
+      $("conv-from").textContent = "Current: " + trim(dpi, 2) + " DPI × " + trim(sens, 4) + " = " + trim(edpi, 2) + " eDPI, " + f(M.cm360(dpi, sens, yaw), 2) + " cm/360.";
+      $("conv-detail").textContent = "At " + trim(nd, 2) + " DPI: " + trim(ns, 4) + " sensitivity keeps " + trim(M.edpi(nd, ns), 2) + " eDPI and " + f(M.cm360(nd, ns, yaw), 2) + " cm/360.";
+    } else {
+      convText = "";
+      $("conv-cmd").firstChild.textContent = "–";
+      $("conv-from").textContent = "";
+      $("conv-detail").textContent = "";
+    }
+
+    /* target cm/360 converter */
+    var t = num("target"), td = num("target-dpi"), unit = $("target-unit").value;
+    var terr = [];
+    if (!pos(t)) terr.push("Enter a target distance above 0.");
+    if (!pos(td)) terr.push("Enter a DPI above 0.");
+    if (!pos(yaw)) terr.push("Enter an m_yaw above 0 in the calculator above.");
+    $("target-err").textContent = terr.join(" ");
+    if (terr.length === 0) {
+      var ts = unit === "in" ? M.sensFromIn(t, td, yaw) : M.sensFromCm(t, td, yaw);
+      targetText = "sensitivity " + trim(ts, 4);
+      $("target-cmd").firstChild.textContent = targetText;
+      var cmv = unit === "in" ? t * 2.54 : t;
+      $("target-detail").textContent = f(cmv, 2) + " cm/360 (" + f(cmv / 2.54, 2) + " in/360) at " + trim(td, 2) + " DPI and m_yaw " + trim(yaw, 6) + " gives " + trim(ts, 4) + " sensitivity, " + trim(M.edpi(td, ts), 2) + " eDPI.";
+    } else {
+      targetText = "";
+      $("target-cmd").firstChild.textContent = "–";
+      $("target-detail").textContent = "";
+    }
+  }
+
+  function bindCopy(btn, getText, status, msg) {
+    $(btn).addEventListener("click", function () {
+      var t = getText();
+      if (!t) { $(status).textContent = "Nothing to copy yet."; return; }
+      copyText(t, $(status), msg);
+    });
+  }
+
+  function init() {
+    buildRef();
+    var ids = ["dpi", "sens", "aspect", "myaw", "zoom", "newdpi", "target", "target-unit", "target-dpi"];
+    ids.forEach(function (id) {
+      $(id).addEventListener("input", update);
+      $(id).addEventListener("change", update);
+    });
+    var dpiBtns = document.querySelectorAll("button[data-dpi]");
+    for (var i = 0; i < dpiBtns.length; i++) {
+      dpiBtns[i].addEventListener("click", function () { $("dpi").value = this.getAttribute("data-dpi"); update(); });
+    }
+    var zBtns = document.querySelectorAll("button[data-zoom]");
+    for (var j = 0; j < zBtns.length; j++) {
+      zBtns[j].addEventListener("click", function () { $("zoom").value = this.getAttribute("data-zoom"); update(); });
+    }
+    var nBtns = document.querySelectorAll("button[data-newdpi]");
+    for (var k = 0; k < nBtns.length; k++) {
+      nBtns[k].addEventListener("click", function () { $("newdpi").value = this.getAttribute("data-newdpi"); update(); });
+    }
+    bindCopy("copy-console", function () { return consoleText; }, "console-status", "Console commands copied.");
+    bindCopy("copy-conv", function () { return convText; }, "conv-status", "Sensitivity command copied.");
+    bindCopy("copy-target", function () { return targetText; }, "target-status", "Sensitivity command copied.");
+    update();
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+  }
+})();
+</script>
+</body>
+</html>

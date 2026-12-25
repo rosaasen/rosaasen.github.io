@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokumentavgift og boligkjøp 2027: kalkulator for omkostninger, egenkapital og månedskostnad | ROSÅSEN AS</title>
+<meta name="description" content="Gratis kalkulator for boligkjøp 2027: dokumentavgift 2,5 %, tinglysingsgebyr for skjøte og pant, 10 % egenkapitalkrav, totalt kontantbehov, lånebehov og månedskostnad før og etter rentefradrag. Sammenligner selveier og borettslag.">
+<link rel="canonical" href="https://rosaasen.github.io/dokumentavgift-boligkjop-2027.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Dokumentavgift og boligkjøp 2027: kalkulator">
+<meta property="og:description" content="Dokumentavgift 2,5 %, tinglysingsgebyr, 10 % egenkapitalkrav, kontantbehov og månedskostnad for selveier og borettslag.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/dokumentavgift-boligkjop-2027.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dokumentavgift og boligkjøp 2027: kalkulator">
+<meta name="twitter:description" content="Dokumentavgift 2,5 %, tinglysingsgebyr, 10 % egenkapitalkrav, kontantbehov og månedskostnad for selveier og borettslag.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Bare sidespesifikke tillegg. Ingen eksterne ressurser. */
+  .valg { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: .2rem 0 .4rem; }
+  .valg label { display: flex; align-items: center; gap: .45rem; font-weight: 500; margin: 0; min-height: 2.75rem; }
+  .valg input { width: 1.2rem; height: 1.2rem; margin: 0; }
+  .faq details { border-bottom: 1px solid var(--line); padding: .6rem 0; }
+  .faq details p { margin: .5rem 0 0; max-width: 68ch; }
+  #sammenligning td, #sammenligning th { white-space: normal; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Dokumentavgift og boligkjøp 2027: kalkulator",
+      "url": "https://rosaasen.github.io/dokumentavgift-boligkjop-2027.html",
+      "description": "Gratis kalkulator for boligkjøp 2027: dokumentavgift 2,5 %, tinglysingsgebyr for skjøte og pant, 10 % egenkapitalkrav, totalt kontantbehov, lånebehov og månedskostnad før og etter rentefradrag. Sammenligner selveier og borettslag.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Alle",
+      "inLanguage": "nb-NO",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+      "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://rosaasen.github.io/dokumentavgift-boligkjop-2027.html",
+      "inLanguage": "nb-NO",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hvor mye er dokumentavgiften i 2027?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Dokumentavgiften er 2,5 % av eiendommens salgsverdi ved tinglysing av skjøte på fast eiendom (selveier), både i 2026 og 2027. Avgiftsgrunnlaget rundes ned til nærmeste 1 000 kr, og avgiften rundes ned til nærmeste 10 kr, med minst 250 kr. Ved kjøp av borettslagsandel betales ingen dokumentavgift." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hva koster tinglysing av skjøte og pantedokument i 2027?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Siste fastsatte gebyr er 545 kr per dokument, både for skjøte og pantedokument på fast eiendom og for overføring av borettslagsandel og pant i andelen. Elektronisk tinglysing og papir har samme gebyr. Statsbudsjettet for 2027 foreslår å øke gebyrene, men ny sats var ikke fastsatt i forskrift per 25.12.2026, så kalkulatoren bruker 545 kr og merker det." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvor mye egenkapital må jeg ha for å kjøpe bolig?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Utlånsforskriften § 7 sier at lån med pant i bolig ikke skal overstige 90 % av boligens verdi, så du må ha minst 10 % egenkapital. Omkostningene kan ikke lånefinansieres innenfor denne grensen og må i tillegg betales kontant. Totalt kontantbehov er derfor minst 10 % egenkapital pluss kjøpsomkostningene." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvordan regnes egenkapitalkravet for borettslag med fellesgjeld?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Fellesgjeld i borettslag teller med i belåningsgraden. Totalprisen er kjøpesummen for andelen pluss andel fellesgjeld, og boliglånet kan være høyst 90 % av totalprisen minus fellesgjelden. Er fellesgjelden over 90 % av totalprisen, kan du ikke få boliglån, og hele kjøpesummen må betales med egenkapital." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hva er forskjellen på selveier og borettslag i kjøpsomkostninger?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ved kjøp av selveier betaler du dokumentavgift på 2,5 % av kjøpesummen pluss tinglysingsgebyr for skjøte og eventuelt pantedokument. Ved kjøp av borettslagsandel betaler du ingen dokumentavgift, bare gebyr for registrering av overføringen og eventuelt pant, og ofte et eierskiftegebyr til forretningsføreren." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvordan beregnes dokumentavgift ved kjøp av nybygg?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ved første overføring av en nyoppført bygning som ikke er tatt i bruk, betales dokumentavgift bare av tomteverdien, ikke av bygningen. Står bygningen på festet tomt, betales ingen dokumentavgift ved første overføring. Tinglysingsgebyret kommer i tillegg som ved andre kjøp." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="faktura.html">Faktura</a>
+      <a href="skattekort-2027.html">Skattekort 2027</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Boligkjøp 2027</p>
+    <h1>Dokumentavgift og boligkjøp 2027</h1>
+    <p class="lead">Regn ut dokumentavgift, tinglysingsgebyr, egenkapitalkrav, totalt kontantbehov, lånebehov og månedskostnad ved kjøp av selveier eller borettslag. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Dokumentavgiften er 2,5 % ved kjøp av selveier og 0 kr ved kjøp av borettslagsandel. Etter utlånsforskriften kan boliglånet være høyst 90 % av boligens verdi, og fellesgjeld teller med. Omkostningene kommer i tillegg til egenkapitalen.</p>
+    <p class="note" id="status-satser">Tinglysingsgebyret for 2027 er ikke fastsatt ennå: kalkulatoren bruker siste fastsatte gebyr, 545 kr per dokument (2026-sats, gjeldende fra 01.01.2025). Kartverket opplyser 11.12.2026 at statsbudsjettet for 2027 foreslår å øke gebyrene, og at nye satser fastsettes i egen forskrift. Dokumentavgiften er 2,5 % også i 2027 (regjeringen.no, 08.12.2026).</p>
+
+    <form id="form-dok" novalidate>
+      <fieldset>
+        <legend>Boligtype</legend>
+        <div class="valg">
+          <label><input type="radio" name="type" id="type-selveier" value="selveier" checked> Selveier</label>
+          <label><input type="radio" name="type" id="type-borettslag" value="borettslag"> Borettslag</label>
+        </div>
+      </fieldset>
+
+      <label for="kjopesum">Kjøpesum / prisantydning (kr)</label>
+      <input type="text" inputmode="decimal" id="kjopesum" name="kjopesum" value="3 500 000">
+      <p class="hint" id="hint-kjopesum">Selveier: kjøpesummen for boligen. Borettslag: prisen på andelen (innskudd), uten fellesgjeld.</p>
+      <p class="hint">Hurtigvalg kjøpesum:</p>
+      <p class="cta-row" id="hurtig-pris">
+        <button type="button" class="btn secondary" data-pris="2500000">2,5 mill</button>
+        <button type="button" class="btn secondary" data-pris="3500000">3,5 mill</button>
+        <button type="button" class="btn secondary" data-pris="4500000">4,5 mill</button>
+        <button type="button" class="btn secondary" data-pris="6000000">6 mill</button>
+      </p>
+
+      <label for="fellesgjeld">Andel fellesgjeld (kr)</label>
+      <input type="text" inputmode="decimal" id="fellesgjeld" name="fellesgjeld" value="0">
+      <p class="hint" id="hint-fellesgjeld">Brukes bare for borettslag. Starter på 0 kr og blir stående når du bytter boligtype. For selveier brukes fellesgjelden bare i sammenligningen med borettslag.</p>
+
+      <fieldset>
+        <legend>Nybygg og ekstra omkostninger (valgfritt)</legend>
+        <label class="check"><input type="checkbox" id="nybygg" name="nybygg"> Nybygg selveier: første overføring av ny bygning som ikke er tatt i bruk (dokumentavgift bare av tomteverdien)</label>
+        <label for="tomteverdi">Tomteverdi ved nybygg (kr)</label>
+        <input type="text" inputmode="decimal" id="tomteverdi" name="tomteverdi" value="" placeholder="Brukes bare når nybygg er krysset av">
+        <div class="row">
+          <div><label for="eierskifte">Eierskiftegebyr borettslag (kr)</label><input type="text" inputmode="decimal" id="eierskifte" name="eierskifte" value="0"></div>
+          <div><label for="andre">Boligkjøperforsikring og andre omkostninger (kr)</label><input type="text" inputmode="decimal" id="andre" name="andre" value="0"></div>
+        </div>
+        <p class="hint">Eierskiftegebyret legges bare til for borettslag. Andre omkostninger legges til for begge boligtyper. Standard er 0 kr.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Egenkapital</legend>
+        <label class="check"><input type="checkbox" id="brukMin" name="brukMin" checked> Bruk lovpålagt minimum 10 %</label>
+        <label for="egenkapital">Egenkapital til kjøpesummen (kr)</label>
+        <input type="text" inputmode="decimal" id="egenkapital" name="egenkapital" value="" placeholder="Brukes når boksen over ikke er krysset av">
+        <p class="hint">Egenkapitalen her er pengene du betaler av kjøpesummen. Omkostningene kommer i tillegg.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Lån og månedskostnad</legend>
+        <div class="row">
+          <div><label for="rente">Nominell boliglånsrente (%)</label><input type="text" inputmode="decimal" id="rente" name="rente" value="5,50"></div>
+          <div><label for="aar">Nedbetalingstid (år)</label><input type="text" inputmode="decimal" id="aar" name="aar" value="25"></div>
+        </div>
+        <label for="felleskost">Felleskostnader per måned (kr/mnd)</label>
+        <input type="text" inputmode="decimal" id="felleskost" name="felleskost" value="3 500">
+        <p class="hint">Annuitetslån med månedlige terminer. Rentefradraget er 22 % av rentene.</p>
+      </fieldset>
+
+      <button type="submit">Beregn boligkjøp</button>
+    </form>
+
+    <div id="ut-dok" class="result" role="status" aria-live="polite" hidden></div>
+
+    <h3 id="h-sammenlign">Sammenligning selveier og borettslag</h3>
+    <p class="hint" id="sammenlign-forklaring"></p>
+    <div class="tablewrap">
+      <table id="sammenligning">
+        <caption>Samme totalpris for begge boligtyper</caption>
+        <thead><tr><th scope="col">Post</th><th scope="col">Selveier</th><th scope="col">Borettslag</th></tr></thead>
+        <tbody id="sammenligning-body"></tbody>
+      </table>
+    </div>
+
+    <details class="sources" open>
+      <summary>Satser og kilder 2027</summary>
+      <div class="tablewrap">
+      <table id="kildetabell">
+        <caption>Satser brukt i kalkulatoren, bekreftet 25.12.2026</caption>
+        <thead><tr><th scope="col">Sats</th><th scope="col">Verdi</th><th scope="col">Kilde og dato</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dokumentavgift, selveier</th><td>2,5 % av salgsverdi</td><td>Regjeringen.no, Avgiftssatser 2027 (08.12.2026): 2,5 % i 2026 og 2,5 % etter budsjettenigheten for 2027. Skatteetaten, Dokumentavgift.</td></tr>
+          <tr><th scope="row">Avrunding av dokumentavgift</th><td>Grunnlag ned til nærmeste 1 000 kr, avgift ned til nærmeste 10 kr, minst 250 kr</td><td>Kartverket, Dokumentavgift ved overføring av fast eigedom (sist oppdatert 27.09.2023), forskrift om dokumentavgift § 2-3.</td></tr>
+          <tr><th scope="row">Dokumentavgift, borettslagsandel</th><td>0 kr</td><td>Skatteetaten og Kartverket: avgiften gjelder overføring av hjemmel til fast eiendom.</td></tr>
+          <tr><th scope="row">Dokumentavgift, nybygg selveier</th><td>2,5 % av tomteverdien</td><td>Kartverket, Fritak for dokumentavgift (sist oppdatert 01.01.2026): første overføring av nyoppført bygning som ikke er tatt i bruk.</td></tr>
+          <tr><th scope="row">Tinglysingsgebyr skjøte, fast eiendom</th><td>545 kr per dokument (2026-sats, 2027 ikke fastsatt)</td><td>Kartverket, Tinglysingsgebyr (sist oppdatert 11.12.2026). Forskrift om gebyr for tinglysing mv. § 1 (Lovdata, sist endret fra 01.01.2025).</td></tr>
+          <tr><th scope="row">Tinglysingsgebyr pantedokument, fast eiendom</th><td>545 kr per dokument (2026-sats, 2027 ikke fastsatt)</td><td>Samme kilder. Elektronisk tinglysing og papir har samme gebyr (Kartverket, Gebyrendringer 2025).</td></tr>
+          <tr><th scope="row">Registreringsgebyr borettslagsandel, overføring og pant</th><td>545 kr per dokument (2026-sats, 2027 ikke fastsatt)</td><td>Kartverket, Tinglysingsgebyr (11.12.2026). Forskrift om gebyr for tinglysing mv. § 2 (Lovdata).</td></tr>
+          <tr><th scope="row">Foreslått endring 2027</th><td>Økning foreslått, ny sats ikke kunngjort</td><td>Kartverket (11.12.2026): «I statsbudsjettet for 2027 er det gjort framlegg om å auke tinglysingsgebyra.» Prop. 1 S (2026–2027) for Kommunal- og distriktsdepartementet, kap. 3595.</td></tr>
+          <tr><th scope="row">Egenkapitalkrav</th><td>Minst 10 % (belåningsgrad høyst 90 %), fellesgjeld teller med</td><td>Utlånsforskriften § 7 (Lovdata, endret ved FOR-2024-12-04-2925 fra 31.12.2024).</td></tr>
+          <tr><th scope="row">Rentefradrag</th><td>22 % av gjeldsrenter</td><td>Regjeringen.no, Skattesatser 2027 (08.12.2026): skatt på alminnelig inntekt for personer 22 % i 2026 og 2027.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Beregningen er veiledende. Meglerhonorar betales av selger og er ikke med. Bankens gebyrer, takst og forsikring er bare med hvis du legger dem inn som andre omkostninger. Banken kan kreve mer egenkapital enn 10 %.</p>
+    </details>
+  </section>
+
+  <section class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Ofte stilte spørsmål</h2>
+    <details open><summary>Hvor mye er dokumentavgiften i 2027?</summary><p>Dokumentavgiften er 2,5 % av eiendommens salgsverdi ved tinglysing av skjøte på fast eiendom (selveier), både i 2026 og 2027. Avgiftsgrunnlaget rundes ned til nærmeste 1 000 kr, og avgiften rundes ned til nærmeste 10 kr, med minst 250 kr. Ved kjøp av borettslagsandel betales ingen dokumentavgift.</p></details>
+    <details><summary>Hva koster tinglysing av skjøte og pantedokument i 2027?</summary><p>Siste fastsatte gebyr er 545 kr per dokument, både for skjøte og pantedokument på fast eiendom og for overføring av borettslagsandel og pant i andelen. Elektronisk tinglysing og papir har samme gebyr. Statsbudsjettet for 2027 foreslår å øke gebyrene, men ny sats var ikke fastsatt i forskrift per 25.12.2026, så kalkulatoren bruker 545 kr og merker det.</p></details>
+    <details><summary>Hvor mye egenkapital må jeg ha for å kjøpe bolig?</summary><p>Utlånsforskriften § 7 sier at lån med pant i bolig ikke skal overstige 90 % av boligens verdi, så du må ha minst 10 % egenkapital. Omkostningene kan ikke lånefinansieres innenfor denne grensen og må i tillegg betales kontant. Totalt kontantbehov er derfor minst 10 % egenkapital pluss kjøpsomkostningene.</p></details>
+    <details><summary>Hvordan regnes egenkapitalkravet for borettslag med fellesgjeld?</summary><p>Fellesgjeld i borettslag teller med i belåningsgraden. Totalprisen er kjøpesummen for andelen pluss andel fellesgjeld, og boliglånet kan være høyst 90 % av totalprisen minus fellesgjelden. Er fellesgjelden over 90 % av totalprisen, kan du ikke få boliglån, og hele kjøpesummen må betales med egenkapital.</p></details>
+    <details><summary>Hva er forskjellen på selveier og borettslag i kjøpsomkostninger?</summary><p>Ved kjøp av selveier betaler du dokumentavgift på 2,5 % av kjøpesummen pluss tinglysingsgebyr for skjøte og eventuelt pantedokument. Ved kjøp av borettslagsandel betaler du ingen dokumentavgift, bare gebyr for registrering av overføringen og eventuelt pant, og ofte et eierskiftegebyr til forretningsføreren.</p></details>
+    <details><summary>Hvordan beregnes dokumentavgift ved kjøp av nybygg?</summary><p>Ved første overføring av en nyoppført bygning som ikke er tatt i bruk, betales dokumentavgift bare av tomteverdien, ikke av bygningen. Står bygningen på festet tomt, betales ingen dokumentavgift ved første overføring. Tinglysingsgebyret kommer i tillegg som ved andre kjøp.</p></details>
+  </section>
+
+  <section class="cta-blokk" aria-labelledby="h-cta">
+    <h2 id="h-cta">Budsjett og boliglån i ett regneark</h2>
+    <p>Excel-pakken Privatøkonomi og Boliglån 2027 fra ROSÅSEN AS samler budsjett, boliglån og kjøpsomkostninger.</p>
+    <p class="cta-row">
+      <a class="btn" id="cta-bolig" href="https://buy.stripe.com/dRm9AS3Fc2Yt7Gldhm77O00" rel="noopener">Kjøp Privatøkonomi og Boliglån 2027 (299 kr)</a>
+    </p>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="lonnskalkulator-2027.html">Lønnskalkulator 2027</a></li>
+      <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+      <li><a href="reisefradrag.html">Reisefradrag</a></li>
+      <li><a href="sykepenger-foreldrepenger.html">Sykepenger og foreldrepenger</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var DOKAVG_SATS = 0.025;
+  var GEBYR = 545;            // per dokument, 2026-sats; 2027-sats ikke fastsatt per 25.12.2026
+  var EK_KRAV = 0.10;
+  var MAKS_BELANING = 0.90;
+  var RENTEFRADRAG = 0.22;
+
+  var krFmt = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var pstFmt = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function fmtKr(x) { return krFmt.format(x) + " kr"; }
+  function fmtPst(x) { return pstFmt.format(x) + " %"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function rund2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
+
+  function tom(v) { return v === null || v === undefined || String(v).trim() === ""; }
+
+  /** Leser tall. Tomt = standardverdi. Ugyldig tekst og negative tall = 0 med merknad. Mellomrom og komma godtas. */
+  function readNum(v, label, notes, emptyValue) {
+    if (tom(v)) return emptyValue || 0;
+    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) { notes.push(label + ": «" + String(v).trim() + "» er ikke et tall og er regnet som 0."); return 0; }
+    var n = Number(s);
+    if (!isFinite(n) || n > 1e12) { notes.push(label + ": tallet er for stort og er regnet som 0."); return 0; }
+    if (n < 0) { notes.push(label + ": negative tall er regnet som 0."); return 0; }
+    return n;
+  }
+
+  /** Dokumentavgift: grunnlag ned til nærmeste 1 000 kr, beløp ned til nærmeste 10 kr, minst 250 kr når grunnlaget er over 0. */
+  function dokumentavgift(grunnlag) {
+    if (!(grunnlag > 0)) return 0;
+    var g = Math.floor(grunnlag / 1000 + 1e-9) * 1000;
+    var a = Math.floor(g * DOKAVG_SATS / 10 + 1e-9) * 10;
+    return Math.max(a, 250);
+  }
+
+  function annuitet(laan, rentePst, aar) {
+    if (!(laan > 0)) return 0;
+    var n = aar * 12;
+    if (!(n > 0)) return 0;
+    var r = rentePst / 100 / 12;
+    if (r === 0) return laan / n;
+    return laan * r / (1 - Math.pow(1 + r, -n));
+  }
+
+  /** Snitt rente per måned første år (opptil 12 terminer eller hele løpetiden). */
+  function snittRenteAar1(laan, rentePst, aar, termin) {
+    if (!(laan > 0)) return 0;
+    var r = rentePst / 100 / 12;
+    if (r === 0) return 0;
+    var n = Math.round(aar * 12);
+    var m = Math.max(1, Math.min(12, n));
+    var saldo = laan, sum = 0;
+    for (var k = 0; k < m; k++) {
+      var rente = saldo * r;
+      sum += rente;
+      saldo = saldo - (termin - rente);
+    }
+    return sum / m;
+  }
+
+  function beregnType(type, pris, fellesgjeld, inp, felles) {
+    var notes = felles.notes;
+    var brl = type === "borettslag";
+    var fg = brl ? fellesgjeld : 0;
+    var totalpris = pris + fg;
+
+    // Lån og egenkapital
+    var maksLaan = Math.max(0, MAKS_BELANING * totalpris - fg);
+    var minEk = Math.max(0, pris - maksLaan);
+    var ek, laan;
+    if (felles.brukMin) {
+      ek = minEk;
+    } else {
+      ek = Math.min(felles.egenkapital, pris);
+      if (felles.egenkapital > pris) notes.push((brl ? "Borettslag" : "Selveier") + ": egenkapitalen er høyere enn kjøpesummen og er satt til kjøpesummen.");
+      if (ek < minEk - 0.005) notes.push((brl ? "Borettslag" : "Selveier") + ": egenkapitalen er lavere enn kravet på " + fmtKr(minEk) + ". Da er belåningsgraden over 90 %, og banken kan avslå eller kreve tilleggssikkerhet.");
+    }
+    laan = Math.max(0, pris - ek);
+
+    // Omkostninger
+    var dok;
+    if (brl) dok = 0;
+    else if (felles.nybygg) dok = dokumentavgift(felles.tomteverdi);
+    else dok = dokumentavgift(pris);
+    var gebyrHjemmel = pris > 0 ? GEBYR : 0;
+    var gebyrPant = laan > 0 ? GEBYR : 0;
+    var eierskifte = brl ? felles.eierskifte : 0;
+    var andre = felles.andre;
+    var omkostninger = dok + gebyrHjemmel + gebyrPant + eierskifte + andre;
+    var kontant = ek + omkostninger;
+    var belaning = totalpris > 0 ? (laan + fg) / totalpris * 100 : 0;
+
+    // Månedskostnad
+    var termin = annuitet(laan, felles.rente, felles.aar);
+    var renteMnd1 = laan * felles.rente / 100 / 12;
+    var fradragMnd1 = renteMnd1 * RENTEFRADRAG;
+    var snittRente = snittRenteAar1(laan, felles.rente, felles.aar, termin);
+    var fradragSnitt = snittRente * RENTEFRADRAG;
+    var fk = felles.felleskost;
+    return {
+      type: type, pris: pris, fellesgjeld: fg, totalpris: totalpris,
+      dokumentavgift: dok, gebyrHjemmel: gebyrHjemmel, gebyrPant: gebyrPant,
+      tinglysing: gebyrHjemmel + gebyrPant, eierskifte: eierskifte, andre: andre,
+      omkostninger: omkostninger, minEk: minEk, egenkapital: ek, kontantbehov: kontant,
+      laan: laan, belaning: belaning, maksLaan: maksLaan,
+      termin: termin, renteMnd1: renteMnd1, fradragMnd1: fradragMnd1,
+      fradragSnittAar1: fradragSnitt,
+      felleskost: fk,
+      mndFor: termin + fk,
+      mndEtterMnd1: termin + fk - fradragMnd1,
+      mndEtterSnitt: termin + fk - fradragSnitt
+    };
+  }
+
+  function beregn(inp) {
+    var notes = [];
+    var type = inp.type === "borettslag" ? "borettslag" : "selveier";
+    var pris = readNum(inp.kjopesum, "Kjøpesum", notes);
+    var fg = readNum(inp.fellesgjeld, "Andel fellesgjeld", notes);
+    var nybygg = !!inp.nybygg && type === "selveier";
+    var tomteverdi = 0;
+    if (nybygg) {
+      if (tom(inp.tomteverdi)) notes.push("Nybygg: tomteverdi mangler, så dokumentavgiften er regnet som 0 kr. Legg inn tomteverdien.");
+      else tomteverdi = readNum(inp.tomteverdi, "Tomteverdi", notes);
+    } else if (inp.nybygg && type === "borettslag") {
+      notes.push("Nybygg-valget gjelder bare selveier. Borettslagsandel har ingen dokumentavgift.");
+    }
+    var eierskifte = readNum(inp.eierskifte, "Eierskiftegebyr", notes);
+    var andre = readNum(inp.andre, "Andre omkostninger", notes);
+    var brukMin = inp.brukMin === undefined ? true : !!inp.brukMin;
+    var egenkapital = 0;
+    if (!brukMin) {
+      if (tom(inp.egenkapital)) { notes.push("Egenkapital mangler, så lovpålagt minimum 10 % er brukt."); brukMin = true; }
+      else egenkapital = readNum(inp.egenkapital, "Egenkapital", notes);
+    }
+    var rente = readNum(inp.rente, "Rente", notes, 5.5);
+    if (rente > 30) notes.push("Rente over 30 % er uvanlig, men er brukt som skrevet.");
+    var aar;
+    if (tom(inp.aar)) aar = 25;
+    else {
+      aar = readNum(inp.aar, "Nedbetalingstid", notes, 25);
+      if (!(aar > 0)) { notes.push("Nedbetalingstid må være over 0 år. 25 år er brukt."); aar = 25; }
+      else if (aar > 50) { notes.push("Nedbetalingstid over 50 år er satt til 50 år."); aar = 50; }
+    }
+    var felleskost = readNum(inp.felleskost, "Felleskostnader", notes, 3500);
+
+    var felles = { notes: notes, nybygg: nybygg, tomteverdi: tomteverdi, eierskifte: eierskifte, andre: andre,
+      brukMin: brukMin, egenkapital: egenkapital, rente: rente, aar: aar, felleskost: felleskost };
+
+    var valgtFg = fg;
+    var hoved;
+    if (type === "borettslag") hoved = beregnType("borettslag", pris, fg, inp, felles);
+    else hoved = beregnType("selveier", pris, 0, inp, felles);
+
+    // Sammenligning på samme totalpris
+    var totalpris = type === "borettslag" ? pris + fg : pris;
+    var sSel = beregnTypeSammenlign("selveier", totalpris, 0, felles);
+    var brlPris = Math.max(0, totalpris - fg);
+    var sBrl = beregnTypeSammenlign("borettslag", brlPris, Math.min(fg, totalpris), felles);
+    if (type === "selveier" && fg > totalpris) notes.push("Sammenligning: fellesgjelden er høyere enn kjøpesummen, så borettslagets kjøpesum er satt til 0 kr.");
+
+    if (type === "borettslag" && fg > MAKS_BELANING * (pris + fg) + 0.005 && pris + fg > 0)
+      notes.push("Fellesgjelden er over 90 % av totalprisen, så du kan ikke få boliglån. Hele kjøpesummen må betales med egenkapital.");
+
+    return { type: type, hoved: hoved, sammenlign: { totalpris: totalpris, selveier: sSel, borettslag: sBrl, fellesgjeld: Math.min(valgtFg, totalpris) },
+      rente: rente, aar: aar, brukMin: brukMin, notes: notes };
+  }
+
+  /** Sammenligning: egen merknadsliste som ikke blandes med hovedresultatet. */
+  function beregnTypeSammenlign(type, pris, fg, felles) {
+    var kopi = {};
+    for (var k in felles) kopi[k] = felles[k];
+    kopi.notes = [];
+    if (type === "borettslag") kopi.nybygg = false;
+    return beregnType(type, pris, fg, {}, kopi);
+  }
+
+  function rad(dt, dd, id) { return "<dt>" + dt + "</dt><dd" + (id ? ' data-felt="' + id + '"' : "") + ">" + dd + "</dd>"; }
+
+  function render(r) {
+    var h = r.hoved, brl = h.type === "borettslag";
+    var s = "";
+    if (r.notes.length) s += '<div class="warn" id="merknader">' + r.notes.map(esc).join("<br>") + "</div>";
+    s += "<h3>" + (brl ? "Borettslag" : "Selveier") + ": kjøpskostnader</h3>";
+    s += "<dl>";
+    s += rad("Kjøpesum", fmtKr(h.pris), "pris");
+    if (brl) {
+      s += rad("Andel fellesgjeld", fmtKr(h.fellesgjeld), "fellesgjeld");
+      s += rad("Totalpris (kjøpesum + fellesgjeld)", fmtKr(h.totalpris), "totalpris");
+    }
+    s += rad("Dokumentavgift (2,5 %)", fmtKr(h.dokumentavgift), "dokavg");
+    s += rad(brl ? "Tinglysingsgebyr overføring av andel" : "Tinglysingsgebyr skjøte", fmtKr(h.gebyrHjemmel), "gebyr-hjemmel");
+    s += rad("Tinglysingsgebyr pantedokument", fmtKr(h.gebyrPant), "gebyr-pant");
+    if (brl) s += rad("Eierskiftegebyr", fmtKr(h.eierskifte), "eierskifte");
+    s += rad("Boligkjøperforsikring og andre omkostninger", fmtKr(h.andre), "andre");
+    s += rad("<strong>Sum kjøpsomkostninger</strong>", fmtKr(h.omkostninger), "omkostninger");
+    s += "</dl>";
+
+    s += "<h3>Egenkapital og lån</h3><dl>";
+    s += rad("Minimum egenkapitalkrav (10 % etter utlånsforskriften)", fmtKr(h.minEk), "minek");
+    s += rad(r.brukMin ? "Egenkapital brukt (lovpålagt minimum)" : "Egenkapital brukt", fmtKr(h.egenkapital), "ek");
+    s += rad("<strong>Totalt kontantbehov ved kjøp</strong>", fmtKr(h.kontantbehov), "kontant");
+    s += rad("Lånebehov (boliglån)", fmtKr(h.laan), "laan");
+    s += rad("Belåningsgrad" + (brl ? " (boliglån + fellesgjeld) / totalpris" : ""), fmtPst(h.belaning), "belaning");
+    s += "</dl>";
+    if (brl) s += '<p class="note">Borettslag: maks boliglån = 90 % × (kjøpesum + fellesgjeld) − fellesgjeld. Minimum egenkapital = kjøpesum − maks boliglån.</p>';
+    else s += '<p class="note">Selveier: minst 10 % av kjøpesummen må være egenkapital, og omkostningene må betales kontant i tillegg.</p>';
+
+    s += "<h3>Månedskostnad</h3><dl>";
+    s += rad("Annuitetstermin per måned (før skatt)", fmtKr(h.termin), "termin");
+    s += rad("Rentefradrag første måned (22 %)", fmtKr(h.fradragMnd1), "fradrag1");
+    s += rad("Rentefradrag i snitt per måned år 1 (22 %)", fmtKr(h.fradragSnittAar1), "fradragsnitt");
+    s += rad("Felleskostnader per måned", fmtKr(h.felleskost), "felleskost");
+    s += rad("<strong>Samlet månedskostnad før rentefradrag</strong>", fmtKr(h.mndFor), "mndfor");
+    s += rad("<strong>Samlet månedskostnad etter rentefradrag (første måned)</strong>", fmtKr(h.mndEtterMnd1), "mndetter1");
+    s += rad("Samlet månedskostnad etter rentefradrag (snitt år 1)", fmtKr(h.mndEtterSnitt), "mndettersnitt");
+    s += "</dl>";
+    s += '<p class="note">Rente ' + pstFmt.format(r.rente) + ' %, nedbetalingstid ' + pstFmt.format(r.aar).replace(",00", "") + ' år. Tinglysingsgebyr for pantedokument er bare med når lånebehovet er over 0 kr.</p>';
+    return s;
+  }
+
+  function renderSammenlign(r) {
+    var a = r.sammenlign.selveier, b = r.sammenlign.borettslag;
+    var rader = [
+      ["Kjøpesum til selger", fmtKr(a.pris), fmtKr(b.pris)],
+      ["Andel fellesgjeld", fmtKr(0), fmtKr(b.fellesgjeld)],
+      ["Totalpris", fmtKr(a.totalpris), fmtKr(b.totalpris)],
+      ["Dokumentavgift", fmtKr(a.dokumentavgift), fmtKr(b.dokumentavgift)],
+      ["Tinglysingsgebyr (hjemmel + pant)", fmtKr(a.tinglysing), fmtKr(b.tinglysing)],
+      ["Eierskiftegebyr og andre omkostninger", fmtKr(a.eierskifte + a.andre), fmtKr(b.eierskifte + b.andre)],
+      ["Sum kjøpsomkostninger", fmtKr(a.omkostninger), fmtKr(b.omkostninger)],
+      ["Minimum egenkapitalkrav", fmtKr(a.minEk), fmtKr(b.minEk)],
+      ["Egenkapital brukt", fmtKr(a.egenkapital), fmtKr(b.egenkapital)],
+      ["Totalt kontantbehov", fmtKr(a.kontantbehov), fmtKr(b.kontantbehov)],
+      ["Lånebehov (boliglån)", fmtKr(a.laan), fmtKr(b.laan)],
+      ["Belåningsgrad", fmtPst(a.belaning), fmtPst(b.belaning)],
+      ["Månedskostnad før rentefradrag", fmtKr(a.mndFor), fmtKr(b.mndFor)],
+      ["Månedskostnad etter rentefradrag (første måned)", fmtKr(a.mndEtterMnd1), fmtKr(b.mndEtterMnd1)]
+    ];
+    var diff = a.kontantbehov - b.kontantbehov;
+    var diffTekst = Math.abs(diff) < 0.005 ? "Samme kontantbehov" : (diff > 0 ? "Selveier krever " + fmtKr(diff) + " mer kontant" : "Borettslag krever " + fmtKr(-diff) + " mer kontant");
+    rader.push(["Kontantforskjell", diffTekst, diffTekst]);
+    return rader.map(function (x, i) {
+      if (i === rader.length - 1) return '<tr data-rad="' + i + '"><th scope="row">' + x[0] + '</th><td colspan="2">' + x[1] + "</td></tr>";
+      return '<tr data-rad="' + i + '"><th scope="row">' + x[0] + "</th><td>" + x[1] + "</td><td>" + x[2] + "</td></tr>";
+    }).join("");
+  }
+
+  function forklaring(r) {
+    var c = r.sammenlign;
+    return "Begge kolonner har totalpris " + fmtKr(c.totalpris) + ". Borettslag: kjøpesum " + fmtKr(c.borettslag.pris) + " + fellesgjeld " + fmtKr(c.borettslag.fellesgjeld) + ". Selveier: kjøpesum " + fmtKr(c.selveier.pris) + ".";
+  }
+
+  window.Dokumentavgift = { beregn: beregn, dokumentavgift: dokumentavgift, annuitet: annuitet };
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", function () {
+      var form = document.getElementById("form-dok");
+      var out = document.getElementById("ut-dok");
+      var tbody = document.getElementById("sammenligning-body");
+      var forkl = document.getElementById("sammenlign-forklaring");
+      function valgtType() {
+        var b = form.querySelector('input[name="type"]:checked');
+        return b ? b.value : "selveier";
+      }
+      function run() {
+        var f = form.elements;
+        var r = beregn({
+          type: valgtType(), kjopesum: f.kjopesum.value, fellesgjeld: f.fellesgjeld.value,
+          nybygg: f.nybygg.checked, tomteverdi: f.tomteverdi.value,
+          eierskifte: f.eierskifte.value, andre: f.andre.value,
+          brukMin: f.brukMin.checked, egenkapital: f.egenkapital.value,
+          rente: f.rente.value, aar: f.aar.value, felleskost: f.felleskost.value
+        });
+        out.className = "result";
+        out.innerHTML = render(r);
+        out.hidden = false;
+        tbody.innerHTML = renderSammenlign(r);
+        forkl.textContent = forklaring(r);
+        var brl = valgtType() === "borettslag";
+        document.getElementById("nybygg").disabled = brl;
+        document.getElementById("tomteverdi").disabled = brl;
+      }
+      form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
+      form.addEventListener("input", run);
+      form.addEventListener("change", run);
+      var btns = document.querySelectorAll("#hurtig-pris button");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          var v = Number(this.getAttribute("data-pris"));
+          document.getElementById("kjopesum").value = new Intl.NumberFormat("nb-NO").format(v);
+          run();
+        });
+      }
+      run();
+    });
+  }
+})();
+</script>
+</body>
+</html>

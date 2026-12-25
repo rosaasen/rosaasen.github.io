@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppussingskalkulator 2027: budsjett rom for rom for bad, kjøkken, maling og gulv | ROSÅSEN AS</title>
+<meta name="description" content="Gratis oppussingskalkulator 2027: regn ut budsjett rom for rom for bad, kjøkken, stue, maling, gulv, elektriker og rørlegger. Med egeninnsats, buffer 10–20 % og aktuell Enova-støtte. Veiledende priser inkl. 25 % MVA.">
+<link rel="canonical" href="https://rosaasen.github.io/oppussing-budsjett-kalkulator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Oppussingskalkulator 2027: budsjett rom for rom">
+<meta property="og:description" content="Gratis oppussingskalkulator 2027: budsjett for bad, kjøkken, stue, maling, gulv, elektriker og rørlegger, med egeninnsats, buffer og Enova-støtte.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/oppussing-budsjett-kalkulator.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Oppussingskalkulator 2027: budsjett rom for rom">
+<meta name="twitter:description" content="Gratis oppussingskalkulator 2027: budsjett for bad, kjøkken, stue, maling, gulv, elektriker og rørlegger, med egeninnsats, buffer og Enova-støtte.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* styles.css setter label { display: block }, som ellers overstyrer hidden-attributtet. */
+[hidden] { display: none !important; }
+textarea { width: 100%; max-width: 44rem; font: inherit; color: var(--ink); background: #fff; border: 1px solid #9c9385; border-radius: var(--radius); padding: .6rem .7rem; }
+#form-oppussing { max-width: none; }
+#form-oppussing fieldset.post { border: 1px solid var(--line); border-radius: var(--radius); padding: .4rem 1rem 1rem; margin: 0 0 1rem; background: #fff; min-width: 0; }
+#form-oppussing fieldset.post > legend { margin-top: 0; padding: 0 .3rem; }
+#form-oppussing fieldset.valg { margin-top: .4rem; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+.grid2 > * { min-width: 0; }
+label.radio { font-weight: 400; display: flex; gap: .6rem; align-items: flex-start; margin: .45rem 0; }
+label.radio input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; flex: none; }
+label.check.laast { color: var(--muted); }
+.hurtig { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.hurtig button { margin-top: 0; }
+.hurtig button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.enova-rad { border-top: 1px solid var(--line); padding: .3rem 0 .6rem; }
+.enova-krav { margin: -.2rem 0 .2rem 1.8rem; }
+.poster dd { white-space: nowrap; }
+.fordeling strong { white-space: nowrap; text-align: right; }
+.enova-rad .grid2 { margin-top: .2rem; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+.kpis .card { min-width: 0; }
+.kpis .card h3 { font-size: 1rem; }
+.kpis .card .big { margin: .2rem 0 .4rem; overflow-wrap: anywhere; }
+.kpis .card p { font-size: .95rem; }
+.poster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .8rem; margin-top: .8rem; }
+.poster .postkort { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; min-width: 0; }
+.poster .postkort h4 { margin: 0 0 .4rem; font-size: 1rem; }
+.poster dl { grid-template-columns: minmax(0, 55%) minmax(0, 1fr); font-size: .95rem; }
+.poster dd { text-align: right; font-variant-numeric: tabular-nums; }
+.fordeling { list-style: none; padding: 0; margin: .6rem 0 0; }
+.fordeling li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; padding: .35rem 0; border-bottom: 1px solid var(--line); }
+.bar { display: block; grid-column: 1 / -1; height: .55rem; background: #ece5d8; border-radius: 2px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+#ut-oppussing { max-width: none; }
+#ut-oppussing h3 { margin-top: 1.4rem; }
+.merknader { margin: .6rem 0 0; padding-left: 1.2rem; color: var(--error); font-size: .95rem; }
+@media (max-width: 34rem) {
+  .grid2 { grid-template-columns: minmax(0, 1fr); }
+  #form-oppussing fieldset.post { padding: .3rem .75rem .9rem; }
+  .poster dl { grid-template-columns: minmax(0, 55%) minmax(0, 1fr); }
+  .poster dd { text-align: right; margin-bottom: 0; }
+  .fordeling li { grid-template-columns: minmax(0, 1fr); }
+  .fordeling strong { text-align: left; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Oppussingskalkulator 2027 – budsjett rom for rom",
+      "url": "https://rosaasen.github.io/oppussing-budsjett-kalkulator.html",
+      "description": "Gratis oppussingskalkulator 2027: regn ut budsjett rom for rom for bad, kjøkken, stue, maling, gulv, elektriker og rørlegger, med egeninnsats, buffer 10–20 % og aktuell Enova-støtte. Veiledende priser inkl. 25 % MVA.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Alle",
+      "inLanguage": "nb-NO",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+      "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://rosaasen.github.io/oppussing-budsjett-kalkulator.html",
+      "inLanguage": "nb-NO",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hvorfor bør jeg legge inn 15–20 % buffer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Når vegger, gulv og våtrom åpnes, dukker det ofte opp råte, gamle rør, skjeve underlag eller behov for mer elektrisk arbeid enn planlagt. En buffer på 15 % er et vanlig utgangspunkt, og 20 % passer ved eldre boliger og totalrenovering av bad. Bufferen legges på summen av materialer og arbeid etter egeninnsats." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hva kan jeg gjøre selv, og hva må elektriker og rørlegger gjøre?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Maling, legging av klikkgulv, sparkling, listverk og riving kan de fleste gjøre selv. Arbeid på det faste elektriske anlegget skal utføres av registrert elektrovirksomhet. Faste rørinstallasjoner og membran i våtrom bør utføres av kvalifisert fagperson, både for sikkerhet og for dokumentasjon ved salg og forsikring. Kalkulatoren gir derfor aldri egeninnsats-fradrag på elektriker og rørlegger." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvordan fungerer Enova-støtten?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Enova gir støtte til energitiltak som smart varmtvannsbereder, varmepumpebereder, balansert ventilasjon, varmepumper til vannbåren varme, etterisolering og energieffektive vinduer. Støtten er som regel 25 % av godkjente fakturerte kostnader, begrenset av et maksbeløp. Du må søke og få tilsagn før arbeidet starter, og støtten utbetales etter at tiltaket er dokumentert. Sjekk satser og vilkår på enova.no før du søker." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hva er forskjellen på overflateoppussing og totalrenovering av bad?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Overflateoppussing betyr nye overflater og nytt utstyr uten å åpne konstruksjonen, for eksempel maling, nytt servantskap eller flis på flis der underlaget er i orden. Totalrenovering betyr riving ned til underlaget, ny membran, nye sluk og ofte nye rør og nytt elektrisk anlegg. Totalrenovering koster flere ganger mer per kvadratmeter, men er nødvendig når membran eller sluk er gammelt eller skadet." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="feriepenger.html">Feriepenger</a>
+      <a href="oppsigelsestid.html">Oppsigelsestid</a>
+      <a href="mva-kalkulator.html">MVA</a>
+      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="faktura.html">Faktura</a>
+      <a href="skattekort-2027.html">Skattekort 2027</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Oppussingsbudsjett 2027</p>
+    <h1>Hva koster oppussingen?</h1>
+    <p class="lead">Regn ut et veiledende budsjett rom for rom: bad, kjøkken, stue og soverom, maling, gulv, elektriker og rørlegger. Se hva egeninnsats sparer, legg inn buffer og trekk fra aktuell Enova-støtte. Alle priser er inkl. 25 % MVA, og alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Kalkulator</h2>
+    <p>Kryss av rommene og fagpostene som skal med, og juster størrelse og nivå. Resultatet oppdateres mens du endrer. Prisene er <strong>veiledende norske prisintervaller 2026/2027</strong> (lav – midt – høy), ikke tilbud. Hent alltid tilbud fra håndverkere før du bestemmer deg.</p>
+
+    <form id="form-oppussing" novalidate>
+      <fieldset class="post">
+        <legend>1. Bad</legend>
+        <label class="check"><input type="checkbox" id="bad-paa" checked> Ta med bad</label>
+        <div id="bad-felt">
+          <div class="grid2">
+            <div><label for="bad-m2">Gulvareal bad (m²)</label><input type="text" inputmode="decimal" id="bad-m2" value="5"></div>
+            <div><label for="bad-niva">Nivå</label>
+              <select id="bad-niva">
+                <option value="overflate">Overflateoppussing (nye overflater og utstyr)</option>
+                <option value="standard" selected>Standard totalrenovering (riving, membran, flis)</option>
+                <option value="hoy">Høy standard totalrenovering</option>
+              </select></div>
+          </div>
+          <p class="hint">Pris per m² gulv inkl. materialer og arbeid, veiledende: overflate 5 500 / 9 000 / 13 500 kr, standard 20 000 / 30 000 / 42 000 kr, høy standard 30 000 / 45 000 / 62 000 kr.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="post">
+        <legend>2. Kjøkken</legend>
+        <label class="check"><input type="checkbox" id="kjokken-paa" checked> Ta med kjøkken</label>
+        <div id="kjokken-felt">
+          <div class="grid2">
+            <div><label for="kjokken-m2">Gulvareal kjøkken (m²)</label><input type="text" inputmode="decimal" id="kjokken-m2" value="10"></div>
+            <div><label for="kjokken-niva">Nivå</label>
+              <select id="kjokken-niva">
+                <option value="budsjett">Budsjett / IKEA</option>
+                <option value="mellom" selected>Mellomklasse</option>
+                <option value="hoy">Høy standard</option>
+              </select></div>
+          </div>
+          <p class="hint">Inkluderer innredning, benkeplate og montering. Veiledende per m² gulv: budsjett 7 000 / 10 500 / 14 500 kr, mellomklasse 12 000 / 18 000 / 24 500 kr, høy standard 19 500 / 28 500 / 40 000 kr. Hvitevarer er ikke med.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="post">
+        <legend>3. Stue / soverom</legend>
+        <label class="check"><input type="checkbox" id="stue-paa" checked> Ta med stue / soverom</label>
+        <div id="stue-felt">
+          <div class="grid2">
+            <div><label for="stue-modus">Oppgi størrelse som</label>
+              <select id="stue-modus">
+                <option value="rom" selected>Antall rom</option>
+                <option value="m2">Gulvareal i m²</option>
+              </select></div>
+            <div id="stue-rom-felt"><label for="stue-rom">Antall rom</label><input type="text" inputmode="decimal" id="stue-rom" value="2"></div>
+            <div id="stue-m2rom-felt"><label for="stue-m2rom">Gulvareal per rom (m²)</label><input type="text" inputmode="decimal" id="stue-m2rom" value="16"></div>
+            <div id="stue-m2-felt" hidden><label for="stue-m2">Samlet gulvareal (m²)</label><input type="text" inputmode="decimal" id="stue-m2" value="32"></div>
+            <div><label for="stue-niva">Omfang</label>
+              <select id="stue-niva">
+                <option value="enkel">Enkel overflate (lett sparkling, lister beholdes)</option>
+                <option value="standard" selected>Sparkling, nye lister og overflater</option>
+                <option value="dorer">Sparkling, lister, overflater og nye innerdører</option>
+              </select></div>
+          </div>
+          <p class="hint">Maling og gulv legges inn i egne poster under. Veiledende per m² gulv: enkel 460 / 730 / 1 120 kr, standard 840 / 1 370 / 2 050 kr, med dører 1 300 / 2 000 / 3 000 kr.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="post">
+        <legend>4. Maling</legend>
+        <label class="check"><input type="checkbox" id="maling-paa" checked> Ta med maling av vegg og tak</label>
+        <div id="maling-felt">
+          <div class="grid2">
+            <div><label for="maling-m2">Areal vegg og tak (m²)</label><input type="text" inputmode="decimal" id="maling-m2" value="80"></div>
+            <div><label for="maling-modus">Omfang</label>
+              <select id="maling-modus">
+                <option value="pakke" selected>Standardpakke (2 strøk)</option>
+                <option value="strok">Velg antall strøk</option>
+              </select></div>
+            <div id="maling-strok-felt" hidden><label for="maling-strok">Antall strøk</label><input type="text" inputmode="decimal" id="maling-strok" value="2"></div>
+          </div>
+          <p class="hint">Veiledende per m² per strøk inkl. maling og arbeid: 47 / 80 / 127 kr. Standardpakken er 2 strøk.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="post">
+        <legend>5. Gulv</legend>
+        <label class="check"><input type="checkbox" id="gulv-paa" checked> Ta med nytt gulv</label>
+        <div id="gulv-felt">
+          <div class="grid2">
+            <div><label for="gulv-m2">Gulvareal (m²)</label><input type="text" inputmode="decimal" id="gulv-m2" value="32"></div>
+            <div><label for="gulv-type">Gulvtype</label>
+              <select id="gulv-type">
+                <option value="laminat" selected>Laminat</option>
+                <option value="vinyl">Klikkvinyl</option>
+                <option value="parkett">Parkett</option>
+              </select></div>
+          </div>
+          <p class="hint">Inkluderer underlag og legging. Veiledende per m²: laminat 400 / 660 / 1 000 kr, klikkvinyl 520 / 840 / 1 300 kr, parkett 740 / 1 180 / 1 870 kr.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="post">
+        <legend>6. Elektriker</legend>
+        <label class="check"><input type="checkbox" id="el-paa"> Ta med elektriker</label>
+        <div id="el-felt" hidden>
+          <div class="grid2">
+            <div><label for="el-modus">Oppgi omfang som</label>
+              <select id="el-modus">
+                <option value="timer" selected>Antall timer</option>
+                <option value="punkter">Antall punkter</option>
+                <option value="pakke">Pakke</option>
+              </select></div>
+            <div id="el-timer-felt"><label for="el-timer">Elektriker, antall timer</label><input type="text" inputmode="decimal" id="el-timer" value="10"></div>
+            <div id="el-punkter-felt" hidden><label for="el-punkter">Elektriker, antall punkter</label><input type="text" inputmode="decimal" id="el-punkter" value="8"></div>
+            <div id="el-pakke-felt" hidden><label for="el-pakke">Elektriker, pakke</label>
+              <select id="el-pakke">
+                <option value="lite">Liten (noen nye punkter)</option>
+                <option value="middels" selected>Middels (nytt opplegg i ett rom)</option>
+                <option value="stort">Stor (nytt opplegg i flere rom eller sikringsskap)</option>
+              </select></div>
+          </div>
+          <p class="hint">Veiledende inkl. materiell: per time 970 / 1 320 / 1 750 kr, per punkt 1 600 / 2 600 / 3 900 kr, liten pakke 8 500 / 15 500 / 25 500 kr, middels 26 000 / 46 000 / 72 000 kr, stor 60 000 / 100 000 / 158 000 kr. Arbeid på fast elektrisk anlegg skal utføres av registrert elektrovirksomhet.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="post">
+        <legend>7. Rørlegger</legend>
+        <label class="check"><input type="checkbox" id="ror-paa"> Ta med rørlegger</label>
+        <div id="ror-felt" hidden>
+          <div class="grid2">
+            <div><label for="ror-modus">Oppgi omfang som</label>
+              <select id="ror-modus">
+                <option value="timer" selected>Antall timer</option>
+                <option value="punkter">Antall punkter</option>
+                <option value="pakke">Pakke</option>
+              </select></div>
+            <div id="ror-timer-felt"><label for="ror-timer">Rørlegger, antall timer</label><input type="text" inputmode="decimal" id="ror-timer" value="8"></div>
+            <div id="ror-punkter-felt" hidden><label for="ror-punkter">Rørlegger, antall punkter</label><input type="text" inputmode="decimal" id="ror-punkter" value="4"></div>
+            <div id="ror-pakke-felt" hidden><label for="ror-pakke">Rørlegger, pakke</label>
+              <select id="ror-pakke">
+                <option value="lite">Liten (bytte av utstyr)</option>
+                <option value="middels" selected>Middels (nytt opplegg i ett våtrom)</option>
+                <option value="stort">Stor (nye rør i flere rom)</option>
+              </select></div>
+          </div>
+          <p class="hint">Veiledende inkl. materiell: per time 1 130 / 1 520 / 2 000 kr, per punkt 2 200 / 3 600 / 5 600 kr, liten pakke 10 000 / 17 500 / 29 000 kr, middels 29 000 / 51 000 / 81 000 kr, stor 65 000 / 110 000 / 175 000 kr. Faste rørinstallasjoner bør utføres av kvalifisert rørlegger.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="post">
+        <legend>8. Egeninnsats eller håndverker</legend>
+        <fieldset class="valg">
+          <legend>Hvor mye gjør du selv?</legend>
+          <label class="radio"><input type="radio" name="egen" id="egen-alt" value="alt" checked> Alt via håndverker</label>
+          <label class="radio"><input type="radio" name="egen" id="egen-delvis" value="delvis"> Delvis egeninnsats (riving, maling, gulv)</label>
+          <label class="radio"><input type="radio" name="egen" id="egen-maks" value="maks"> Maks lovlig egeninnsats</label>
+          <label class="radio"><input type="radio" name="egen" id="egen-egen" value="egen"> Velg selv per post</label>
+        </fieldset>
+        <p class="hint">Kryss av postene du gjør selv. Elektriker og rørlegger kan ikke velges.</p>
+        <label class="check"><input type="checkbox" id="diy-bad"> Bad: egeninnsats på den delen som er lovlig (riving, rydding, overflater)</label>
+        <label class="check"><input type="checkbox" id="diy-kjokken"> Kjøkken: riving og montering av innredning selv</label>
+        <label class="check"><input type="checkbox" id="diy-stue"> Stue / soverom: sparkling, lister og overflater selv</label>
+        <label class="check"><input type="checkbox" id="diy-maling"> Maling selv</label>
+        <label class="check"><input type="checkbox" id="diy-gulv"> Gulvlegging selv</label>
+        <label class="check laast"><input type="checkbox" id="diy-el" disabled> Elektriker: alltid autorisert/registrert elektrovirksomhet</label>
+        <label class="check laast"><input type="checkbox" id="diy-ror" disabled> Rørlegger: alltid kvalifisert fagperson for faste installasjoner</label>
+        <p class="warn">Faglig advarsel: Arbeid på det faste elektriske anlegget skal utføres av registrert elektrovirksomhet. Membran i våtrom og faste rørinstallasjoner bør ikke gjøres uten kvalifisert fagperson. Feil her kan gi vannskade, brannfare og problemer med forsikring og dokumentasjon ved salg. Egeninnsats sparer bare arbeidskostnad; materialene må du fortsatt kjøpe.</p>
+      </fieldset>
+
+      <fieldset class="post">
+        <legend>9. Buffer for uforutsett</legend>
+        <label for="buffer">Buffer (%)</label>
+        <input type="text" inputmode="decimal" id="buffer" value="15">
+        <div class="hurtig" role="group" aria-label="Hurtigvalg buffer">
+          <button type="button" class="btn secondary" data-buffer="10" aria-pressed="false">10 %</button>
+          <button type="button" class="btn secondary" data-buffer="15" aria-pressed="true">15 %</button>
+          <button type="button" class="btn secondary" data-buffer="20" aria-pressed="false">20 %</button>
+        </div>
+        <p class="hint">Bufferen legges på materialer og arbeid etter egeninnsats. 15 % er standard. Bruk 20 % ved eldre bolig eller totalrenovering av bad.</p>
+      </fieldset>
+
+      <fieldset class="post">
+        <legend>10. Aktuell Enova-støtte (valgfritt fratrekk)</legend>
+        <p class="hint">Kryss av energitiltak du planlegger, og skriv inn forventet godkjent kostnad inkl. MVA. Støtten er et <strong>veiledende fratrekk etter søknad og godkjenning</strong>. Du må søke og få tilsagn fra Enova før arbeidet starter. Satser og vilkår må sjekkes på <a href="https://enova.no/nb/privat/bolig/stotte" rel="noopener">enova.no</a> før oppstart og søknad.</p>
+        <div id="enova-liste"></div>
+        <p class="note">Kilde: Enova, enova.no/nb/privat/bolig/stotte og tiltakenes sider, sjekket 25.12.2026. Støtten til «oppgradering av bygningskroppen» er avviklet (siste frist 30.06.2026) og er derfor ikke med. Enkelttiltak som etterisolering og vinduer kan fortsatt støttes hver for seg. Luft-til-luft-varmepumpe står ikke på Enovas liste.</p>
+      </fieldset>
+
+      <div class="cta-row">
+        <button type="submit">Beregn budsjett</button>
+        <button type="button" class="btn secondary" id="kopier">Kopier budsjett</button>
+        <button type="button" class="btn secondary" id="reset">Tilbakestill standardverdier</button>
+      </div>
+    </form>
+
+    <div id="ut-oppussing" class="result" role="status" aria-live="polite"></div>
+    <p class="note" id="kopi-status" aria-live="polite"></p>
+    <label for="kopi-tekst" id="kopi-label" hidden>Budsjettet som tekst</label>
+    <textarea id="kopi-tekst" rows="10" readonly hidden></textarea>
+
+    <details class="sources">
+      <summary>Slik regner kalkulatoren</summary>
+      <p class="note">Hver post = mengde × veiledende pris per enhet, delt i materialer og arbeid, med lav, midt og høy sats. Alle satser er inkl. 25 % MVA.</p>
+      <p class="note">Egeninnsats trekker fra en fast andel av arbeidskostnaden på posten: delvis egeninnsats dekker riving, maling og gulv; maks lovlig egeninnsats dekker alt arbeid som kan gjøres uten fagbrev. Elektriker og rørlegger får aldri fradrag.</p>
+      <p class="note">Buffer = (materialer + arbeid etter egeninnsats) × bufferprosent. Total = materialer + arbeid etter egeninnsats + buffer.</p>
+      <p class="note">Enova-støtte = 25 % av oppgitt godkjent kostnad, begrenset til tiltakets maksbeløp (og kr per m² × m² for etterisolering og vinduer). Netto = total − Enova-støtte, lavest 0 kr.</p>
+      <p class="note">Prisintervallene er satt som veiledende planleggingstall for 2026/2027 og er ikke hentet fra tilbud. Faktiske priser varierer med sted, tilstand og materialvalg.</p>
+    </details>
+  </section>
+
+  <section class="cta-blokk" aria-labelledby="h-cta">
+    <h2 id="h-cta">ByggKalk v1 – Kalkyleverktøy for byggeoppdrag</h2>
+    <p>Skal du prise et byggeoppdrag som håndverker, kan du bruke ByggKalk v1 til å sette opp kalkylen. Engangskjøp, 390 kr.</p>
+    <p class="cta-row">
+      <a class="btn" id="cta-byggkalk" href="https://buy.stripe.com/6oU3cu8ZwbuZ4u95OU77O02" rel="noopener">Kjøp ByggKalk v1 – Kalkyleverktøy for byggeoppdrag (390 kr)</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <h2 id="h-faq">Vanlige spørsmål om oppussingsbudsjett 2027</h2>
+    <h3>Hvorfor bør jeg legge inn 15–20 % buffer?</h3>
+    <p>Når vegger, gulv og våtrom åpnes, dukker det ofte opp råte, gamle rør, skjeve underlag eller behov for mer elektrisk arbeid enn planlagt. En buffer på 15 % er et vanlig utgangspunkt, og 20 % passer ved eldre boliger og totalrenovering av bad. Bufferen legges på summen av materialer og arbeid etter egeninnsats.</p>
+    <h3>Hva kan jeg gjøre selv, og hva må elektriker og rørlegger gjøre?</h3>
+    <p>Maling, legging av klikkgulv, sparkling, listverk og riving kan de fleste gjøre selv. Arbeid på det faste elektriske anlegget skal utføres av registrert elektrovirksomhet. Faste rørinstallasjoner og membran i våtrom bør utføres av kvalifisert fagperson, både for sikkerhet og for dokumentasjon ved salg og forsikring. Kalkulatoren gir derfor aldri egeninnsats-fradrag på elektriker og rørlegger.</p>
+    <h3>Hvordan fungerer Enova-støtten?</h3>
+    <p>Enova gir støtte til energitiltak som smart varmtvannsbereder, varmepumpebereder, balansert ventilasjon, varmepumper til vannbåren varme, etterisolering og energieffektive vinduer. Støtten er som regel 25 % av godkjente fakturerte kostnader, begrenset av et maksbeløp. Du må søke og få tilsagn før arbeidet starter, og støtten utbetales etter at tiltaket er dokumentert. Sjekk satser og vilkår på <a href="https://enova.no/nb/privat/bolig/stotte" rel="noopener">enova.no</a> før du søker.</p>
+    <h3>Hva er forskjellen på overflateoppussing og totalrenovering av bad?</h3>
+    <p>Overflateoppussing betyr nye overflater og nytt utstyr uten å åpne konstruksjonen, for eksempel maling, nytt servantskap eller flis på flis der underlaget er i orden. Totalrenovering betyr riving ned til underlaget, ny membran, nye sluk og ofte nye rør og nytt elektrisk anlegg. Totalrenovering koster flere ganger mer per kvadratmeter, men er nødvendig når membran eller sluk er gammelt eller skadet.</p>
+  </section>
+
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+      <li><a href="faktura.html">Fakturagenerator med KID</a></li>
+      <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+      <li><a href="bilgodtgjorelse-2027.html">Bilgodtgjørelse og kjøregodtgjørelse 2027</a></li>
+      <li><a href="timepris-bygg-kalkulator.html">Timepris for tømrer og håndverker</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></div>
+</footer>
+<script>
+/* Oppussingsbudsjett 2027. Ingen nettverkskall. */
+(function () {
+  "use strict";
+
+  // Veiledende priser inkl. 25 % MVA: [lav, midt, høy] = [materialer, arbeid].
+  var PRIS = {
+    bad: {
+      overflate: { navn: "Overflateoppussing", mat: [2500, 4000, 6000], arb: [3000, 5000, 7500] },
+      standard: { navn: "Standard totalrenovering", mat: [9000, 13000, 18000], arb: [11000, 17000, 24000] },
+      hoy: { navn: "Høy standard totalrenovering", mat: [15000, 22000, 30000], arb: [15000, 23000, 32000] }
+    },
+    kjokken: {
+      budsjett: { navn: "Budsjett / IKEA", mat: [4500, 6500, 9000], arb: [2500, 4000, 5500] },
+      mellom: { navn: "Mellomklasse", mat: [8000, 12000, 16000], arb: [4000, 6000, 8500] },
+      hoy: { navn: "Høy standard", mat: [14000, 20000, 28000], arb: [5500, 8500, 12000] }
+    },
+    stue: {
+      enkel: { navn: "Enkel overflate", mat: [180, 280, 420], arb: [280, 450, 700] },
+      standard: { navn: "Sparkling, lister og overflater", mat: [320, 520, 800], arb: [520, 850, 1250] },
+      dorer: { navn: "Sparkling, lister, overflater og dører", mat: [550, 850, 1300], arb: [750, 1150, 1700] }
+    },
+    maling: { navn: "Maling", mat: [12, 20, 32], arb: [35, 60, 95] },
+    gulv: {
+      laminat: { navn: "Laminat", mat: [220, 380, 580], arb: [180, 280, 420] },
+      vinyl: { navn: "Klikkvinyl", mat: [320, 520, 820], arb: [200, 320, 480] },
+      parkett: { navn: "Parkett", mat: [480, 780, 1250], arb: [260, 400, 620] }
+    },
+    el: {
+      time: { mat: [120, 220, 350], arb: [850, 1100, 1400] },
+      punkt: { mat: [400, 700, 1100], arb: [1200, 1900, 2800] },
+      pakke: {
+        lite: { navn: "Liten pakke", mat: [2500, 4500, 7500], arb: [6000, 11000, 18000] },
+        middels: { navn: "Middels pakke", mat: [8000, 14000, 22000], arb: [18000, 32000, 50000] },
+        stort: { navn: "Stor pakke", mat: [18000, 30000, 48000], arb: [42000, 70000, 110000] }
+      }
+    },
+    ror: {
+      time: { mat: [180, 320, 500], arb: [950, 1200, 1500] },
+      punkt: { mat: [600, 1000, 1600], arb: [1600, 2600, 4000] },
+      pakke: {
+        lite: { navn: "Liten pakke", mat: [3000, 5500, 9000], arb: [7000, 12000, 20000] },
+        middels: { navn: "Middels pakke", mat: [9000, 16000, 26000], arb: [20000, 35000, 55000] },
+        stort: { navn: "Stor pakke", mat: [20000, 35000, 55000], arb: [45000, 75000, 120000] }
+      }
+    }
+  };
+
+  // Andel av arbeidskostnaden som kan gjøres som egeninnsats.
+  var DIY = {
+    delvis: {
+      bad: { overflate: 0.20, standard: 0.15, hoy: 0.12 },
+      kjokken: { budsjett: 0.20, mellom: 0.20, hoy: 0.20 },
+      stue: { enkel: 0.15, standard: 0.15, dorer: 0.15 },
+      maling: 1, gulv: 1
+    },
+    maks: {
+      bad: { overflate: 0.45, standard: 0.20, hoy: 0.15 },
+      kjokken: { budsjett: 0.60, mellom: 0.45, hoy: 0.30 },
+      stue: { enkel: 0.85, standard: 0.85, dorer: 0.85 },
+      maling: 1, gulv: 1
+    }
+  };
+
+  // Enova-satser sjekket på enova.no 25.12.2026. Alle: 25 % av godkjente kostnader.
+  var ENOVA = [
+    { id: "smartbereder", navn: "Smart varmtvannsbereder", maks: 4000, krav: "25 %, maks 4 000 kr" },
+    { id: "vpbereder", navn: "Varmepumpebereder", maks: 5000, krav: "25 %, maks 5 000 kr. Energimerke A+ eller bedre" },
+    { id: "ventilasjon", navn: "Balansert ventilasjon", maks: 15000, krav: "25 %, maks 15 000 kr. Varmegjenvinning minst 80 %, byggesøknad før 1.7.2010" },
+    { id: "ltv", navn: "Luft-til-vann varmepumpe", maks: 20000, krav: "25 %, maks 20 000 kr. Krever vannbårent varmeanlegg" },
+    { id: "vtv", navn: "Væske-til-vann varmepumpe", maks: 40000, krav: "25 %, maks 40 000 kr. Krever vannbårent varmeanlegg" },
+    { id: "tak", navn: "Etterisolering tak/loft", perM2: 150, maksM2: 150, krav: "25 %, maks 150 kr/m² og 150 m². U-verdi ≤ 0,18, byggesøknad før 1.7.1997" },
+    { id: "vegg", navn: "Etterisolering vegg", perM2: 150, maksM2: 250, krav: "25 %, maks 150 kr/m² og 250 m². U-verdi ≤ 0,22, byggesøknad før 1.7.1997" },
+    { id: "vindu", navn: "Energieffektive vinduer og ytterdører", perM2: 400, maksM2: 50, krav: "25 %, maks 400 kr/m² og 50 m². U-verdi ≤ 0,9 inkl. karm, byggesøknad før 1.7.1997" },
+    { id: "raad", navn: "Energirådgivning", maks: 5000, krav: "25 %, maks 5 000 kr" }
+  ];
+
+  var STANDARD = {
+    badPaa: true, badM2: "5", badNiva: "standard",
+    kjokkenPaa: true, kjokkenM2: "10", kjokkenNiva: "mellom",
+    stuePaa: true, stueModus: "rom", stueRom: "2", stueM2rom: "16", stueM2: "32", stueNiva: "standard",
+    malingPaa: true, malingM2: "80", malingModus: "pakke", malingStrok: "2",
+    gulvPaa: true, gulvM2: "32", gulvType: "laminat",
+    elPaa: false, elModus: "timer", elTimer: "10", elPunkter: "8", elPakke: "middels",
+    rorPaa: false, rorModus: "timer", rorTimer: "8", rorPunkter: "4", rorPakke: "middels",
+    egen: "alt", buffer: "15"
+  };
+
+  var krFmt = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 0 });
+  var pctFmt = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1 });
+  var tallFmt = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1 });
+  function fmtKr(x) { return krFmt.format(Math.round(x)) + " kr"; }
+  function fmtPct(x) { return pctFmt.format(x) + " %"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // Leser tall. Tomt = 0. Ugyldig tekst og negative tall blir 0 med merknad.
+  function lesTall(v, navn, merknader, maks) {
+    if (v === null || v === undefined) return 0;
+    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "");
+    if (s === "") return 0;
+    if (/^[+-]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
+    s = s.replace(",", ".");
+    if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) { merknader.push(navn + ": «" + String(v).trim() + "» er ikke et tall og er satt til 0."); return 0; }
+    var n = Number(s);
+    if (!isFinite(n)) { merknader.push(navn + " er ikke et gyldig tall og er satt til 0."); return 0; }
+    if (n < 0) { merknader.push(navn + " var negativt og er satt til 0."); return 0; }
+    if (maks !== undefined && n > maks) { merknader.push(navn + " er satt ned til " + tallFmt.format(maks) + "."); return maks; }
+    return n;
+  }
+
+  function velg(verdi, tabell, standard) { return Object.prototype.hasOwnProperty.call(tabell, verdi) ? verdi : standard; }
+
+  function post(id, navn, detalj, mengde, p, diyAndel) {
+    var mat = [0, 1, 2].map(function (i) { return mengde * p.mat[i]; });
+    var arb = [0, 1, 2].map(function (i) { return mengde * p.arb[i]; });
+    var spart = arb.map(function (a) { return a * diyAndel; });
+    return { id: id, navn: navn, detalj: detalj, mengde: mengde, mat: mat, arb: arb, diyAndel: diyAndel, spart: spart,
+      arbEtter: arb.map(function (a, i) { return a - spart[i]; }) };
+  }
+
+  function diyAndel(inn, id, niva) {
+    var modus = inn.egen || "alt";
+    if (id === "el" || id === "ror") return 0;
+    if (modus === "alt") return 0;
+    if (modus === "egen") {
+      if (!(inn.diy && inn.diy[id])) return 0;
+      modus = "maks";
+    }
+    var t = DIY[modus] || DIY.maks;
+    var a = t[id];
+    if (typeof a === "object") a = a[niva];
+    return a || 0;
+  }
+
+  function beregn(inn) {
+    inn = inn || {};
+    var m = [];
+    var poster = [];
+    var b;
+
+    if (inn.badPaa) {
+      var bn = velg(inn.badNiva, PRIS.bad, "standard");
+      b = lesTall(inn.badM2, "Bad, m²", m);
+      poster.push(post("bad", "Bad", PRIS.bad[bn].navn + ", " + tallFmt.format(b) + " m²", b, PRIS.bad[bn], diyAndel(inn, "bad", bn)));
+    }
+    if (inn.kjokkenPaa) {
+      var kn = velg(inn.kjokkenNiva, PRIS.kjokken, "mellom");
+      b = lesTall(inn.kjokkenM2, "Kjøkken, m²", m);
+      poster.push(post("kjokken", "Kjøkken", PRIS.kjokken[kn].navn + ", " + tallFmt.format(b) + " m²", b, PRIS.kjokken[kn], diyAndel(inn, "kjokken", kn)));
+    }
+    if (inn.stuePaa) {
+      var sn = velg(inn.stueNiva, PRIS.stue, "standard");
+      var areal;
+      if (inn.stueModus === "m2") areal = lesTall(inn.stueM2, "Stue/soverom, m²", m);
+      else areal = lesTall(inn.stueRom, "Stue/soverom, antall rom", m) * lesTall(inn.stueM2rom, "Stue/soverom, m² per rom", m);
+      poster.push(post("stue", "Stue / soverom", PRIS.stue[sn].navn + ", " + tallFmt.format(areal) + " m²", areal, PRIS.stue[sn], diyAndel(inn, "stue", sn)));
+    }
+    if (inn.malingPaa) {
+      var strok = inn.malingModus === "strok" ? lesTall(inn.malingStrok, "Maling, antall strøk", m, 10) : 2;
+      b = lesTall(inn.malingM2, "Maling, m²", m);
+      poster.push(post("maling", "Maling", tallFmt.format(b) + " m², " + tallFmt.format(strok) + " strøk", b * strok, PRIS.maling, diyAndel(inn, "maling")));
+    }
+    if (inn.gulvPaa) {
+      var gt = velg(inn.gulvType, PRIS.gulv, "laminat");
+      b = lesTall(inn.gulvM2, "Gulv, m²", m);
+      poster.push(post("gulv", "Gulv", PRIS.gulv[gt].navn + ", " + tallFmt.format(b) + " m² inkl. underlag og legging", b, PRIS.gulv[gt], 0));
+      poster[poster.length - 1].diyAndel = diyAndel(inn, "gulv");
+      var gp = poster[poster.length - 1];
+      gp.spart = gp.arb.map(function (a) { return a * gp.diyAndel; });
+      gp.arbEtter = gp.arb.map(function (a, i) { return a - gp.spart[i]; });
+    }
+    [["el", "elPaa", "Elektriker", "elModus", "elTimer", "elPunkter", "elPakke"],
+     ["ror", "rorPaa", "Rørlegger", "rorModus", "rorTimer", "rorPunkter", "rorPakke"]].forEach(function (f) {
+      if (!inn[f[1]]) return;
+      var P = PRIS[f[0]], modus = inn[f[3]], mengde, pris, tekst;
+      if (modus === "punkter") { mengde = lesTall(inn[f[5]], f[2] + ", antall punkter", m); pris = P.punkt; tekst = tallFmt.format(mengde) + " punkter"; }
+      else if (modus === "pakke") { var pk = velg(inn[f[6]], P.pakke, "middels"); mengde = 1; pris = P.pakke[pk]; tekst = P.pakke[pk].navn; }
+      else { mengde = lesTall(inn[f[4]], f[2] + ", antall timer", m); pris = P.time; tekst = tallFmt.format(mengde) + " timer"; }
+      poster.push(post(f[0], f[2], tekst + " (fagperson, ingen egeninnsats)", mengde, pris, 0));
+    });
+
+    var buffer = lesTall(inn.buffer, "Buffer", m, 100);
+    var sum = function (felt, i) { return poster.reduce(function (s, p) { return s + p[felt][i]; }, 0); };
+    var mat = [0, 1, 2].map(function (i) { return sum("mat", i); });
+    var arbFor = [0, 1, 2].map(function (i) { return sum("arb", i); });
+    var arb = [0, 1, 2].map(function (i) { return sum("arbEtter", i); });
+    var spart = [0, 1, 2].map(function (i) { return sum("spart", i); });
+    var forBuffer = [0, 1, 2].map(function (i) { return mat[i] + arb[i]; });
+    var bufferKr = forBuffer.map(function (x) { return x * buffer / 100; });
+    var total = forBuffer.map(function (x, i) { return x + bufferKr[i]; });
+
+    var enova = [], enovaSum = 0;
+    ENOVA.forEach(function (e) {
+      var v = inn.enova && inn.enova[e.id];
+      if (!v || !v.paa) return;
+      var kost = lesTall(v.kostnad, e.navn + ", kostnad", m);
+      var stotte = 0.25 * kost, tak = e.maks, m2 = null;
+      if (e.perM2) {
+        m2 = lesTall(v.m2, e.navn + ", m²", m);
+        tak = e.perM2 * Math.min(m2, e.maksM2);
+        if (m2 > e.maksM2) m.push(e.navn + ": bare " + e.maksM2 + " m² gir grunnlag for støtte.");
+      }
+      stotte = Math.min(stotte, tak);
+      if (kost === 0) m.push(e.navn + ": oppgi godkjent kostnad for å regne støtte.");
+      enova.push({ id: e.id, navn: e.navn, kostnad: kost, m2: m2, stotte: stotte, tak: tak });
+      enovaSum += stotte;
+    });
+    var netto = total.map(function (x) { return Math.max(0, x - enovaSum); });
+    if (enovaSum > total[1] && total[1] > 0) m.push("Enova-støtten er større enn budsjettet og er begrenset til budsjettet.");
+
+    return { poster: poster, mat: mat, arbFor: arbFor, arb: arb, spart: spart, forBuffer: forBuffer, bufferPct: buffer,
+      bufferKr: bufferKr, total: total, enova: enova, enovaSum: enovaSum, netto: netto, merknader: m, egen: inn.egen || "alt" };
+  }
+
+  var EGEN_NAVN = { alt: "Alt via håndverker", delvis: "Delvis egeninnsats (riving, maling, gulv)", maks: "Maks lovlig egeninnsats", egen: "Valgt per post" };
+
+  function sammendrag(r) {
+    var L = [];
+    L.push("Oppussingsbudsjett 2027 (veiledende, inkl. 25 % MVA)");
+    L.push("Total inkl. buffer: " + fmtKr(r.total[1]) + " (lav " + fmtKr(r.total[0]) + " – høy " + fmtKr(r.total[2]) + ")");
+    if (r.enovaSum > 0) L.push("Netto etter Enova-støtte " + fmtKr(r.enovaSum) + ": " + fmtKr(r.netto[1]));
+    L.push("Materialer: " + fmtKr(r.mat[1]));
+    L.push("Håndverkerarbeid: " + fmtKr(r.arb[1]));
+    L.push("Buffer " + fmtPct(r.bufferPct) + ": " + fmtKr(r.bufferKr[1]));
+    L.push("Egeninnsats: " + (EGEN_NAVN[r.egen] || r.egen) + ", spart " + fmtKr(r.spart[1]));
+    L.push("");
+    L.push("Post for post (midt):");
+    r.poster.forEach(function (p) {
+      L.push("- " + p.navn + " (" + p.detalj + "): " + fmtKr(p.mat[1] + p.arbEtter[1]) + (p.spart[1] > 0 ? ", egeninnsats sparer " + fmtKr(p.spart[1]) : ""));
+    });
+    if (r.enova.length) {
+      L.push("");
+      L.push("Enova (veiledende, etter søknad og godkjenning):");
+      r.enova.forEach(function (e) { L.push("- " + e.navn + ": " + fmtKr(e.stotte)); });
+    }
+    L.push("");
+    L.push("Veiledende norske prisintervaller 2026/2027. Sjekk Enova-satser på enova.no før søknad.");
+    return L.join("\n");
+  }
+
+  function andel(x, t) { return t > 0 ? fmtPct(x / t * 100) : "0 %"; }
+
+  function vis(r) {
+    var ut = document.getElementById("ut-oppussing");
+    var t = r.total[1];
+    var h = "";
+    h += '<div class="kpis">';
+    h += '<article class="card"><h3>Estimert totalsum inkl. MVA og buffer</h3><p class="big" id="k-total">' + fmtKr(t) + '</p><p id="k-intervall">Lav ' + fmtKr(r.total[0]) + ' – høy ' + fmtKr(r.total[2]) + '</p></article>';
+    h += '<article class="card"><h3>Netto etter Enova-støtte</h3><p class="big" id="k-netto">' + fmtKr(r.netto[1]) + '</p><p id="k-enova">' + (r.enovaSum > 0 ? 'Veiledende fratrekk ' + fmtKr(r.enovaSum) + ' etter søknad og godkjenning' : 'Ingen Enova-tiltak valgt') + '</p></article>';
+    h += '<article class="card"><h3>Besparelse ved egeninnsats</h3><p class="big" id="k-spart">' + fmtKr(r.spart[1]) + '</p><p id="k-egen">' + esc(EGEN_NAVN[r.egen] || r.egen) + (r.spart[1] > 0 ? ' · lav ' + fmtKr(r.spart[0]) + ' – høy ' + fmtKr(r.spart[2]) : '') + '</p></article>';
+    h += '<article class="card"><h3>Buffer ' + fmtPct(r.bufferPct) + '</h3><p class="big" id="k-buffer">' + fmtKr(r.bufferKr[1]) + '</p><p>av materialer og arbeid etter egeninnsats</p></article>';
+    h += '</div>';
+
+    h += '<h3>Fordeling (midt)</h3><ul class="fordeling" id="fordeling">';
+    [["Materialer", r.mat[1], "f-mat"], ["Håndverkerarbeid", r.arb[1], "f-arb"], ["Buffer", r.bufferKr[1], "f-buf"]].forEach(function (x) {
+      var p = t > 0 ? x[1] / t * 100 : 0;
+      h += '<li><span>' + x[0] + '</span><strong id="' + x[2] + '">' + fmtKr(x[1]) + ' · ' + andel(x[1], t) + '</strong><span class="bar" aria-hidden="true"><span style="width:' + p.toFixed(1) + '%"></span></span></li>';
+    });
+    h += '</ul>';
+
+    h += '<h3>Rom for rom</h3>';
+    if (!r.poster.length) h += '<p class="note" id="ingen-poster">Ingen poster er valgt. Kryss av minst ett rom eller én fagpost.</p>';
+    h += '<div class="poster" id="poster">';
+    r.poster.forEach(function (p) {
+      var s = p.mat[1] + p.arbEtter[1];
+      h += '<article class="postkort" data-post="' + p.id + '"><h4>' + esc(p.navn) + '</h4><p class="note">' + esc(p.detalj) + '</p><dl>';
+      h += '<dt>Materialer</dt><dd>' + fmtKr(p.mat[1]) + '</dd>';
+      h += '<dt>Arbeid</dt><dd>' + fmtKr(p.arbEtter[1]) + '</dd>';
+      if (p.spart[1] > 0) h += '<dt>Spart egeninnsats</dt><dd>' + fmtKr(p.spart[1]) + '</dd>';
+      h += '<dt>Sum</dt><dd>' + fmtKr(s) + '</dd>';
+      h += '<dt>Lav</dt><dd>' + fmtKr(p.mat[0] + p.arbEtter[0]) + '</dd><dt>Høy</dt><dd>' + fmtKr(p.mat[2] + p.arbEtter[2]) + '</dd>';
+      h += '</dl></article>';
+    });
+    h += '</div>';
+    h += '<p class="note">Summer per post er før buffer. Bufferen kommer i tillegg på totalsummen.</p>';
+
+    if (r.enova.length) {
+      h += '<h3>Enova-støtte (veiledende fratrekk)</h3><div class="poster" id="enova-ut">';
+      r.enova.forEach(function (e) {
+        h += '<article class="postkort"><h4>' + esc(e.navn) + '</h4><dl><dt>Godkjent kostnad</dt><dd>' + fmtKr(e.kostnad) + '</dd>';
+        if (e.m2 !== null) h += '<dt>Areal</dt><dd>' + tallFmt.format(e.m2) + ' m²</dd>';
+        h += '<dt>Maks støtte</dt><dd>' + fmtKr(e.tak) + '</dd><dt>Støtte</dt><dd>' + fmtKr(e.stotte) + '</dd></dl></article>';
+      });
+      h += '</div><p class="note">Støtten utbetales bare etter søknad, tilsagn før oppstart og dokumentasjon. Sjekk satser og vilkår på enova.no.</p>';
+    }
+    if (r.merknader.length) {
+      h += '<ul class="merknader" id="merknader">' + r.merknader.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>';
+    }
+    ut.innerHTML = h;
+  }
+
+  function start() {
+    var f = document.getElementById("form-oppussing");
+    if (!f) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var siste = null;
+
+    // Enova-rader
+    var liste = $("enova-liste");
+    liste.innerHTML = ENOVA.map(function (e) {
+      var h = '<div class="enova-rad"><label class="check"><input type="checkbox" id="enova-' + e.id + '-paa"> <span>' + esc(e.navn) + '</span></label><p class="note enova-krav">' + esc(e.krav) + '</p>';
+      h += '<div class="grid2" id="enova-' + e.id + '-felt" hidden><div><label for="enova-' + e.id + '-kost">Godkjent kostnad inkl. MVA (kr)</label><input type="text" inputmode="decimal" id="enova-' + e.id + '-kost" value=""></div>';
+      if (e.perM2) h += '<div><label for="enova-' + e.id + '-m2">Areal (m²)</label><input type="text" inputmode="decimal" id="enova-' + e.id + '-m2" value=""></div>';
+      return h + '</div></div>';
+    }).join("");
+
+    function egenModus() {
+      var r = f.querySelector('input[name="egen"]:checked');
+      return r ? r.value : "alt";
+    }
+
+    function lesInn() {
+      var inn = {
+        badPaa: $("bad-paa").checked, badM2: $("bad-m2").value, badNiva: $("bad-niva").value,
+        kjokkenPaa: $("kjokken-paa").checked, kjokkenM2: $("kjokken-m2").value, kjokkenNiva: $("kjokken-niva").value,
+        stuePaa: $("stue-paa").checked, stueModus: $("stue-modus").value, stueRom: $("stue-rom").value, stueM2rom: $("stue-m2rom").value, stueM2: $("stue-m2").value, stueNiva: $("stue-niva").value,
+        malingPaa: $("maling-paa").checked, malingM2: $("maling-m2").value, malingModus: $("maling-modus").value, malingStrok: $("maling-strok").value,
+        gulvPaa: $("gulv-paa").checked, gulvM2: $("gulv-m2").value, gulvType: $("gulv-type").value,
+        elPaa: $("el-paa").checked, elModus: $("el-modus").value, elTimer: $("el-timer").value, elPunkter: $("el-punkter").value, elPakke: $("el-pakke").value,
+        rorPaa: $("ror-paa").checked, rorModus: $("ror-modus").value, rorTimer: $("ror-timer").value, rorPunkter: $("ror-punkter").value, rorPakke: $("ror-pakke").value,
+        egen: egenModus(), buffer: $("buffer").value,
+        diy: { bad: $("diy-bad").checked, kjokken: $("diy-kjokken").checked, stue: $("diy-stue").checked, maling: $("diy-maling").checked, gulv: $("diy-gulv").checked },
+        enova: {}
+      };
+      ENOVA.forEach(function (e) {
+        inn.enova[e.id] = { paa: $("enova-" + e.id + "-paa").checked, kostnad: $("enova-" + e.id + "-kost").value, m2: e.perM2 ? $("enova-" + e.id + "-m2").value : null };
+      });
+      return inn;
+    }
+
+    function synkDiy(modus) {
+      ["bad", "kjokken", "stue", "maling", "gulv"].forEach(function (id) {
+        var c = $("diy-" + id);
+        if (modus === "alt") c.checked = false;
+        else if (modus === "delvis") c.checked = (id === "maling" || id === "gulv" || id === "bad" || id === "kjokken" || id === "stue");
+        else if (modus === "maks") c.checked = true;
+      });
+    }
+
+    function synkVisning() {
+      [["bad", "bad"], ["kjokken", "kjokken"], ["stue", "stue"], ["maling", "maling"], ["gulv", "gulv"], ["el", "el"], ["ror", "ror"]].forEach(function (p) {
+        $(p[1] + "-felt").hidden = !$(p[0] + "-paa").checked;
+      });
+      var rom = $("stue-modus").value !== "m2";
+      $("stue-rom-felt").hidden = !rom; $("stue-m2rom-felt").hidden = !rom; $("stue-m2-felt").hidden = rom;
+      $("maling-strok-felt").hidden = $("maling-modus").value !== "strok";
+      [["el"], ["ror"]].forEach(function (p) {
+        var mo = $(p[0] + "-modus").value;
+        $(p[0] + "-timer-felt").hidden = mo !== "timer";
+        $(p[0] + "-punkter-felt").hidden = mo !== "punkter";
+        $(p[0] + "-pakke-felt").hidden = mo !== "pakke";
+      });
+      ENOVA.forEach(function (e) { $("enova-" + e.id + "-felt").hidden = !$("enova-" + e.id + "-paa").checked; });
+      var bv = $("buffer").value.trim().replace(",", ".");
+      Array.prototype.forEach.call(f.querySelectorAll("[data-buffer]"), function (btn) {
+        btn.setAttribute("aria-pressed", String(Number(bv) === Number(btn.getAttribute("data-buffer"))));
+      });
+    }
+
+    function run() {
+      synkVisning();
+      siste = beregn(lesInn());
+      vis(siste);
+    }
+
+    f.addEventListener("input", run);
+    f.addEventListener("change", function (e) {
+      if (e.target && e.target.name === "egen") synkDiy(egenModus());
+      if (e.target && /^diy-/.test(e.target.id)) $("egen-egen").checked = true;
+      run();
+    });
+    f.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+
+    Array.prototype.forEach.call(f.querySelectorAll("[data-buffer]"), function (btn) {
+      btn.addEventListener("click", function () { $("buffer").value = btn.getAttribute("data-buffer"); run(); });
+    });
+
+    function tilbakestill() {
+      var S = STANDARD;
+      $("bad-paa").checked = S.badPaa; $("bad-m2").value = S.badM2; $("bad-niva").value = S.badNiva;
+      $("kjokken-paa").checked = S.kjokkenPaa; $("kjokken-m2").value = S.kjokkenM2; $("kjokken-niva").value = S.kjokkenNiva;
+      $("stue-paa").checked = S.stuePaa; $("stue-modus").value = S.stueModus; $("stue-rom").value = S.stueRom; $("stue-m2rom").value = S.stueM2rom; $("stue-m2").value = S.stueM2; $("stue-niva").value = S.stueNiva;
+      $("maling-paa").checked = S.malingPaa; $("maling-m2").value = S.malingM2; $("maling-modus").value = S.malingModus; $("maling-strok").value = S.malingStrok;
+      $("gulv-paa").checked = S.gulvPaa; $("gulv-m2").value = S.gulvM2; $("gulv-type").value = S.gulvType;
+      $("el-paa").checked = S.elPaa; $("el-modus").value = S.elModus; $("el-timer").value = S.elTimer; $("el-punkter").value = S.elPunkter; $("el-pakke").value = S.elPakke;
+      $("ror-paa").checked = S.rorPaa; $("ror-modus").value = S.rorModus; $("ror-timer").value = S.rorTimer; $("ror-punkter").value = S.rorPunkter; $("ror-pakke").value = S.rorPakke;
+      $("egen-" + S.egen).checked = true;
+      synkDiy(S.egen);
+      $("buffer").value = S.buffer;
+      ENOVA.forEach(function (e) { $("enova-" + e.id + "-paa").checked = false; $("enova-" + e.id + "-kost").value = ""; if (e.perM2) $("enova-" + e.id + "-m2").value = ""; });
+      $("kopi-status").textContent = "";
+      $("kopi-tekst").hidden = true; $("kopi-label").hidden = true;
+      run();
+    }
+    $("reset").addEventListener("click", tilbakestill);
+
+    $("kopier").addEventListener("click", function () {
+      var tekst = siste ? sammendrag(siste) : "";
+      var kopiTekst = $("kopi-tekst"), kopiLabel = $("kopi-label"), status = $("kopi-status");
+      kopiTekst.value = tekst;
+      function visStatus(ok) {
+        status.textContent = ok ? "Budsjettet er kopiert." : "Kunne ikke kopiere automatisk. Merk teksten under og kopier den.";
+        if (!ok) { kopiTekst.hidden = false; kopiLabel.hidden = false; }
+      }
+      function fallback() {
+        kopiTekst.hidden = false; kopiLabel.hidden = false;
+        kopiTekst.focus(); kopiTekst.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        if (ok) { kopiTekst.hidden = true; kopiLabel.hidden = true; }
+        visStatus(ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(tekst).then(function () { visStatus(true); }, fallback);
+      } else fallback();
+    });
+
+    run();
+    window.OppussingBudsjett = { beregn: beregn, sammendrag: sammendrag, lesInn: lesInn, tilbakestill: tilbakestill, ENOVA: ENOVA };
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+  }
+  if (typeof module !== "undefined" && module.exports) module.exports = { beregn: beregn, sammendrag: sammendrag };
+})();
+</script>
+</body>
+</html>

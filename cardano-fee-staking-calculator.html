@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardano Fee, Min-UTxO and Staking Rewards Calculator | ROSÅSEN AS</title>
+<meta name="description" content="Cardano transaction fee calculator (a × size + b), min-UTxO estimate for ADA and native tokens, and staking rewards per epoch and year. Mainnet parameters verified 25 Dec 2026.">
+<link rel="canonical" href="https://rosaasen.github.io/cardano-fee-staking-calculator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Cardano TX Fee, Min-UTxO &amp; Staking Rewards Calculator">
+<meta property="og:description" content="Cardano transaction fee calculator (a × size + b), min-UTxO estimate for ADA and native tokens, and staking rewards per epoch and year. Mainnet parameters verified 25 Dec 2026.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/cardano-fee-staking-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cardano TX Fee, Min-UTxO &amp; Staking Rewards Calculator">
+<meta name="twitter:description" content="Cardano transaction fee calculator (a × size + b), min-UTxO estimate for ADA and native tokens, and staking rewards per epoch and year. Mainnet parameters verified 25 Dec 2026.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cardano TX Fee, Min-UTxO & Staking Rewards Calculator",
+  "url": "https://rosaasen.github.io/cardano-fee-staking-calculator.html",
+  "description": "Cardano transaction fee calculator (a × size + b), min-UTxO estimate for ADA and native tokens, and staking rewards per epoch and year. Mainnet parameters verified 25 Dec 2026.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ROSÅSEN AS",
+    "url": "https://rosaasen.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is a Cardano transaction fee calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The base fee is a × size + b, where size is the serialized transaction in bytes, a is 44 lovelace per byte and b is 155,381 lovelace (mainnet, verified 25 Dec 2026). Plutus scripts add memory units × 0.0577 plus CPU steps × 0.0000721 lovelace, rounded up. Reference scripts carry an additional byte-based fee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is min-UTxO (minimum ADA)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every transaction output must hold at least (160 + serialized output size in bytes) × 4,310 lovelace. Native tokens, asset names, policy IDs and datums make the output larger, so it needs more ADA. The ADA stays in the output and can be moved when the output is spent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When are Cardano staking rewards paid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rewards are paid once per epoch, every 5 days. After a new delegation the first reward normally arrives after about 15 to 20 days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my ADA locked while staking?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Delegated ADA stays in your wallet and can be spent at any time. Registering a stake key takes a 2 ADA deposit, refunded when you deregister. Withdrawing rewards also requires that your stake key has delegated its voting power, either to a DRep or to one of the predefined voting options."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator send my data anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All calculations run in your browser. The page makes no network requests with your input and loads no third-party resources."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">ROSÅSEN AS</a>
+    <nav aria-label="On this page">
+      <a href="#fee">TX fee</a>
+      <a href="#min-utxo">Min-UTxO</a>
+      <a href="#staking">Staking</a>
+      <a href="#kit">Merchant Kit</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content" class="wrap">
+  <p class="back"><a href="index.html">← Back to all tools</a></p>
+  <section class="hero">
+    <p class="kicker">Cardano · Free tool</p>
+    <h1>Cardano TX fee, min-UTxO and staking rewards calculator</h1>
+    <p class="lead">Fee formula, minimum ADA per output and reward estimates. Everything is computed in your browser.</p>
+    <p class="note">Mainnet protocol parameters verified on <time datetime="2026-12-25">25 Dec 2026</time> (epoch 675, protocol 11.0, via the Koios API). Parameters can change through on-chain governance.</p>
+  </section>
+
+  <section id="fee" class="tool" aria-labelledby="h-fee">
+    <h2 id="h-fee">Cardano transaction fee calculator</h2>
+    <p>fee = a × size + b, with a = 44 lovelace per byte and b = 155,381 lovelace. Plutus execution units are added on top. 1 ADA = 1,000,000 lovelace.</p>
+    <form id="fee-form" novalidate>
+      <p class="note">Presets use typical example sizes, not fixed values.</p>
+      <div role="group" aria-label="Transaction presets">
+        <button type="button" class="btn secondary" data-fee="simple">Simple transfer ~300 B</button>
+        <button type="button" class="btn secondary" data-fee="multi">Multi-output / token ~550 B</button>
+        <button type="button" class="btn secondary" data-fee="metadata">CIP-20 metadata ~650 B</button>
+        <button type="button" class="btn secondary" data-fee="plutus">Plutus tx ~2,500 B</button>
+      </div>
+      <div><label for="tx-size">Transaction size (bytes, max 16,384)</label><input type="number" id="tx-size" value="300" min="0" max="16384" step="1" inputmode="numeric"></div>
+      <div class="row">
+        <div><label for="ex-mem">Plutus memory units (optional)</label><input type="number" id="ex-mem" value="0" min="0" max="16500000" step="1" inputmode="numeric"></div>
+        <div><label for="ex-steps">Plutus CPU steps (optional)</label><input type="number" id="ex-steps" value="0" min="0" max="10000000000" step="1" inputmode="numeric"></div>
+      </div>
+      <div><label for="ada-usd">Your ADA price in USD (optional, not fetched)</label><input type="number" id="ada-usd" value="" min="0" step="any" inputmode="decimal"></div>
+    </form>
+    <p id="fee-error" class="result error" role="alert" hidden></p>
+    <div id="fee-result" class="result" aria-live="polite">
+      <p class="big"><span id="fee-ada"></span></p>
+      <dl>
+        <dt>Fee in lovelace</dt><dd id="fee-lovelace"></dd>
+        <dt>Size fee (a × size)</dt><dd id="fee-step-size"></dd>
+        <dt>Constant (b)</dt><dd id="fee-step-const"></dd>
+        <dt>Script execution fee</dt><dd id="fee-step-script"></dd>
+        <dt>Total (lovelace)</dt><dd id="fee-step-total"></dd>
+        <dt>USD</dt><dd id="fee-usd"></dd>
+      </dl>
+      <p class="note">Not included: the reference script fee (charged per byte of referenced scripts) and any deposits. Confirm the final fee with your transaction builder.</p>
+    </div>
+  </section>
+
+  <section id="min-utxo" class="tool" aria-labelledby="h-utxo">
+    <h2 id="h-utxo">Cardano min-UTxO calculator (ADA and native tokens)</h2>
+    <p>minUTxO = (160 + output size in bytes) × 4,310 lovelace (Babbage/Conway <code>coinsPerUTxOByte</code>).</p>
+    <form id="utxo-form" novalidate>
+      <div role="group" aria-label="Output presets">
+        <button type="button" class="btn secondary" data-utxo="ada">Pure ADA</button>
+        <button type="button" class="btn secondary" data-utxo="nft">1 NFT</button>
+        <button type="button" class="btn secondary" data-utxo="bundle">5-token bundle</button>
+      </div>
+      <div class="row">
+        <div><label for="address">Address type</label><select id="address"><option value="base">Base (57 bytes)</option><option value="enterprise">Enterprise (29 bytes)</option></select></div>
+        <div><label for="policies">Distinct policy IDs</label><input type="number" id="policies" value="0" min="0" max="100" step="1" inputmode="numeric"></div>
+        <div><label for="assets">Distinct native tokens</label><input type="number" id="assets" value="0" min="0" max="500" step="1" inputmode="numeric"></div>
+        <div><label for="name-len">Average asset name (0–32 bytes)</label><input type="number" id="name-len" value="0" min="0" max="32" step="1" inputmode="numeric"></div>
+        <div><label for="qty">Quantity per token</label><select id="qty"><option value="1">1–23 (NFT)</option><option value="2">24–255</option><option value="3">256–65,535</option><option value="5">65,536 to 4.29 billion</option><option value="9">Above 4.29 billion</option></select></div>
+        <div><label for="datum">Datum</label><select id="datum"><option value="none">None</option><option value="hash">Datum hash (32 bytes)</option><option value="inline">Inline datum</option></select></div>
+      </div>
+      <div><label for="datum-len">Inline datum length (CBOR bytes)</label><input type="number" id="datum-len" value="64" min="1" max="16000" step="1" inputmode="numeric"></div>
+    </form>
+    <p id="utxo-error" class="result error" role="alert" hidden></p>
+    <div id="utxo-result" class="result" aria-live="polite">
+      <p class="big"><span id="utxo-ada"></span></p>
+      <dl>
+        <dt>Minimum in lovelace</dt><dd id="utxo-lovelace"></dd>
+        <dt>Estimated output size</dt><dd id="utxo-size"></dd>
+        <dt>Formula</dt><dd id="utxo-formula"></dd>
+      </dl>
+      <p id="utxo-warn" class="note" hidden><strong>The token bundle is larger than the 5,000-byte value limit. Split it over several outputs.</strong></p>
+      <p class="note">This is an estimate. The real CBOR size can differ by a few bytes because of length prefixes, value sizes and output encoding (map encoding, reference scripts). The calculation assumes a 5-byte lovelace amount and tokens spread evenly over the policies.</p>
+    </div>
+  </section>
+
+  <section id="staking" class="tool" aria-labelledby="h-stake">
+    <h2 id="h-stake">Cardano staking rewards calculator</h2>
+    <p>Estimate rewards per epoch (5 days, 73 epochs per year). The yield is your assumption, not a quoted or guaranteed rate.</p>
+    <form id="stake-form" novalidate>
+      <div class="row">
+        <div><label for="stake">Staked ADA</label><input type="number" id="stake" value="10000" min="0" step="any" inputmode="decimal"></div>
+        <div><label for="yield">Estimated gross annual yield (%)</label><input type="number" id="yield" value="2.1" min="0" max="20" step="0.1" inputmode="decimal"></div>
+        <div><label for="margin">Stake pool margin (%)</label><input type="number" id="margin" value="1.0" min="0" max="100" step="0.1" inputmode="decimal"></div>
+        <div><label for="compound">Compounding</label><select id="compound"><option value="yes">Yes</option><option value="no">No</option></select></div>
+      </div>
+    </form>
+    <p class="note">Gross yield here means after the pool's fixed fee and before its margin. Mainnet returns have typically been around 2–3 % a year and vary with pool performance, saturation and the declining reserve. Total rewards divided by active stake in epochs 665 and 673 corresponds to about 2.1 % a year (Koios, checked 25 Dec 2026).</p>
+    <p id="stake-error" class="result error" role="alert" hidden></p>
+    <div id="stake-result" class="result" aria-live="polite">
+      <p class="big" id="stake-year"></p>
+      <div class="tablewrap">
+        <table>
+          <caption>Estimated rewards after pool margin</caption>
+          <thead><tr><th scope="col">Period</th><th scope="col">Simple</th><th scope="col">Compound</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Per epoch (5 days)</th><td id="s-epoch"></td><td id="c-epoch"></td></tr>
+            <tr><th scope="row">Per month (6 epochs, ~30 days)</th><td id="s-month"></td><td id="c-month"></td></tr>
+            <tr><th scope="row">Per year (73 epochs)</th><td id="s-year"></td><td id="c-year"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="stake-rate"></p>
+      <p class="note">Cardano adds rewards to your stake automatically, so they compound unless you withdraw and spend them. Registering a stake key takes a refundable 2 ADA deposit. The first reward normally arrives about 15–20 days after delegating.</p>
+    </div>
+  </section>
+
+  <section id="kit" class="tool" aria-labelledby="h-kit">
+    <h2 id="h-kit">Accepting ADA payments?</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>ADA Pay Merchant Kit v1</h3>
+        <p><strong>$19 one-time.</strong> A Cardano <strong>Preprod (testnet)</strong> merchant starter kit, MIT license: <code>&lt;ada-pay-widget&gt;</code> checkout element, HMAC-SHA256 webhook verifier, SQLite invoice state, SHA-256 receipt UI and an offline E2E test suite.</p>
+        <p>Mainnet is not included and is blocked in code. Widget labels are in Norwegian. No real wallet has been tested.</p>
+        <div><a class="btn" id="cta-kit" href="https://buy.stripe.com/cNi6oGb7E0Ql4u9elq77O09" target="_blank" rel="noopener noreferrer">Buy the Preprod kit ($19)</a></div>
+        <p><a href="https://rosaasen.github.io/ada-pay-widget/">Try the open-source widget demo</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="tool" aria-labelledby="h-faq">
+    <h2 id="h-faq">FAQ</h2>
+    <h3>How is a Cardano transaction fee calculated?</h3>
+    <p>The base fee is a × size + b, where size is the serialized transaction in bytes, a is 44 lovelace per byte and b is 155,381 lovelace (mainnet, verified 25 Dec 2026). Plutus scripts add memory units × 0.0577 plus CPU steps × 0.0000721 lovelace, rounded up. Reference scripts carry an additional byte-based fee.</p>
+    <h3>What is min-UTxO (minimum ADA)?</h3>
+    <p>Every transaction output must hold at least (160 + serialized output size in bytes) × 4,310 lovelace. Native tokens, asset names, policy IDs and datums make the output larger, so it needs more ADA. The ADA stays in the output and can be moved when the output is spent.</p>
+    <h3>When are Cardano staking rewards paid?</h3>
+    <p>Rewards are paid once per epoch, every 5 days. After a new delegation the first reward normally arrives after about 15 to 20 days.</p>
+    <h3>Is my ADA locked while staking?</h3>
+    <p>No. Delegated ADA stays in your wallet and can be spent at any time. Registering a stake key takes a 2 ADA deposit, refunded when you deregister. Withdrawing rewards also requires that your stake key has delegated its voting power, either to a DRep or to one of the predefined voting options.</p>
+    <h3>Does this calculator send my data anywhere?</h3>
+    <p>No. All calculations run in your browser. The page makes no network requests with your input and loads no third-party resources.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</p>
+    <p>Independent tool, not affiliated with the Cardano Foundation. Estimates only, not financial advice.</p>
+    <p><a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></p>
+  </div>
+</footer>
+<script>
+/* calc:start */
+var Calc = (function () {
+  "use strict";
+  var P = { minFeeA: 44, minFeeB: 155381, coinsPerByte: 4310, maxTxSize: 16384, maxValSize: 5000,
+    priceMemE7: 577000, priceStepE7: 721, maxMem: 16500000, maxSteps: 10000000000, epochsPerYear: 73 };
+
+  function int(v, name, max) {
+    if (!Number.isInteger(v) || v < 0 || v > max) throw new Error(name + " must be a whole number from 0 to " + max.toLocaleString("en-US") + ".");
+    return v;
+  }
+  function range(v, name, min, max) {
+    if (!Number.isFinite(v) || v < min || v > max) throw new Error(name + " must be from " + min + " to " + max.toLocaleString("en-US") + ".");
+    return v;
+  }
+  function fee(size, mem, steps) {
+    int(size, "Transaction size", P.maxTxSize);
+    int(mem || 0, "Memory units", P.maxMem);
+    int(steps || 0, "CPU steps", P.maxSteps);
+    var sizeFee = P.minFeeA * size;
+    var scriptFee = Math.ceil(((mem || 0) * P.priceMemE7 + (steps || 0) * P.priceStepE7) / 1e7);
+    return { sizeFee: sizeFee, constant: P.minFeeB, scriptFee: scriptFee, total: sizeFee + P.minFeeB + scriptFee };
+  }
+
+  /* CBOR header length for an unsigned value or a length prefix */
+  function head(n) { return n < 24 ? 1 : n < 256 ? 2 : n < 65536 ? 3 : n < 4294967296 ? 5 : 9; }
+
+  function minUtxo(o) {
+    var addr = o.address === "enterprise" ? 29 : 57;
+    int(o.policies, "Policy IDs", 100);
+    int(o.assets, "Native tokens", 500);
+    int(o.nameLen, "Asset name length", 32);
+    if (o.policies === 0 && o.assets > 0) throw new Error("Tokens need at least one policy ID.");
+    if (o.assets < o.policies) throw new Error("Each policy ID needs at least one token.");
+    var coin = 5; /* lovelace from 65,536 to 4,294,967,295 */
+    var value = coin;
+    if (o.policies > 0) {
+      value = 1 + coin + head(o.policies);
+      var base = Math.floor(o.assets / o.policies), extra = o.assets % o.policies;
+      for (var i = 0; i < o.policies; i++) value += 30 + head(base + (i < extra ? 1 : 0));
+      value += o.assets * (head(o.nameLen) + o.nameLen + (o.qtyBytes || 1));
+    }
+    var addrField = head(addr) + addr;
+    var size;
+    if (o.datum === "inline") {
+      var d = int(o.datumLen, "Inline datum length", 16000);
+      if (d < 1) throw new Error("Inline datum length must be at least 1 byte.");
+      /* map output {0: address, 1: value, 2: [1, #6.24(bytes)]} */
+      size = 1 + (1 + addrField) + (1 + value) + (1 + 1 + 1 + 2 + head(d) + d);
+    } else {
+      /* array output [address, value, ?datum_hash] */
+      size = 1 + addrField + value + (o.datum === "hash" ? 34 : 0);
+    }
+    return { size: size, valueSize: value, lovelace: (160 + size) * P.coinsPerByte };
+  }
+
+  function staking(o) {
+    range(o.stake, "Staked ADA", 0, 45000000000);
+    range(o.yieldPct, "Gross annual yield %", 0, 20);
+    range(o.marginPct, "Pool margin %", 0, 100);
+    var n = P.epochsPerYear;
+    var rate = o.yieldPct / 100 * (1 - o.marginPct / 100) / n;
+    var grow = function (k) { return o.stake * (Math.pow(1 + rate, k) - 1); };
+    return {
+      netApr: rate * n, netApy: Math.pow(1 + rate, n) - 1,
+      simple: { epoch: o.stake * rate, month: o.stake * rate * 6, year: o.stake * rate * n },
+      compound: { epoch: o.stake * rate, month: grow(6), year: grow(n) }
+    };
+  }
+  return { params: P, fee: fee, minUtxo: minUtxo, staking: staking };
+})();
+/* calc:end */
+
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var n = function (id) { var v = $(id).value.trim(); return v === "" ? NaN : Number(v); };
+  var int = function (v) { return v.toLocaleString("en-US"); };
+  var ada = function (lovelace) { return (lovelace / 1e6).toLocaleString("en-US", { minimumFractionDigits: 6, maximumFractionDigits: 6 }) + " ADA"; };
+  var amt = function (v) { return v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + " ADA"; };
+  var pct = function (v) { return (v * 100).toFixed(3) + " %"; };
+  var set = function (id, text) { $(id).textContent = text; };
+
+  function run(prefix, fn) {
+    var box = $(prefix + "-result"), err = $(prefix + "-error");
+    try { fn(); err.hidden = true; box.hidden = false; }
+    catch (e) { err.textContent = e.message; err.hidden = false; box.hidden = true; }
+  }
+
+  function fee() {
+    run("fee", function () {
+      var size = n("tx-size"), mem = n("ex-mem"), steps = n("ex-steps");
+      var r = Calc.fee(size, mem, steps);
+      set("fee-lovelace", int(r.total) + " lovelace");
+      set("fee-ada", ada(r.total));
+      set("fee-step-size", "44 × " + int(size) + " = " + int(r.sizeFee));
+      set("fee-step-const", int(r.constant));
+      set("fee-step-script", "⌈" + int(mem) + " × 0.0577 + " + int(steps) + " × 0.0000721⌉ = " + int(r.scriptFee));
+      set("fee-step-total", int(r.sizeFee) + " + " + int(r.constant) + " + " + int(r.scriptFee) + " = " + int(r.total));
+      var price = n("ada-usd");
+      set("fee-usd", price > 0 && Number.isFinite(price) ? "$" + (r.total / 1e6 * price).toFixed(6) + " at your price of $" + price + " per ADA" : "Enter an ADA price to convert");
+    });
+  }
+
+  function utxo() {
+    $("datum-len").disabled = $("datum").value !== "inline";
+    run("utxo", function () {
+      var r = Calc.minUtxo({ address: $("address").value, policies: n("policies"), assets: n("assets"), nameLen: n("name-len"),
+        qtyBytes: Number($("qty").value), datum: $("datum").value, datumLen: n("datum-len") });
+      set("utxo-lovelace", int(r.lovelace) + " lovelace");
+      set("utxo-ada", ada(r.lovelace));
+      set("utxo-size", int(r.size) + " bytes");
+      set("utxo-formula", "(160 + " + int(r.size) + ") × 4,310 = " + int(r.lovelace));
+      $("utxo-warn").hidden = r.valueSize <= Calc.params.maxValSize;
+    });
+  }
+
+  function staking() {
+    run("stake", function () {
+      var r = Calc.staking({ stake: n("stake"), yieldPct: n("yield"), marginPct: n("margin") });
+      var comp = $("compound").value === "yes", pick = comp ? r.compound : r.simple;
+      set("stake-year", amt(pick.year) + " per year");
+      ["epoch", "month", "year"].forEach(function (k) {
+        set("s-" + k, amt(r.simple[k]));
+        set("c-" + k, amt(r.compound[k]));
+      });
+      set("stake-rate", comp ? "Effective net APY: " + pct(r.netApy) : "Net annual rate without compounding: " + pct(r.netApr));
+    });
+  }
+
+  function bind(formId, fn) {
+    var f = $(formId);
+    f.addEventListener("input", fn);
+    f.addEventListener("change", fn);
+    f.addEventListener("submit", function (e) { e.preventDefault(); });
+    fn();
+  }
+  function presets(attr, map, fn) {
+    document.querySelectorAll("button[data-" + attr + "]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = map[b.getAttribute("data-" + attr)];
+        Object.keys(v).forEach(function (id) { $(id).value = v[id]; });
+        fn();
+      });
+    });
+  }
+  var tx = function (size, mem, steps) { return { "tx-size": size, "ex-mem": mem, "ex-steps": steps }; };
+  presets("fee", { simple: tx(300, 0, 0), multi: tx(550, 0, 0), metadata: tx(650, 0, 0), plutus: tx(2500, 1000000, 400000000) }, fee);
+  var out = function (p, a, len) { return { address: "base", policies: p, assets: a, "name-len": len, qty: "1", datum: "none" }; };
+  presets("utxo", { ada: out(0, 0, 0), nft: out(1, 1, 10), bundle: out(2, 5, 8) }, utxo);
+  bind("fee-form", fee);
+  bind("utxo-form", utxo);
+  bind("stake-form", staking);
+})();
+</script>
+</body>
+</html>
