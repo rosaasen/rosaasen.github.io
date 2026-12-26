@@ -326,7 +326,7 @@
       pending = false;
       if (!panel.hidden) return;
       var r = open.getBoundingClientRect(), hit = false;
-      var els = document.querySelectorAll('a[href*="buy.stripe.com"], a.btn, button:not(.rb-hb-send):not(.rb-hb-q):not(.rb-hb-x), input:not(.rb-hb-in), select, textarea, summary, label, footer a, .rel-kort');
+      var els = document.querySelectorAll('a[href*="buy.stripe.com"], a.btn, button:not(.rb-hb-send):not(.rb-hb-q):not(.rb-hb-x):not(.rb-hb-open), input:not(.rb-hb-in), select, textarea, summary, label, footer a, .rel-kort');
       for (var i = 0; i < els.length && !hit; i++) {
         var b = els[i].getBoundingClientRect();
         hit = b.width > 0 && b.right > r.left && b.left < r.right && b.bottom > r.top && b.top < r.bottom;
