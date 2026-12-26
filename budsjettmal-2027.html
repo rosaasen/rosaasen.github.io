@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budsjettmal 2027: gratis privatbudsjett og Excel-mal | ROSÅSEN AS</title>
+<meta name="description" content="Lag privatbudsjettet for 2027: se overskudd per måned og år, buffer og 50/30/20-sjekk gratis. Excel-budsjettmal med 12 måneder for 299 kr.">
+<link rel="canonical" href="https://rosaasen.github.io/budsjettmal-2027.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Budsjettmal 2027: gratis privatbudsjett og Excel-mal">
+<meta property="og:description" content="Lag privatbudsjettet for 2027: se overskudd per måned og år, buffer og 50/30/20-sjekk gratis. Excel-budsjettmal med 12 måneder for 299 kr.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/budsjettmal-2027.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Budsjettmal 2027: gratis privatbudsjett og Excel-mal">
+<meta name="twitter:description" content="Lag privatbudsjettet for 2027: se overskudd per måned og år, buffer og 50/30/20-sjekk gratis. Excel-budsjettmal med 12 måneder for 299 kr.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* FM-214: bare denne siden. Kompakt topp med gratis kalkulator og 299 kr-pakken. */
+.fm214-topp { margin: 0; padding: .8rem 0 0; }
+.fm214-boks { background: var(--surface); border: 2px solid #b5651d; border-radius: var(--radius); padding: .7rem .9rem .75rem; max-width: 44rem; }
+.fm214-boks p { margin: 0 0 .3rem; }
+.fm214-gratis { font-size: .98rem; }
+.fm214-gratis a { font-weight: 700; }
+.fm214-navn { font-weight: 700; font-size: 1.05rem; padding-top: .45rem; border-top: 1px solid var(--line); margin-top: .45rem !important; }
+.fm214-pris { white-space: nowrap; }
+.fm214-liten { color: var(--muted); font-size: .93rem; }
+.fm214-boks .btn { margin-top: .45rem; width: 100%; text-align: center; }
+.fm214-trygg { color: var(--muted); font-size: .86rem; margin: .4rem 0 0 !important; }
+.fm214-sammenlign { margin-top: 1.4rem; max-width: 44rem; }
+.fm214-sammenlign h2 { font-size: 1.3rem; }
+.fm214-sammenlign code, .kjop-pakke code { overflow-wrap: anywhere; word-break: break-word; }
+.fm214-sammenlign dl { display: block; }
+.fm214-rad { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: var(--radius); padding: .65rem .85rem; margin: 0 0 .55rem; }
+.fm214-rad.fm214-betalt { border-left-color: #b5651d; }
+.fm214-rad dt { color: var(--ink); font-weight: 700; margin: 0 0 .15rem; }
+.fm214-rad dd { margin: 0 0 .3rem; font-weight: 400; }
+.fm214-rad dd:last-child { margin-bottom: 0; }
+.fm214-rad ul { margin: .2rem 0 .3rem; padding-left: 1.15rem; }
+.fm214-rad li { margin: .12rem 0; }
+#form-budsjett { scroll-margin-top: .75rem; }
+#form-budsjett fieldset { min-width: 0; }
+#form-budsjett legend { padding: 0; }
+#form-budsjett .row > div { min-width: 0; }
+#ut-budsjett .fm214-status { font-weight: 600; }
+#ut-budsjett .fm214-minus { color: var(--error); }
+#ut-budsjett table { font-size: .95rem; }
+#ut-budsjett td { white-space: nowrap; }
+.fm214-cta-dyn { margin-top: 1rem; }
+@media (max-width: 40rem) {
+  .top .bar { padding: .5rem 0 .45rem; gap: .3rem; }
+  .top .bar { flex-direction: column; align-items: flex-start; }
+  .top nav { gap: .1rem .85rem; }
+  .top nav a { font-size: .88rem; }
+  .back { margin-top: .5rem; font-size: .9rem; }
+  .back + .hero { padding-top: .35rem; padding-bottom: .6rem; }
+  .hero .kicker { display: none; }
+  .hero h1 { font-size: 1.7rem; margin-bottom: .3rem; }
+  .hero .lead { font-size: .98rem; line-height: 1.45; }
+  .fm214-topp { padding-top: .65rem; }
+  .tool { padding-top: 1.1rem; }
+  .tool > h2 { margin-bottom: .4rem; }
+  form { margin-top: .9rem; }
+  #form-budsjett .row { grid-template-columns: 1fr; gap: 0; }
+  #ut-budsjett td { white-space: normal; }
+  #ut-budsjett table { table-layout: auto; font-size: .84rem; }
+  #ut-budsjett th, #ut-budsjett td { overflow-wrap: normal; word-break: normal; padding: .35rem .3rem; }
+  #ut-budsjett td { white-space: nowrap; }
+  #ut-budsjett tbody th { overflow-wrap: normal; word-break: normal; hyphens: none; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Budsjettmal 2027 og privatbudsjett-kalkulator",
+  "url": "https://rosaasen.github.io/budsjettmal-2027.html",
+  "description": "Gratis privatbudsjett-kalkulator for 2027: legg inn inntekt etter skatt, faste og variable utgifter og sparing, og se månedlig overskudd eller underskudd, årsoverskudd, anbefalt buffer og 50/30/20-sjekk.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Alle",
+  "inLanguage": "nb-NO",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Er budsjettkalkulatoren gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Den regner i nettleseren din, uten innlogging."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hva viser kalkulatoren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Månedlig overskudd eller underskudd, årsoverskudd, anbefalt buffer og en 50/30/20-sjekk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hva er 50/30/20-regelen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En tommelfingerregel: om lag 50 % av inntekten etter skatt til nødvendige utgifter, 30 % til ønsker og 20 % til sparing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Får jeg budsjettmalen i Excel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, i pakken Privatøkonomi og Boliglån 2027 (299 kr, engangsbetaling), med kontantstrøm januar–desember 2027. Du betaler i Stripe Checkout. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="skattekort-2027.html">Skattekort</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="budsjettmal-2027.html" aria-current="page">Budsjettmal</a>
+      <a href="lonnskalkulator-2027.html">Lønn</a>
+      <a href="faktura.html">Faktura</a>
+      <a href="/#apper">Apper</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <p class="back"><a href="/">← Tilbake til alle verktøy</a></p>
+  <section class="hero">
+    <p class="kicker">Privatbudsjett 2027</p>
+    <h1>Budsjettmal 2027</h1>
+    <p class="lead">Gratis privatbudsjett-kalkulator: se hva som er igjen hver måned etter faste og variable utgifter og sparing. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="fm214-topp" aria-label="Gratis kalkulator og Excel-pakken">
+    <div class="fm214-boks">
+      <p class="fm214-gratis"><a href="#form-budsjett">Gratis her: privatbudsjett-kalkulator 2027 ↓</a><br>Månedlig overskudd, årsoverskudd, buffer og 50/30/20-sjekk, rett i nettleseren.</p>
+      <p class="fm214-navn">Privatøkonomi og Boliglån 2027 · <span class="fm214-pris">299 kr</span></p>
+      <p class="fm214-liten">Excel-budsjettmal: husholdningsbudsjett måned for måned, januar–desember 2027, boliglån mot sparing, strøm og bil og foreldrepermisjon. Engangsbetaling.</p>
+      <a class="btn" id="cta-budsjett-topp" href="https://buy.stripe.com/dRm9AS3Fc2Yt7Gldhm77O00" target="_blank" rel="noopener">Kjøp Excel-pakken (299 kr)</a>
+      <p class="fm214-trygg">ROSÅSEN AS, org.nr. 938 915 741 · Nedlastingslenke på Stripes bekreftelsesside · <a href="kjopsvilkar.html">Kjøpsvilkår</a></p>
+    </div>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Privatbudsjett-kalkulator 2027</h2>
+    <p>Legg inn månedlige beløp. Tomme felt regnes som 0 kr. Tallene lagres ikke og sendes ikke noe sted.</p>
+    <form id="form-budsjett" novalidate>
+      <fieldset>
+        <legend>Inntekter per måned etter skatt</legend>
+        <div class="row">
+          <div><label for="lonn1">Lønn 1 (kr)</label><input type="text" inputmode="decimal" id="lonn1" name="lonn1" value="32000"></div>
+          <div><label for="lonn2">Lønn 2 / annen inntekt (kr)</label><input type="text" inputmode="decimal" id="lonn2" name="lonn2" value="26000"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Faste utgifter per måned</legend>
+        <div class="row">
+          <div><label for="bolig">Boliglån / husleie (kr)</label><input type="text" inputmode="decimal" id="bolig" name="bolig" value="16000"></div>
+          <div><label for="strom">Strøm og nettleie (kr)</label><input type="text" inputmode="decimal" id="strom" name="strom" value="2500"></div>
+        </div>
+        <div class="row">
+          <div><label for="bil">Forsikring, bil og transport (kr)</label><input type="text" inputmode="decimal" id="bil" name="bil" value="4500"></div>
+          <div><label for="barn">Barnehage, SFO og abonnementer (kr)</label><input type="text" inputmode="decimal" id="barn" name="barn" value="4000"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Variable utgifter og sparing per måned</legend>
+        <div class="row">
+          <div><label for="mat">Mat og dagligvarer (kr)</label><input type="text" inputmode="decimal" id="mat" name="mat" value="9000"></div>
+          <div><label for="fritid">Fritid, klær og diverse (kr)</label><input type="text" inputmode="decimal" id="fritid" name="fritid" value="5000"></div>
+        </div>
+        <label for="sparing">Månedlig sparing / buffer (kr)</label>
+        <input type="text" inputmode="decimal" id="sparing" name="sparing" value="5000">
+      </fieldset>
+      <button type="submit">Beregn budsjett</button>
+    </form>
+
+    <div id="ut-budsjett" class="result" role="status" aria-live="polite" hidden></div>
+
+    <section class="cta-blokk result kjop-pakke fm214-cta-dyn" id="kjop-privat" aria-labelledby="h-kjop-privat">
+      <p class="kjop-dyn" id="kjop-dyn-budsjett">Fyll ut budsjettet over. Da viser denne linjen dine egne tall, og hva Excel-pakken kan regne videre på.</p>
+      <h2 id="h-kjop-privat">Privatøkonomi og Boliglån 2027</h2>
+      <p class="kjop-pris"><strong>299 kr</strong> · engangsbetaling, ingen abonnement</p>
+      <p class="cta-row kjop-hurtig"><a class="btn" href="https://buy.stripe.com/dRm9AS3Fc2Yt7Gldhm77O00" target="_blank" rel="noopener">Kjøp nå (299 kr)</a></p>
+      <h3>Dette får du i pakken</h3>
+      <p>ZIP-filen <code>Privatokonomi_og_Boliglan_2027_ROSASEN.zip</code> med tre filer:</p>
+      <ul class="kjop-filer">
+        <li><code>Privatokonomi_og_Boliglan_2027_ROSASEN.xlsx</code> – arbeidsbok med seks faner:
+          <ul>
+            <li><code>Dashboard</code> – seks nøkkeltallskort og tre grafer</li>
+            <li><code>Forutsetninger</code> – husstandens inntekt og norske satser for 2026/2027 med kilder</li>
+            <li><code>Boliglan_vs_Sparing</code> – nedbetalingsplan for inntil 40 år; sammenligner ekstra avdrag med aksjefond og sparekonto ved likt netto innskudd etter 22 % rentefradrag</li>
+            <li><code>Foreldrepermisjon</code> – 80 % mot 100 % dekningsgrad</li>
+            <li><code>Kontantstrom_2027</code> – husholdningsbudsjett måned for måned, januar–desember 2027</li>
+            <li><code>Strom_og_Bil</code> – Norgespris mot spotpris med strømstøtte, og elbil mot fossilbil</li>
+          </ul>
+        </li>
+        <li><code>Bruksanvisning_Privatokonomi_og_Boliglan_2027.pdf</code> – bruksanvisning på 2 sider</li>
+        <li><code>README.md</code> – kort bruksanvisning</li>
+      </ul>
+      <p class="note">Standard .xlsx uten makroer. Testet i LibreOffice Calc. Tallene dine ligger i filen på din egen maskin.</p>
+      <p class="cta-row">
+        <a class="btn" id="cta-privat" href="https://buy.stripe.com/dRm9AS3Fc2Yt7Gldhm77O00" target="_blank" rel="noopener">Kjøp Privatøkonomi og Boliglån 2027 (299 kr)</a>
+      </p>
+      <ul class="kjop-trygg">
+        <li>Selger: ROSÅSEN AS, org.nr. 938 915 741, Vennesla</li>
+        <li>Betaling hos Stripe. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen.</li>
+        <li>Norsk support på e-post: <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a></li>
+        <li><a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></li>
+      </ul>
+    </section>
+
+    <section class="fm214-sammenlign" aria-labelledby="h-sammenlign">
+      <h2 id="h-sammenlign">Gratis kalkulator eller Excel-pakken?</h2>
+      <dl>
+        <div class="fm214-rad">
+          <dt>Gratis kalkulator her</dt>
+          <dd>Gir et raskt månedsbilde: total inntekt, faste og variable utgifter, sparing, månedlig overskudd eller underskudd, årsoverskudd, anbefalt 3-måneders buffer og en 50/30/20-sjekk. Én gjennomsnittsmåned, og tallene lagres ikke.</dd>
+        </div>
+        <div class="fm214-rad fm214-betalt">
+          <dt>Excel-pakken – 299 kr, engangsbetaling</dt>
+          <dd>Alle seks fanene i <code>Privatokonomi_og_Boliglan_2027_ROSASEN.xlsx</code> + bruksanvisning på 2 sider (PDF) og <code>README.md</code>:</dd>
+          <dd><ul>
+            <li><code>Kontantstrom_2027</code> – husholdningsbudsjett januar–desember 2027, der hver måned kan ha egne beløp (for eksempel ferie, jul og sesongvariert strøm), med årssum, snitt per måned, % av inntekt, akkumulert buffer og sparerate</li>
+            <li><code>Boliglan_vs_Sparing</code> – nedbetalingsplan for inntil 40 år; ekstra avdrag mot aksjefond og sparekonto etter 22 % rentefradrag</li>
+            <li><code>Strom_og_Bil</code> – Norgespris mot spotpris med strømstøtte, og elbil mot fossilbil</li>
+            <li><code>Foreldrepermisjon</code> – 80 % mot 100 % dekningsgrad</li>
+            <li><code>Forutsetninger</code> – husstandens inntekt og norske satser for 2026/2027 med kilder</li>
+            <li><code>Dashboard</code> – seks nøkkeltallskort og tre grafer</li>
+          </ul></dd>
+          <dd>Standard .xlsx uten makroer, testet i LibreOffice Calc. Du fyller bare ut de lyseblå cellene, og filen ligger lokalt hos deg.</dd>
+          <dd><a href="#kjop-privat">Se hele innholdet og kjøp (299 kr)</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <details class="sources">
+      <summary>Slik regner vi</summary>
+      <p class="note">Total inntekt er lønn 1 pluss lønn 2 / annen inntekt etter skatt. Månedlig overskudd eller underskudd er inntekt minus faste utgifter, variable utgifter og sparing. Årsoverskuddet er månedsbeløpet ganget med 12 og tar ikke hensyn til feriepenger, årsavgifter eller andre beløp som bare kommer enkelte måneder. Anbefalt buffer er 3 × månedlige utgifter (faste + variable), uten sparing. 50/30/20 er en tommelfingerregel, ikke et lovkrav: inntil 50 % av inntekten til faste utgifter, inntil 30 % til variable utgifter og minst 20 % til sparing. Her regnes sparing som det du setter av pluss et eventuelt overskudd. Tallene er veiledende.</p>
+    </details>
+  </section>
+
+  <section class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Spørsmål om budsjettmal 2027</h2>
+    <details><summary>Er budsjettkalkulatoren gratis?</summary><p>Ja. Den regner i nettleseren din, uten innlogging.</p></details>
+    <details><summary>Hva viser kalkulatoren?</summary><p>Månedlig overskudd eller underskudd, årsoverskudd, anbefalt buffer og en 50/30/20-sjekk.</p></details>
+    <details><summary>Hva er 50/30/20-regelen?</summary><p>En tommelfingerregel: om lag 50 % av inntekten etter skatt til nødvendige utgifter, 30 % til ønsker og 20 % til sparing.</p></details>
+    <details><summary>Får jeg budsjettmalen i Excel?</summary><p>Ja, i pakken Privatøkonomi og Boliglån 2027 (299 kr, engangsbetaling), med kontantstrøm januar–desember 2027. Du betaler i Stripe Checkout. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen.</p></details>
+  </section>
+  <section class="relatert" aria-labelledby="h-rel">
+    <h2 id="h-rel">Relaterte verktøy og apper</h2>
+    <div class="cards">
+      <a class="rel-kort" href="boliglan.html"><strong>Boliglån</strong><span>Terminbeløp og ekstra avdrag</span></a>
+      <a class="rel-kort" href="skattekort-2027.html"><strong>Skattekort 2027</strong><span>Skatt, trinnskatt og skattetrekk</span></a>
+      <a class="rel-kort" href="lonnskalkulator-2027.html"><strong>Lønnskalkulator 2027</strong><span>Brutto til netto</span></a>
+      <a class="rel-kort" href="feriepenger.html"><strong>Feriepenger</strong><span>Ferietrekk og juni-lønn</span></a>
+      <a class="rel-kort" href="https://norskprove-trener.apps.grok.bot" target="_blank" rel="noopener"><strong>Norskprøve-trener (app)</strong><span>Øv til Norskprøven A2–B2</span></a>
+      <a class="rel-kort" href="https://klagehjelpen.apps.grok.bot" target="_blank" rel="noopener"><strong>Klagehjelpen (app)</strong><span>Ferdig klagebrev med lovhenvisninger</span></a>
+      <a class="rel-kort" href="https://teoriproven-b.apps.grok.bot" target="_blank" rel="noopener"><strong>Teoriprøven klasse B (app)</strong><span>Øv til teoriprøven</span></a>
+    </div>
+  </section>
+  <nav class="toolnav" aria-label="Andre kalkulatorer">
+    <h2>Flere kalkulatorer</h2>
+    <ul>
+      <li><a href="/#reklamasjon">Reklamasjonsfrist</a></li>
+      <li><a href="/#fly">Flyforsinkelse og kansellering (EU 261/2004)</a></li>
+      <li><a href="/#selskapsform">ENK vs. AS</a></li>
+      <li><a href="boliglan.html">Boliglån og ekstra avdrag</a></li>
+      <li><a href="feriepenger.html">Feriepenger og juni-trekk</a></li>
+      <li><a href="oppsigelsestid.html">Oppsigelsestid og prøvetid</a></li>
+      <li><a href="mva-kalkulator.html">MVA, påslag og 50 000-kronersgrensen</a></li>
+      <li><a href="elbil-lading.html">Elbil-lading</a></li>
+      <li><a href="faktura.html">Fakturagenerator med KID</a></li>
+      <li><a href="skattekort-2027.html">Skattekort 2027 og 6G</a></li>
+      <li><a href="bilgodtgjorelse-2027.html">Bilgodtgjørelse og kjøregodtgjørelse 2027</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></div>
+</footer>
+<script>
+/* FM-214: privatbudsjett-kalkulator 2027. Ren inline JS, ingen nettverkskall, ingen lagring. */
+(function () {
+  "use strict";
+  var FIELDS = [
+    ["lonn1", "Lønn 1"], ["lonn2", "Lønn 2 / annen inntekt"],
+    ["bolig", "Boliglån / husleie"], ["strom", "Strøm og nettleie"],
+    ["bil", "Forsikring, bil og transport"], ["barn", "Barnehage, SFO og abonnementer"],
+    ["mat", "Mat og dagligvarer"], ["fritid", "Fritid, klær og diverse"],
+    ["sparing", "Månedlig sparing / buffer"]
+  ];
+  var krFmt = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 0 });
+  var pctFmt = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  function kr(n) { return krFmt.format(Math.round(n)).replace(/\u2212/, "−") + " kr"; }
+  function pct(part, total) { return total > 0 ? pctFmt.format(part / total * 100) + " %" : "–"; }
+  function parseNum(v) {
+    var s = String(v == null ? "" : v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    if (s === "") return 0;
+    if (!/^\+?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+    return Number(s);
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var form = document.getElementById("form-budsjett");
+  var out = document.getElementById("ut-budsjett");
+  var dyn = document.getElementById("kjop-dyn-budsjett");
+  if (!form || !out || !dyn) return;
+  var fallback = dyn.textContent;
+  var PAKKE = " I Excel-pakken kan du sette opp husholdningsbudsjettet måned for måned, januar–desember 2027, med egne beløp for hver måned, og sammenligne boliglån mot sparing, se strøm og bil og foreldrepermisjon. Alt ligger lokalt i Excel-filen hos deg.";
+
+  function read() {
+    var vals = {}, errors = [];
+    FIELDS.forEach(function (f) {
+      var el = document.getElementById(f[0]);
+      var n = parseNum(el ? el.value : "");
+      if (!isFinite(n) || n < 0) errors.push(f[1] + ": skriv inn et beløp på 0 kr eller mer.");
+      else if (n > 1e12) errors.push(f[1] + ": beløpet er for stort.");
+      vals[f[0]] = n;
+    });
+    return { vals: vals, errors: errors };
+  }
+
+  function calc(v) {
+    var inntekt = v.lonn1 + v.lonn2;
+    var faste = v.bolig + v.strom + v.bil + v.barn;
+    var variable = v.mat + v.fritid;
+    var sparing = v.sparing;
+    var utgifter = faste + variable;
+    var overskudd = inntekt - utgifter - sparing;
+    var tilSparing = sparing + Math.max(0, overskudd);
+    return {
+      inntekt: inntekt, faste: faste, variable: variable, sparing: sparing, utgifter: utgifter,
+      overskudd: overskudd, aar: overskudd * 12, buffer: utgifter * 3, tilSparing: tilSparing
+    };
+  }
+
+  function regel(navn, andel, grense, minst, inntekt) {
+    var ok;
+    if (inntekt <= 0) return "<tr><th scope=\"row\">" + navn + "</th><td>" + andel + "</td><td>" + grense + "</td><td>–</td></tr>";
+    ok = minst ? andel >= 20 - 1e-9 : andel <= grense + 1e-9;
+    return "<tr><th scope=\"row\">" + navn + "</th><td>" + pctFmt.format(andel) + " %</td><td>" + (minst ? "minst " : "inntil ") + grense + " %</td><td>" + (ok ? "Innenfor" : "Utenfor") + "</td></tr>";
+  }
+
+  function render() {
+    var r = read();
+    if (r.errors.length) {
+      out.hidden = false;
+      out.className = "result error";
+      out.innerHTML = "<p>" + r.errors.map(esc).join("</p><p>") + "</p>";
+      dyn.textContent = fallback;
+      return null;
+    }
+    var c = calc(r.vals);
+    var i = c.inntekt;
+    var status, cls = "";
+    if (c.overskudd > 0.5) status = "Overskudd: " + kr(c.overskudd) + " igjen per måned etter utgifter og sparing.";
+    else if (c.overskudd < -0.5) { status = "Underskudd: " + kr(-c.overskudd) + " per måned. Utgifter og sparing er høyere enn inntekten."; cls = " fm214-minus"; }
+    else status = "Balanse: inntekten går akkurat opp med utgifter og sparing.";
+    var pf = i > 0 ? c.faste / i * 100 : 0, pv = i > 0 ? c.variable / i * 100 : 0, ps = i > 0 ? c.tilSparing / i * 100 : 0;
+    var html = "<p class=\"big" + cls + "\" id=\"r-overskudd\">" + esc(status) + "</p>";
+    html += "<dl>";
+    html += "<dt>Total inntekt per måned</dt><dd id=\"r-inntekt\">" + kr(i) + "</dd>";
+    html += "<dt>Faste utgifter</dt><dd id=\"r-faste\">" + kr(c.faste) + " (" + pct(c.faste, i) + " av inntekt)</dd>";
+    html += "<dt>Variable utgifter</dt><dd id=\"r-variable\">" + kr(c.variable) + " (" + pct(c.variable, i) + " av inntekt)</dd>";
+    html += "<dt>Sparing / buffer</dt><dd id=\"r-sparing\">" + kr(c.sparing) + " (" + pct(c.sparing, i) + " av inntekt)</dd>";
+    html += "<dt>Månedlig " + (c.overskudd < -0.5 ? "underskudd" : "overskudd") + "</dt><dd id=\"r-mnd\">" + kr(c.overskudd) + "</dd>";
+    html += "<dt>" + (c.aar < -0.5 ? "Årsunderskudd" : "Årsoverskudd") + " (× 12)</dt><dd id=\"r-aar\">" + kr(c.aar) + "</dd>";
+    html += "<dt>Anbefalt 3-måneders buffer (3 × månedlige utgifter)</dt><dd id=\"r-buffer\">" + kr(c.buffer) + "</dd>";
+    html += "</dl>";
+    html += "<h3>50/30/20-sjekk</h3>";
+    html += "<div class=\"tablewrap\"><table><thead><tr><th scope=\"col\">Del</th><th scope=\"col\">Din andel</th><th scope=\"col\">Regel</th><th scope=\"col\">Sjekk</th></tr></thead><tbody id=\"r-503020\">";
+    html += regel("Faste utgifter", pf, 50, false, i);
+    html += regel("Variable utgifter", pv, 30, false, i);
+    html += regel("Sparing + overskudd", ps, 20, true, i);
+    html += "</tbody></table></div>";
+    html += "<p class=\"note\">50/30/20 er en tommelfingerregel, ikke et lovkrav." + (i <= 0 ? " Andeler vises når inntekten er over 0 kr." : "") + "</p>";
+    out.hidden = false;
+    out.className = "result";
+    out.innerHTML = html;
+    dyn.textContent = cta(c);
+    return c;
+  }
+
+  function cta(c) {
+    var s;
+    if (c.overskudd > 0.5) {
+      s = "Du har " + kr(c.overskudd) + " igjen per måned etter utgifter og sparing, som blir " + kr(c.aar) + " i årsoverskudd.";
+    } else if (c.overskudd < -0.5) {
+      s = "Budsjettet ditt går " + kr(-c.overskudd) + " i minus per måned, som blir " + kr(-c.aar) + " i året.";
+    } else {
+      s = "Budsjettet ditt går akkurat i balanse, med " + kr(c.sparing) + " i sparing per måned.";
+    }
+    if (c.utgifter > 0) s += " En buffer på tre måneders utgifter er " + kr(c.buffer) + ".";
+    return s + PAKKE;
+  }
+
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+  render();
+})();
+</script>
+<script src="hjelpebot.js" defer></script>
+</body>
+</html>

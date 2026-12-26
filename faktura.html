@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gratis fakturagenerator med KID (MOD10/MOD11) – lag PDF-faktura | ROSÅSEN AS</title>
-<meta name="description" content="Gratis norsk fakturagenerator: lag faktura med automatisk KID etter MOD10 eller MOD11, MVA 25, 15, 12 eller 0 %, forfallsdato og forhåndsvisning. Lagre som PDF med utskrift. Alt skjer i nettleseren.">
+<title>Gratis fakturamal 2027: lag faktura med KID som PDF | ROSÅSEN AS</title>
+<meta name="description" content="Fyll ut, få KID (MOD10/MOD11), MVA og forfallsdato regnet ut, og lagre fakturaen som PDF. Gratis, uten innlogging, ingenting lagres.">
 <link rel="canonical" href="https://rosaasen.github.io/faktura.html">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Gratis fakturagenerator med KID (MOD10/MOD11)">
-<meta property="og:description" content="Gratis norsk fakturagenerator: lag faktura med automatisk KID etter MOD10 eller MOD11, MVA 25, 15, 12 eller 0 %, forfallsdato og forhåndsvisning. Lagre som PDF med utskrift. Alt skjer i nettleseren.">
+<meta property="og:title" content="Gratis fakturamal 2027: lag faktura med KID som PDF">
+<meta property="og:description" content="Fyll ut, få KID (MOD10/MOD11), MVA og forfallsdato regnet ut, og lagre fakturaen som PDF. Gratis, uten innlogging, ingenting lagres.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rosaasen.github.io/faktura.html">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="ROSÅSEN AS">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Gratis fakturagenerator med KID (MOD10/MOD11)">
-<meta name="twitter:description" content="Gratis norsk fakturagenerator: lag faktura med automatisk KID etter MOD10 eller MOD11, MVA 25, 15, 12 eller 0 %, forfallsdato og forhåndsvisning. Lagre som PDF med utskrift. Alt skjer i nettleseren.">
+<meta name="twitter:title" content="Gratis fakturamal 2027: lag faktura med KID som PDF">
+<meta name="twitter:description" content="Fyll ut, få KID (MOD10/MOD11), MVA og forfallsdato regnet ut, og lagre fakturaen som PDF. Gratis, uten innlogging, ingenting lagres.">
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -92,6 +92,46 @@ fieldset { min-width: 0; min-inline-size: 0; }
   #faktura-skjema label.check { overflow-wrap: anywhere; }
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Er fakturageneratoren gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Alt skjer i nettleseren, og ingenting sendes eller lagres."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvordan lagrer jeg fakturaen som PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fyll ut skjemaet, velg «Skriv ut» og lagre som PDF i utskriftsvinduet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hva er KID med MOD10 og MOD11?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "KID er et kundeidentifikasjonsnummer for betalingen. Siste siffer er et kontrollsiffer regnet ut med MOD10 eller MOD11. KID må være avtalt med banken din."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hva må en faktura inneholde?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Etter bokføringsforskriften § 5-1-1 blant annet nummer og dato, partenes navn og adresse og selgers organisasjonsnummer (med MVA hvis registrert). Se «Krav til faktura og KID» på siden."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#innhold">Hopp til innhold</a>
@@ -100,13 +140,12 @@ fieldset { min-width: 0; min-inline-size: 0; }
     <a class="brand" href="/">ROSÅSEN AS</a>
     <nav aria-label="Kalkulatorer">
       <a href="/">Alle verktøy</a>
+      <a href="skattekort-2027.html">Skattekort</a>
       <a href="boliglan.html">Boliglån</a>
-      <a href="feriepenger.html">Feriepenger</a>
-      <a href="oppsigelsestid.html">Oppsigelsestid</a>
-      <a href="mva-kalkulator.html">MVA</a>
-      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="budsjettmal-2027.html">Budsjettmal</a>
+      <a href="lonnskalkulator-2027.html">Lønn</a>
       <a href="faktura.html" aria-current="page">Faktura</a>
-      <a href="skattekort-2027.html">Skattekort 2027</a>
+      <a href="/#apper">Apper</a>
     </nav>
   </div>
 </header>
@@ -224,6 +263,7 @@ fieldset { min-width: 0; min-inline-size: 0; }
   <section class="cta-blokk result kjop-pakke kjop-pakke-faktura" id="kjop-faktura-pakke" aria-labelledby="h-kjop-faktura-pakke">
     <h2 id="h-kjop-faktura-pakke">Faktura-, Purre- og Inkassopakke for små AS/ENK 2027</h2>
     <p class="kjop-pris"><strong>290 kr</strong> · engangsbetaling, ingen abonnement</p>
+      <p class="cta-row kjop-hurtig"><a class="btn" href="https://buy.stripe.com/28E9AScbIaqV9Otcdi77O08" target="_blank" rel="noopener">Kjøp nå (290 kr)</a></p>
     <h3>Dette får du i pakken</h3>
     <ul class="kjop-filer">
       <li>Excel-mal for faktura, med og uten MVA, med automatisk KID etter MOD10 eller MOD11 og forfallsdato.</li>
@@ -250,6 +290,25 @@ fieldset { min-width: 0; min-inline-size: 0; }
     </p>
   </section>
 
+  <section class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Spørsmål om faktura og KID</h2>
+    <details><summary>Er fakturageneratoren gratis?</summary><p>Ja. Alt skjer i nettleseren, og ingenting sendes eller lagres.</p></details>
+    <details><summary>Hvordan lagrer jeg fakturaen som PDF?</summary><p>Fyll ut skjemaet, velg «Skriv ut» og lagre som PDF i utskriftsvinduet.</p></details>
+    <details><summary>Hva er KID med MOD10 og MOD11?</summary><p>KID er et kundeidentifikasjonsnummer for betalingen. Siste siffer er et kontrollsiffer regnet ut med MOD10 eller MOD11. KID må være avtalt med banken din.</p></details>
+    <details><summary>Hva må en faktura inneholde?</summary><p>Etter bokføringsforskriften § 5-1-1 blant annet nummer og dato, partenes navn og adresse og selgers organisasjonsnummer (med MVA hvis registrert). Se «Krav til faktura og KID» på siden.</p></details>
+  </section>
+  <section class="relatert" aria-labelledby="h-rel">
+    <h2 id="h-rel">Relaterte verktøy og apper</h2>
+    <div class="cards">
+      <a class="rel-kort" href="mva-kalkulator.html"><strong>MVA-kalkulator</strong><span>MVA, påslag og margin</span></a>
+      <a class="rel-kort" href="purring-inkasso.html"><strong>Purring og inkasso</strong><span>Frister, gebyr og rente</span></a>
+      <a class="rel-kort" href="/#selskapsform"><strong>ENK vs. AS</strong><span>Hva passer for deg?</span></a>
+      <a class="rel-kort" href="utbytte-vs-lonn-2027.html"><strong>Lønn eller utbytte</strong><span>For AS-eiere</span></a>
+      <a class="rel-kort" href="https://norskprove-trener.apps.grok.bot" target="_blank" rel="noopener"><strong>Norskprøve-trener (app)</strong><span>Øv til Norskprøven A2–B2</span></a>
+      <a class="rel-kort" href="https://klagehjelpen.apps.grok.bot" target="_blank" rel="noopener"><strong>Klagehjelpen (app)</strong><span>Ferdig klagebrev med lovhenvisninger</span></a>
+      <a class="rel-kort" href="https://teoriproven-b.apps.grok.bot" target="_blank" rel="noopener"><strong>Teoriprøven klasse B (app)</strong><span>Øv til teoriprøven</span></a>
+    </div>
+  </section>
   <nav class="toolnav" aria-label="Andre kalkulatorer">
     <h2>Flere kalkulatorer</h2>
     <ul>
@@ -272,5 +331,6 @@ fieldset { min-width: 0; min-inline-size: 0; }
   <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></div>
 </footer>
 <script src="faktura.js" defer></script>
+<script src="hjelpebot.js" defer></script>
 </body>
 </html>

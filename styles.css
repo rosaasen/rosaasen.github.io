@@ -156,3 +156,59 @@ img, svg, table { max-width: 100%; }
 .kjop-trygg li { padding-left: 1.3rem; position: relative; }
 .kjop-trygg li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 .kjop-pakke .btn { white-space: normal; text-align: center; max-width: 100%; }
+
+/* FM-217: felles design- og UX-løft */
+:root { --radius: 8px; --accent-dark: #22372b; --warm: #b5651d; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
+p, li { text-wrap: pretty; }
+.bar { padding: .7rem 0; }
+.top nav { gap: .1rem .25rem; }
+.top nav a { display: inline-block; padding: .4rem .6rem; border-radius: 999px; }
+.top nav a:hover { background: #ece5d8; text-decoration: none; }
+.top nav a[aria-current="page"] { background: var(--accent); color: #fff; text-decoration: none; }
+@media (max-width: 40rem) {
+  .top nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); mask-image: linear-gradient(90deg, #000 90%, transparent); }
+  .top nav a { white-space: nowrap; flex: none; }
+  .top nav a:last-child { margin-right: 2rem; }
+  .hero { padding-top: 1.75rem; }
+  section { padding: 2rem 0; }
+}
+input:hover, select:hover { border-color: var(--accent); }
+form, .card, .result { box-shadow: 0 1px 2px rgba(31,29,26,.05); }
+button:not(.rb-hb-root button), .btn { transition: background-color .15s, box-shadow .15s; }
+button[type="submit"]:hover, .btn:not(.secondary):hover { filter: none; background: var(--accent-dark); box-shadow: 0 3px 10px rgba(47,74,58,.28); }
+.btn { text-align: center; max-width: 100%; }
+.btn.secondary:hover { background: #ece5d8; filter: none; }
+a.btn[href*="buy.stripe.com"] { font-size: 1.05rem; padding: .8rem 1.4rem; min-height: 3rem; }
+@media (max-width: 34rem) { a.btn[href*="buy.stripe.com"] { display: block; width: 100%; } .cta-row > a.btn { width: 100%; margin-left: 0; } }
+.cards { gap: 1.1rem; }
+.card { padding: 1.25rem; transition: border-color .15s, box-shadow .15s; }
+.card:hover, .card:focus-within { border-color: var(--accent); box-shadow: 0 6px 18px rgba(31,29,26,.09); }
+.card > a, .card .card-cta a { align-self: flex-start; }
+.card .pris { flex: 0; color: var(--ink); font-weight: 700; font-size: 1.25rem; margin: 0 0 .5rem; }
+.card .card-cta { flex: 0; margin: auto 0 0; }
+.card .card-cta a { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; border-radius: var(--radius); padding: .6rem 1.1rem; min-height: 2.75rem; }
+.card .card-cta a:hover { background: var(--accent-dark); }
+.kjop-pakke { border: 1px solid var(--line); border-top: 4px solid var(--warm); padding: 1.35rem 1.25rem; }
+.kjop-pris strong { font-size: 1.5rem; color: var(--ink); }
+.kjop-hurtig { margin: 0 0 .4rem; }
+.kjop-hurtig .btn { margin-top: .2rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.chips a { display: inline-block; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-decoration: none; color: var(--ink); font-weight: 600; font-size: .95rem; min-height: 2.6rem; }
+.chips a:hover { border-color: var(--accent); background: #ece5d8; }
+.faq, .relatert { max-width: 44rem; padding: 2rem 0 .5rem; }
+.faq h2, .relatert h2 { font-size: 1.5rem; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin: .5rem 0; }
+.faq summary { padding: .8rem 1rem; }
+.faq details p { margin: 0; padding: 0 1rem 1rem; color: var(--muted); }
+.relatert { max-width: none; }
+.relatert .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: .75rem; }
+.relatert .rel-kort { display: block; padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
+.relatert .rel-kort:hover { border-color: var(--accent); }
+.relatert .rel-kort strong { display: block; color: var(--accent); }
+.relatert .rel-kort span { font-size: .93rem; color: var(--muted); }
+.back a { display: inline-block; padding: .35rem 0; }
+.foot { margin-top: 2rem; }
+@media (max-width: 40rem) { .foot { padding-bottom: 4.5rem; } }
+@media print { .relatert, .faq, .chips { display: none !important; } }

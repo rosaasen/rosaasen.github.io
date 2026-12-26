@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS2 Launch Options 2027: Free Generator and CS:GO Myths</title>
+<meta name="description" content="Pick GPU, Hz and resolution and copy a short CS2 launch string. See which CS:GO flags to drop and check your 1% lows. Free, no sign-up.">
+<link rel="canonical" href="https://rosaasen.github.io/cs2-launch-options-2027.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="CS2 Launch Options 2027: Free Generator and CS:GO Myths">
+<meta property="og:description" content="Pick GPU, Hz and resolution and copy a short CS2 launch string. See which CS:GO flags to drop and check your 1% lows. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/cs2-launch-options-2027.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CS2 Launch Options 2027: Free Generator and CS:GO Myths">
+<meta name="twitter:description" content="Pick GPU, Hz and resolution and copy a short CS2 launch string. See which CS:GO flags to drop and check your 1% lows. Free, no sign-up.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%232f4a3a'/%3E%3Cpath d='M20 46V18h14a9 9 0 0 1 3 17.5L45 46h-8l-7-9h-3v9z' fill='%23f6f2ea'/%3E%3Cpath d='M27 24v7h6a3.5 3.5 0 0 0 0-7z' fill='%232f4a3a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "CS2 Launch Options Generator and Frametime Checklist 2027",
+      "url": "https://rosaasen.github.io/cs2-launch-options-2027.html",
+      "description": "Free CS2 tool that builds a launch options string from GPU, refresh rate, resolution and display mode, lists outdated CS:GO flags, and generates a frametime and 1% low checklist for Windows 11 with AMD or NVIDIA.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do CS2 launch options increase FPS?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No launch option reliably raises FPS in CS2. Launch options choose how the game starts: display mode, resolution, refresh rate, the console and your autoexec.cfg. Frametime and 1% lows depend on drivers, Windows settings, background apps and the in-game video settings." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I put CS2 launch options in Steam?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In Steam, open Library, right-click Counter-Strike 2, then Properties, General, Launch Options. Paste the string and separate options with spaces. It applies the next time CS2 starts." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use -noreflex on AMD?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Usually not. NVIDIA Reflex is not used on AMD cards, where low latency is set with AMD Anti-Lag in the CS2 video settings, so -noreflex normally changes nothing there. On NVIDIA it starts CS2 with Reflex off, which is only worth trying if Reflex causes frametime spikes on your setup." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is -allow_third_party_software safe in CS2?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It turns off CS2 Trusted Mode so third-party software such as some OBS hooks or overlays can attach to the game. It is not a ban, but Steam Support notes it can lower your Trust Factor over time. Leave it off unless a tool you need requires it." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which CS:GO launch options should I remove in CS2?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Remove -novid, -high, -threads, -tickrate 128, +mat_queue_mode, -d3d9ex, -nojoy and -cl_forcepreload 1. They are left over from CS:GO: they do nothing in CS2, and -high can make frame pacing worse." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* Page-specific rules on top of styles.css. No external requests. */
+:root { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+body { overflow-wrap: break-word; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid #b5651d; outline-offset: 2px; }
+.tool > p, .prose { max-width: 68ch; }
+.num { color: var(--muted); font-family: var(--mono); font-size: .85rem; letter-spacing: .08em; margin: 0 0 .3rem; }
+code { font-family: var(--mono); font-size: .92em; background: #ece5d8; padding: .05rem .3rem; border-radius: 2px; overflow-wrap: anywhere; }
+
+/* Compact top so the purchase card sits above the fold at 375x812 and 1280x800. */
+.top .bar { padding: .55rem 0; }
+.hero-compact { padding: .9rem 0 .2rem; border-bottom: 0; }
+.hero-compact h1 { font-size: clamp(1.55rem, 3.4vw, 2.3rem); max-width: 30ch; margin: 0 0 .35rem; }
+.hero-compact .kicker { margin-bottom: .25rem; }
+.hero-compact .lead { font-size: 1rem; max-width: 70ch; }
+.buy { padding: .8rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+.buy .cta { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: .8rem 1.1rem .85rem; }
+.buy-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; }
+.buy-head h2 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); margin: 0; }
+.buy-head .kicker { margin: 0; }
+.buy .cta p { margin: .35rem 0 0; max-width: none; }
+.buy .btn { margin-top: .55rem; }
+.buy-files { font-size: .93rem; }
+.buy-meta { font-size: .9rem; color: var(--muted); }
+.buy-meta a { color: var(--accent); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; margin-top: 1.25rem; }
+.panel label:first-child { margin-top: 0; }
+label.check { font-weight: 400; display: flex; gap: .6rem; align-items: flex-start; margin: .7rem 0 0; }
+label.check input { width: 1.2rem; height: 1.2rem; margin-top: .25rem; flex: none; accent-color: var(--accent); }
+label.check small { display: block; color: var(--muted); font-size: .92rem; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1.25rem; }
+.grid2 > div { min-width: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem; }
+.grid3 > div { min-width: 0; }
+fieldset { min-width: 0; }
+.hint { margin: .3rem 0 .2rem; color: var(--muted); font-size: .92rem; }
+button.secondary {
+  background: transparent; color: var(--accent); border: 1px solid var(--accent);
+  font-weight: 600;
+}
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.actions button { margin-top: .9rem; }
+.status { color: var(--muted); font-size: .92rem; margin: .5rem 0 0; min-height: 1.4em; }
+.warn { border-left: 4px solid var(--error); background: var(--bg); padding: .6rem .8rem; margin: .8rem 0 0; font-weight: 400; }
+.result { max-width: none; }
+pre.code, textarea.code {
+  font-family: var(--mono); font-size: .95rem; line-height: 1.5;
+  background: #1f1d1a; color: #f6f2ea; border: 1px solid #1f1d1a; border-radius: var(--radius);
+  padding: .8rem .9rem; margin: .6rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%;
+}
+textarea.code { display: block; width: 100%; min-height: 12rem; resize: vertical; }
+.steps { margin: .4rem 0 0; padding-left: 1.3rem; }
+.steps li { margin: .3rem 0; }
+.myths td:first-child, .myths th:first-child { white-space: nowrap; }
+.myths code { background: none; padding: 0; }
+
+.progress { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.2rem; }
+.progress strong { font-variant-numeric: tabular-nums; }
+.progress meter { width: min(100%, 18rem); height: 1rem; accent-color: var(--accent); }
+.cl-group { margin-top: 1.2rem; }
+.cl-group h3 { border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
+.cl-group label.check.done span.t { text-decoration: line-through; color: var(--muted); }
+.cta { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.25rem 1.4rem; }
+.cta p { max-width: 66ch; }
+.faq h3 { margin-top: 1.3rem; }
+.faq p { max-width: 68ch; margin-top: .3rem; }
+.foot p { margin: .2rem 0; }
+[hidden] { display: none !important; }
+@media (max-width: 40rem) {
+  .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 1rem; }
+  .myths td:first-child, .myths th:first-child { white-space: normal; }
+}
+@media (max-width: 26rem) {
+  .hero-compact { padding-top: .6rem; }
+  .buy { padding-top: .6rem; }
+  .buy .cta { padding: .65rem .8rem .7rem; }
+  .buy-files, .buy-meta { font-size: .86rem; line-height: 1.4; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" hreflang="nb" aria-label="ROSÅSEN AS (home page, site in Norwegian)">ROSÅSEN AS</a>
+    <nav aria-label="On this page">
+      <a href="#launch">Launch options</a>
+      <a href="#myths">CS:GO myths</a>
+      <a href="#checklist">Checklist</a>
+      <a href="cs2-config.html">CS2 config tool</a>
+      <a href="cs2-edpi-calculator.html">eDPI calculator</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content" class="wrap">
+  <section class="hero hero-compact">
+    <p class="kicker">Counter-Strike 2 · Free tool</p>
+    <h1>CS2 launch options generator and frametime checklist (2027)</h1>
+    <p class="lead">Build a short launch options string for your GPU, refresh rate and resolution, see which CS:GO flags to drop, and tick off a frametime and 1% low checklist. Runs in your browser.</p>
+  </section>
+
+  <!-- Purchase card: above the fold on mobile and desktop -->
+  <section class="buy" id="guide" aria-labelledby="h-guide">
+    <div class="cta" id="buy-card">
+      <div class="buy-head">
+        <h2 id="h-guide">CS2 Frametime Guide 2027</h2>
+        <p class="kicker">Paid guide · $9</p>
+      </div>
+      <p><a class="btn" id="cta-guide" href="https://buy.stripe.com/dRm4gyejQ6aF7Glelq77O03" target="_blank" rel="noopener noreferrer">Get CS2 Frametime Guide 2027 ($9)</a></p>
+      <p class="buy-files"><strong>You get:</strong> a ZIP file with 12 files: PDF guides in English and Norwegian (the main guide <code>CS2_Frametime_Guide_2027.pdf</code> is in English, with checklists for Windows 11, BIOS, AMD and NVIDIA and a safe rollback chapter), a <code>START-HERE.txt</code> and a read-only Windows diagnostic script (PowerShell, with English and Norwegian launchers). The script makes no system changes.</p>
+      <p class="buy-meta"><strong>Delivery:</strong> instant digital download from the Stripe confirmation page after payment. Nothing is shipped. Sold by ROSÅSEN AS, org.nr. 938 915 741.</p>
+      <p class="buy-meta"><a href="kjopsvilkar.html" hreflang="nb">Terms of Purchase (in Norwegian)</a> · <a href="personvern.html" hreflang="nb">Privacy Policy (in Norwegian)</a></p>
+    </div>
+  </section>
+
+  <!-- 1. Launch options -->
+  <section id="launch" class="tool" aria-labelledby="h-launch">
+    <p class="num">01</p>
+    <h2 id="h-launch">CS2 launch options generator</h2>
+    <p>Launch options decide how CS2 starts. They do not add FPS. Keep the line short and set performance options in the video settings, the driver and Windows.</p>
+
+    <div class="panel">
+      <div class="grid2">
+        <div>
+          <label for="gpu">Graphics card</label>
+          <select id="gpu">
+            <option value="amd">AMD Radeon</option>
+            <option value="nvidia">NVIDIA GeForce</option>
+          </select>
+        </div>
+        <div>
+          <label for="hz">Monitor refresh rate</label>
+          <select id="hz">
+            <option value="144">144 Hz</option>
+            <option value="240">240 Hz</option>
+            <option value="360">360 Hz</option>
+            <option value="480">480 Hz</option>
+            <option value="500" selected>500 Hz</option>
+            <option value="custom">Custom…</option>
+          </select>
+          <div id="hz-custom-wrap" hidden>
+            <label for="hz-custom">Custom refresh rate (Hz)</label>
+            <input type="number" id="hz-custom" min="24" max="1000" step="1" value="165" inputmode="numeric">
+          </div>
+        </div>
+        <div>
+          <label for="res">Resolution</label>
+          <select id="res">
+            <option value="1920x1080">Native 1920×1080 (16:9)</option>
+            <option value="2560x1440" selected>Native 2560×1440 (16:9)</option>
+            <option value="1280x960">4:3 stretched 1280×960</option>
+            <option value="1440x1080">4:3 stretched 1440×1080</option>
+            <option value="1920x1440">4:3 stretched 1920×1440</option>
+          </select>
+        </div>
+        <div>
+          <label for="mode">Display mode</label>
+          <select id="mode">
+            <option value="exclusive" selected>Exclusive Fullscreen</option>
+            <option value="windowed">Fullscreen Windowed</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Options</legend>
+        <label class="check"><input type="checkbox" id="lo-fullscreen" checked> <span><code>-fullscreen</code><small>Starts CS2 in exclusive fullscreen. Recommended for 4:3 stretched, because GPU scaling to full panel works in fullscreen.</small></span></label>
+        <label class="check"><input type="checkbox" id="lo-res"> <span><code>-w</code> / <code>-h</code><small>Forces the start resolution chosen above. CS2 normally remembers the resolution from the video settings, so this is optional.</small></span></label>
+        <label class="check"><input type="checkbox" id="lo-refresh"> <span><code>-refresh &lt;Hz&gt;</code><small>Asks for the refresh rate chosen above at start. Check the real Hz in the CS2 video settings or Windows afterwards.</small></span></label>
+        <label class="check"><input type="checkbox" id="lo-console" checked> <span><code>-console</code><small>Opens the developer console on start. You can also enable the console in Settings → Game.</small></span></label>
+        <label class="check"><input type="checkbox" id="lo-exec" checked> <span><code>+exec autoexec.cfg</code><small>Runs your autoexec.cfg on every start. CS2 does not reliably run autoexec.cfg on its own.</small></span></label>
+        <label class="check"><input type="checkbox" id="lo-fps"> <span><code>+fps_max</code><small>Sets the FPS cap at start. 0 means uncapped. The same cap is in Settings → Video as Maximum FPS In Game.</small></span></label>
+        <div id="fps-wrap" class="grid2" hidden>
+          <div>
+            <label for="fps-mode">FPS cap</label>
+            <select id="fps-mode">
+              <option value="0" selected>0 (uncapped)</option>
+              <option value="custom">Custom cap…</option>
+            </select>
+          </div>
+          <div id="fps-custom-wrap" hidden>
+            <label for="fps-custom">Custom FPS cap</label>
+            <input type="number" id="fps-custom" min="30" max="1000" step="1" value="400" inputmode="numeric">
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="lo-noreflex"> <span><code>-noreflex</code><small>Starts CS2 with NVIDIA Reflex off. Useful on NVIDIA only if Reflex gives higher frametime spikes on your setup; compare with and without. On AMD, Reflex is not used and low latency is set with AMD Anti-Lag in the video settings, so the flag normally changes nothing.</small></span></label>
+        <label class="check"><input type="checkbox" id="lo-thirdparty"> <span><code>-allow_third_party_software</code><small>Turns off Trusted Mode so tools such as some OBS hooks or overlays can attach. Steam Support notes this can lower your Trust Factor over time. Only use it if a tool you need requires it.</small></span></label>
+        <label class="check"><input type="checkbox" id="lo-vulkan"> <span><code>-vulkan</code><small>Uses the Vulkan renderer instead of DirectX 11. On Windows it is usually slower than DX11 in CS2. Use it only for troubleshooting, for example if DX11 crashes.</small></span></label>
+      </fieldset>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <h3>Launch options</h3>
+      <pre class="code" id="launch-out" aria-label="Launch options string"></pre>
+      <div class="actions">
+        <button type="button" id="copy-launch">Copy launch options</button>
+      </div>
+      <p class="status" id="launch-status" aria-live="polite"></p>
+      <p><strong>Where to paste:</strong> Steam → Library → right-click CS2 → Properties → General → Launch Options.</p>
+      <ul class="steps" id="launch-notes"></ul>
+    </div>
+  </section>
+
+  <!-- Myths -->
+  <section id="myths" class="tool" aria-labelledby="h-myths">
+    <p class="num">02</p>
+    <h2 id="h-myths">Skip these CS:GO myths</h2>
+    <p>These flags show up in old CS:GO launch option lists. None of them helps in CS2, and one can make frame pacing worse.</p>
+    <div class="tablewrap">
+      <table class="myths">
+        <thead><tr><th scope="col">Flag</th><th scope="col">Why it does not belong in CS2</th></tr></thead>
+        <tbody>
+          <tr><td><code>-novid</code></td><td>CS2 has no intro video to skip. Harmless, but pointless.</td></tr>
+          <tr><td><code>-high</code></td><td>Sets high process priority. It does not raise FPS reliably and can starve other threads, including audio, which shows up as uneven frametimes.</td></tr>
+          <tr><td><code>-threads</code></td><td>A Source 1 option for the thread count. Source 2 manages its own threads.</td></tr>
+          <tr><td><code>-tickrate 128</code></td><td>Only ever applied to local servers in CS:GO. CS2 matchmaking uses sub-tick, and a client launch option cannot change the server.</td></tr>
+          <tr><td><code>+mat_queue_mode</code></td><td>A Source 1 material threading option that CS2 does not use.</td></tr>
+          <tr><td><code>-d3d9ex</code></td><td>A DirectX 9 option from CS:GO. CS2 renders with DirectX 11 or Vulkan and has no DirectX 9 path.</td></tr>
+          <tr><td><code>-nojoy</code></td><td>Disabled joystick input in CS:GO. CS2 ignores joystick input by default since May 2024, so the flag is redundant.</td></tr>
+          <tr><td><code>-cl_forcepreload 1</code></td><td>A CS:GO setting for preloading map assets at load time. It is not a CS2 performance option and does not fix stutter during play.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. Checklist -->
+  <section id="checklist" class="tool" aria-labelledby="h-checklist">
+    <p class="num">03</p>
+    <h2 id="h-checklist">CS2 frametime and 1% low checklist</h2>
+    <p>Pick your setup and work through the list. Change one thing at a time and measure frametime before and after. Your ticks are saved in this browser only.</p>
+
+    <div class="panel">
+      <div class="grid3">
+        <div>
+          <label for="cl-gpu">GPU and driver</label>
+          <select id="cl-gpu">
+            <option value="amd">Windows 11 + AMD Adrenalin</option>
+            <option value="nvidia">Windows 11 + NVIDIA</option>
+          </select>
+        </div>
+        <div>
+          <label for="cl-mon">Monitors</label>
+          <select id="cl-mon">
+            <option value="1">1 monitor</option>
+            <option value="2">2 monitors</option>
+          </select>
+        </div>
+        <div>
+          <label for="cl-play">Plays on</label>
+          <select id="cl-play">
+            <option value="premier">Premier / matchmaking</option>
+            <option value="faceit">FACEIT</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress" aria-live="polite">
+      <strong id="cl-count">0 / 0 checked</strong>
+      <meter id="cl-meter" min="0" max="1" value="0" aria-label="Checklist progress"></meter>
+    </div>
+    <div id="cl-groups"></div>
+    <div class="actions">
+      <button type="button" id="cl-copy">Copy checklist as Markdown</button>
+      <button type="button" id="cl-reset" class="secondary">Reset</button>
+    </div>
+    <p class="status" id="cl-status" aria-live="polite"></p>
+    <textarea class="code" id="cl-md" readonly aria-label="Checklist as Markdown" hidden></textarea>
+  </section>
+
+  <!-- Related -->
+  <section id="related" class="tool" aria-labelledby="h-related">
+    <h2 id="h-related">Related free CS2 tools</h2>
+    <ul class="steps">
+      <li><a href="cs2-config.html">CS2 config tool</a>: eDPI, 4:3 stretched setup, launch options and a downloadable <code>autoexec.cfg</code>.</li>
+      <li><a href="cs2-edpi-calculator.html">CS2 eDPI calculator</a>: eDPI, cm/360, in/360, DPI conversion and <code>m_yaw</code> on 4:3 stretched.</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">CS2 launch options FAQ</h2>
+
+    <h3>Do CS2 launch options increase FPS?</h3>
+    <p>No launch option reliably raises FPS in CS2. Launch options choose how the game starts: display mode, resolution, refresh rate, the console and your autoexec.cfg. Frametime and 1% lows depend on drivers, Windows settings, background apps and the in-game video settings.</p>
+
+    <h3>Where do I put CS2 launch options in Steam?</h3>
+    <p>In Steam, open Library, right-click Counter-Strike 2, then Properties, General, Launch Options. Paste the string and separate options with spaces. It applies the next time CS2 starts.</p>
+
+    <h3>Should I use -noreflex on AMD?</h3>
+    <p>Usually not. NVIDIA Reflex is not used on AMD cards, where low latency is set with AMD Anti-Lag in the CS2 video settings, so <code>-noreflex</code> normally changes nothing there. On NVIDIA it starts CS2 with Reflex off, which is only worth trying if Reflex causes frametime spikes on your setup.</p>
+
+    <h3>Is -allow_third_party_software safe in CS2?</h3>
+    <p>It turns off CS2 Trusted Mode so third-party software such as some OBS hooks or overlays can attach to the game. It is not a ban, but Steam Support notes it can lower your Trust Factor over time. Leave it off unless a tool you need requires it.</p>
+
+    <h3>Which CS:GO launch options should I remove in CS2?</h3>
+    <p>Remove <code>-novid</code>, <code>-high</code>, <code>-threads</code>, <code>-tickrate 128</code>, <code>+mat_queue_mode</code>, <code>-d3d9ex</code>, <code>-nojoy</code> and <code>-cl_forcepreload 1</code>. They are left over from CS:GO: they do nothing in CS2, and <code>-high</code> can make frame pacing worse.</p>
+  </section>
+  <section class="relatert" aria-labelledby="h-rel">
+    <h2 id="h-rel">More free tools and apps</h2>
+    <div class="cards">
+      <a class="rel-kort" href="cs2-config.html"><strong>CS2 config tool</strong><span>4:3 setup and autoexec.cfg</span></a>
+      <a class="rel-kort" href="cs2-edpi-calculator.html"><strong>CS2 eDPI calculator</strong><span>eDPI and cm/360</span></a>
+      <a class="rel-kort" href="https://norskprove-trener.apps.grok.bot" target="_blank" rel="noopener"><strong>Norskprøve-trener (app)</strong><span>Norwegian language test practice</span></a>
+      <a class="rel-kort" href="https://klagehjelpen.apps.grok.bot" target="_blank" rel="noopener"><strong>Klagehjelpen (app)</strong><span>Complaint letters, in Norwegian</span></a>
+      <a class="rel-kort" href="https://teoriproven-b.apps.grok.bot" target="_blank" rel="noopener"><strong>Teoriprøven B (app)</strong><span>Norwegian driving theory practice</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>ROSÅSEN AS · Org.nr 938 915 741 · Vennesla</p>
+    <p>Not affiliated with Valve, AMD or NVIDIA. Counter-Strike is a trademark of Valve Corporation. <a href="https://buy.stripe.com/dRm4gyejQ6aF7Glelq77O03" target="_blank" rel="noopener noreferrer">CS2 Frametime Guide 2027 ($9)</a></p>
+    <p><a href="kjopsvilkar.html" hreflang="nb">Terms of Purchase (in Norwegian)</a> · <a href="personvern.html" hreflang="nb">Privacy Policy (in Norwegian)</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+
+  function copyText(text, statusEl, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      statusEl.textContent = ok ? okMsg : "Copy failed. Select the text and copy it manually.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { statusEl.textContent = okMsg; }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- launch options ---------- */
+  function hzValue() {
+    if ($("hz").value !== "custom") return parseInt($("hz").value, 10);
+    var v = parseInt($("hz-custom").value, 10);
+    return (isFinite(v) && v >= 24 && v <= 1000) ? v : null;
+  }
+  function fpsValue() {
+    if ($("fps-mode").value !== "custom") return "0";
+    var v = parseInt($("fps-custom").value, 10);
+    return (isFinite(v) && v >= 30 && v <= 1000) ? String(v) : null;
+  }
+  function buildLaunch() {
+    var parts = [];
+    var notes = [];
+    var res = $("res").value.split("x");
+    var mode = $("mode").value;
+    var gpu = $("gpu").value;
+    var stretched = ["1280x960", "1440x1080", "1920x1440"].indexOf($("res").value) !== -1;
+
+    if ($("lo-fullscreen").checked) parts.push("-fullscreen");
+    if ($("lo-res").checked) parts.push("-w " + res[0] + " -h " + res[1]);
+    if ($("lo-refresh").checked) {
+      var hz = hzValue();
+      if (hz) parts.push("-refresh " + hz);
+      else notes.push("Enter a custom refresh rate between 24 and 1000 Hz.");
+    }
+    if ($("lo-console").checked) parts.push("-console");
+    if ($("lo-exec").checked) parts.push("+exec autoexec.cfg");
+    if ($("lo-fps").checked) {
+      var f = fpsValue();
+      if (f !== null) parts.push("+fps_max " + f);
+      else notes.push("Enter a custom FPS cap between 30 and 1000.");
+    }
+    if ($("lo-noreflex").checked) parts.push("-noreflex");
+    if ($("lo-thirdparty").checked) parts.push("-allow_third_party_software");
+    if ($("lo-vulkan").checked) parts.push("-vulkan");
+
+    if (mode === "exclusive" && !$("lo-fullscreen").checked) {
+      notes.push("Exclusive Fullscreen is selected but -fullscreen is off. Set Display Mode to Fullscreen in CS2 video settings.");
+    }
+    if (mode === "windowed") {
+      notes.push("Fullscreen Windowed is set in CS2: Settings → Video → Display Mode → Fullscreen Windowed. Launch options do not switch to it reliably.");
+      if ($("lo-fullscreen").checked) notes.push("-fullscreen asks for exclusive fullscreen, which overrides Fullscreen Windowed. Untick it for Fullscreen Windowed.");
+    }
+    if (stretched) {
+      notes.push("For 4:3 stretched, use exclusive fullscreen and set GPU scaling to full panel (AMD) or full-screen (NVIDIA), with scaling performed on the GPU.");
+      if (mode === "windowed") notes.push("In Fullscreen Windowed, CS2 renders at the desktop resolution unless Windows itself runs at the 4:3 resolution.");
+    }
+    if (gpu === "amd" && $("lo-noreflex").checked) notes.push("AMD selected: Reflex is not used on AMD, so -noreflex normally changes nothing.");
+    if ($("lo-thirdparty").checked) notes.push("-allow_third_party_software disables Trusted Mode and can lower Trust Factor over time.");
+    if ($("lo-vulkan").checked) notes.push("-vulkan is for troubleshooting. Remove it if FPS or frametime gets worse than DX11.");
+    var hzNow = hzValue();
+    if (hzNow) notes.push("Selected refresh rate: " + hzNow + " Hz. Confirm the monitor runs at " + hzNow + " Hz in Windows display settings.");
+
+    $("launch-out").textContent = parts.join(" ");
+    var ul = $("launch-notes");
+    ul.textContent = "";
+    notes.forEach(function (n) {
+      var li = document.createElement("li");
+      li.textContent = n;
+      ul.appendChild(li);
+    });
+  }
+  function renderLaunch() {
+    $("hz-custom-wrap").hidden = $("hz").value !== "custom";
+    $("fps-wrap").hidden = !$("lo-fps").checked;
+    $("fps-custom-wrap").hidden = $("fps-mode").value !== "custom";
+    buildLaunch();
+  }
+  $("mode").addEventListener("change", function () {
+    $("lo-fullscreen").checked = $("mode").value === "exclusive";
+    renderLaunch();
+  });
+  $("copy-launch").addEventListener("click", function () {
+    copyText($("launch-out").textContent, $("launch-status"), "Launch options copied.");
+  });
+
+  /* ---------- checklist ---------- */
+  var STORE_KEY = "cs2lo2027-checklist";
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      var obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === "object") ? obj : {};
+    } catch (e) { return {}; }
+  }
+  function saveState(state) {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage blocked: keep going */ }
+  }
+  var state = loadState();
+
+  function checklistData() {
+    var gpu = $("cl-gpu").value;
+    var two = $("cl-mon").value === "2";
+    var faceit = $("cl-play").value === "faceit";
+    var groups = [];
+
+    var win = [
+      ["win-backup", "Create a backup folder and note current settings before changing anything."],
+      ["win-updates", "Install pending Windows updates and reboot once, so updates do not run during a match."],
+      ["win-power", "Check the power plan. Balanced is fine on modern CPUs; avoid power saver."],
+      ["win-gamemode", "Check Game Mode (Settings → Gaming → Game Mode) and leave it on unless testing shows otherwise."],
+      ["win-gamedvr", "Turn off background recording (Settings → Gaming → Captures) if you do not use it."],
+      ["win-startup", "Remove startup apps you do not need (Task Manager → Startup apps)."],
+      ["win-overlays", "Close overlays and clip tools you do not use while playing, such as Discord overlay or recording tools."],
+      ["win-security", "Leave Windows security features such as Memory Integrity and Secure Boot as they are. Do not turn them off for FPS."]
+    ];
+    if (faceit) win.push(["win-faceit", "FACEIT: keep the FACEIT Anti-Cheat requirements (Secure Boot, TPM) enabled and close other anti-cheat clients before queueing."]);
+    groups.push(["Windows 11", win]);
+
+    var disp = [
+      ["disp-hz", "Confirm the gaming monitor runs at its highest refresh rate in Windows (Settings → System → Display → Advanced display)."],
+      ["disp-cable", "Use DisplayPort (or HDMI that supports the full refresh rate) directly to the GPU, not through a dock or adapter."],
+      ["disp-cs2hz", "Check that CS2 video settings show the same refresh rate as the monitor."]
+    ];
+    if (two) {
+      disp.push(["disp-two-hz", "Two monitors: note both refresh rates. Mixed refresh rates can cause uneven frametimes in Fullscreen Windowed."]);
+      disp.push(["disp-two-video", "Two monitors: test exclusive fullscreen if Alt-Tab is not important; video or animations on the second screen can disturb frame pacing in windowed mode."]);
+    }
+    groups.push(["Display & Hz", disp]);
+
+    var drv = [];
+    if (gpu === "amd") {
+      drv = [
+        ["amd-driver", "Note the installed Adrenalin driver version before updating, so you can roll back."],
+        ["amd-clean", "If you update, use the driver's factory reset option only if you accept losing saved profiles, or export profiles first."],
+        ["amd-scaling", "For 4:3 stretched: enable GPU scaling, set scaling mode to Full panel, and use exclusive fullscreen."],
+        ["amd-antilag", "Test AMD Anti-Lag in the CS2 video settings on and off, and keep the one with steadier frametimes."],
+        ["amd-overlay", "Turn off the Adrenalin overlay and performance metrics overlay while playing."],
+        ["amd-tuning", "Keep GPU tuning at default unless you have tested an undervolt for stability. An unstable undervolt causes crashes and stutter."],
+        ["amd-freesync", "Decide on FreeSync deliberately. With FPS well above the refresh rate and a capped or uncapped setup, compare on and off."]
+      ];
+    } else {
+      drv = [
+        ["nv-driver", "Note the installed NVIDIA driver version before updating, so you can roll back."],
+        ["nv-scaling", "For 4:3 stretched: set scaling mode to Full-screen, perform scaling on the GPU, and use exclusive fullscreen."],
+        ["nv-reflex", "Test NVIDIA Reflex in the CS2 video settings (On, On + Boost, Off) and keep the one with steadier frametimes."],
+        ["nv-power", "NVIDIA Control Panel → Manage 3D settings: compare Power management mode Normal and Prefer maximum performance."],
+        ["nv-overlay", "Turn off the NVIDIA app overlay and instant replay while playing if you do not use them."],
+        ["nv-gsync", "Decide on G-SYNC deliberately and compare frametime with it on and off."],
+        ["nv-lowlat", "Leave Low Latency Mode at default unless a test shows a difference; Reflex in CS2 handles this."]
+      ];
+    }
+    groups.push([gpu === "amd" ? "GPU driver (AMD Adrenalin)" : "GPU driver (NVIDIA)", drv]);
+
+    var game = [
+      ["cs2-video", "Back up cs2_video.txt (Steam\\userdata\\<id>\\730\\local\\cfg) before changing video settings."],
+      ["cs2-fsr", "Set FSR / upscaling off for competitive play, unless you need the FPS."],
+      ["cs2-msaa", "Keep MSAA low (CMAA2 or none) if GPU-bound; higher MSAA costs FPS."],
+      ["cs2-launch", "Remove old CS:GO flags from the launch options (see the myths table above)."],
+      ["cs2-measure", "Measure frametime and 1% lows in a repeatable scene, for example a practice map or demo playback, before and after each change."],
+      ["cs2-rollback", "If a change makes frametime worse, undo it from your notes or backup before trying the next one."]
+    ];
+    if (faceit) game.push(["cs2-faceit", "FACEIT: test changes in a practice session, not during a live match."]);
+    groups.push(["CS2 in-game & rollback", game]);
+    return groups;
+  }
+
+  function renderChecklist() {
+    var groups = checklistData();
+    var root = $("cl-groups");
+    root.textContent = "";
+    var total = 0, done = 0;
+    groups.forEach(function (g, gi) {
+      var wrap = document.createElement("div");
+      wrap.className = "cl-group";
+      var h = document.createElement("h3");
+      h.textContent = g[0];
+      wrap.appendChild(h);
+      g[1].forEach(function (item) {
+        total++;
+        var id = "cli-" + item[0];
+        var label = document.createElement("label");
+        label.className = "check";
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.id = id;
+        cb.checked = state[item[0]] === true;
+        if (cb.checked) { done++; label.classList.add("done"); }
+        cb.addEventListener("change", function () {
+          state[item[0]] = cb.checked;
+          saveState(state);
+          label.classList.toggle("done", cb.checked);
+          updateCount();
+        });
+        var span = document.createElement("span");
+        var t = document.createElement("span");
+        t.className = "t";
+        t.textContent = item[1];
+        span.appendChild(t);
+        label.appendChild(cb);
+        label.appendChild(span);
+        wrap.appendChild(label);
+      });
+      root.appendChild(wrap);
+    });
+    updateCount(done, total);
+  }
+  function visibleItems() {
+    var out = [];
+    checklistData().forEach(function (g) {
+      g[1].forEach(function (item) { out.push([g[0], item[0], item[1]]); });
+    });
+    return out;
+  }
+  function updateCount() {
+    var items = visibleItems();
+    var done = items.filter(function (it) { return state[it[1]] === true; }).length;
+    $("cl-count").textContent = done + " / " + items.length + " checked";
+    $("cl-meter").max = items.length || 1;
+    $("cl-meter").value = done;
+  }
+  function checklistMarkdown() {
+    var gpu = $("cl-gpu").options[$("cl-gpu").selectedIndex].text;
+    var mon = $("cl-mon").options[$("cl-mon").selectedIndex].text;
+    var play = $("cl-play").options[$("cl-play").selectedIndex].text;
+    var lines = ["# CS2 frametime and 1% low checklist", "", "Setup: " + gpu + ", " + mon + ", " + play, ""];
+    var last = "";
+    visibleItems().forEach(function (it) {
+      if (it[0] !== last) { lines.push("## " + it[0]); last = it[0]; }
+      lines.push("- [" + (state[it[1]] === true ? "x" : " ") + "] " + it[2]);
+    });
+    lines.push("");
+    return lines.join("\n");
+  }
+  $("cl-copy").addEventListener("click", function () {
+    var md = checklistMarkdown();
+    var ta = $("cl-md");
+    ta.hidden = false;
+    ta.value = md;
+    copyText(md, $("cl-status"), "Checklist copied as Markdown.");
+  });
+  $("cl-reset").addEventListener("click", function () {
+    state = {};
+    try { window.localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+    $("cl-md").hidden = true;
+    $("cl-status").textContent = "Checklist reset.";
+    renderChecklist();
+  });
+  ["cl-gpu", "cl-mon", "cl-play"].forEach(function (id) {
+    $(id).addEventListener("change", renderChecklist);
+  });
+
+  /* ---------- wiring ---------- */
+  ["gpu", "hz", "hz-custom", "res", "mode", "lo-fullscreen", "lo-res", "lo-refresh", "lo-console", "lo-exec",
+   "lo-fps", "fps-mode", "fps-custom", "lo-noreflex", "lo-thirdparty", "lo-vulkan"].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener("input", renderLaunch);
+    el.addEventListener("change", renderLaunch);
+  });
+  renderLaunch();
+  renderChecklist();
+})();
+</script>
+<script src="hjelpebot.js" defer></script>
+</body>
+</html>

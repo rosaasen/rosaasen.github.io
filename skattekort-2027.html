@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skattekort 2027 og 6G-kalkulator: skatt, trinnskatt og skattetrekk | ROSÅSEN AS</title>
-<meta name="description" content="Gratis skattekortkalkulator for 2027 og 2026: beregn skatt med minstefradrag, personfradrag, trinnskatt og trygdeavgift, effektiv og marginal skattesats, prosenttrekk over 10,5 måneder og 6G-grensen for sykepenger.">
+<title>Skattekort 2027: kalkulator for skatt og trekk | ROSÅSEN AS</title>
+<meta name="description" content="Sjekk skatten din for 2027 på et minutt: trinnskatt, trygdeavgift, skattetrekk over 10,5 måneder og 6G. Gratis, uten innlogging.">
 <link rel="canonical" href="https://rosaasen.github.io/skattekort-2027.html">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Skattekort 2027 og 6G-kalkulator">
-<meta property="og:description" content="Gratis skattekortkalkulator for 2027 og 2026: beregn skatt med minstefradrag, personfradrag, trinnskatt og trygdeavgift, effektiv og marginal skattesats, prosenttrekk over 10,5 måneder og 6G-grensen for sykepenger.">
+<meta property="og:title" content="Skattekort 2027: kalkulator for skatt og trekk">
+<meta property="og:description" content="Sjekk skatten din for 2027 på et minutt: trinnskatt, trygdeavgift, skattetrekk over 10,5 måneder og 6G. Gratis, uten innlogging.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rosaasen.github.io/skattekort-2027.html">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="ROSÅSEN AS">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Skattekort 2027 og 6G-kalkulator">
-<meta name="twitter:description" content="Gratis skattekortkalkulator for 2027 og 2026: beregn skatt med minstefradrag, personfradrag, trinnskatt og trygdeavgift, effektiv og marginal skattesats, prosenttrekk over 10,5 måneder og 6G-grensen for sykepenger.">
+<meta name="twitter:title" content="Skattekort 2027: kalkulator for skatt og trekk">
+<meta name="twitter:description" content="Sjekk skatten din for 2027 på et minutt: trinnskatt, trygdeavgift, skattetrekk over 10,5 måneder og 6G. Gratis, uten innlogging.">
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -74,6 +74,46 @@
   "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Er kalkulatoren gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Kalkulatoren er gratis og regner i nettleseren din, uten innlogging."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hva regner kalkulatoren ut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Årsoverslag for skatt med trinnskatt og trygdeavgift, skattetrekk fordelt på 10,5 trekkmåneder og 6G-grensen, for 2027 og 2026. Tallene er veiledende."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan jeg endre skattekortet her?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nei. Skattekortet endrer du selv på skatteetaten.no."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hva koster Excel-pakken?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "199 kr, engangsbetaling. Du får en arbeidsbok med fem faner, bruksanvisning (PDF) og LES_MEG.txt. Du betaler i Stripe Checkout. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#innhold">Hopp til innhold</a>
@@ -82,13 +122,12 @@
     <a class="brand" href="/">ROSÅSEN AS</a>
     <nav aria-label="Kalkulatorer">
       <a href="/">Alle verktøy</a>
+      <a href="skattekort-2027.html" aria-current="page">Skattekort</a>
       <a href="boliglan.html">Boliglån</a>
-      <a href="feriepenger.html">Feriepenger</a>
-      <a href="oppsigelsestid.html">Oppsigelsestid</a>
-      <a href="mva-kalkulator.html">MVA</a>
-      <a href="elbil-lading.html">Elbil-lading</a>
+      <a href="budsjettmal-2027.html">Budsjettmal</a>
+      <a href="lonnskalkulator-2027.html">Lønn</a>
       <a href="faktura.html">Faktura</a>
-      <a href="skattekort-2027.html" aria-current="page">Skattekort 2027</a>
+      <a href="/#apper">Apper</a>
     </nav>
   </div>
 </header>
@@ -152,6 +191,7 @@
       <p class="kjop-dyn" id="kjop-dyn-skatt">Regn ut skatten din over. Da viser denne linjen beregnet skatt og netto utbetalt per måned, og hva Excel-pakken kan regne videre på.</p>
       <h2 id="h-kjop-lonn">Lønn, Skatt &amp; Skattekort 2027 (Arbeidstaker &amp; Pendler)</h2>
       <p class="kjop-pris"><strong>199 kr</strong> · engangsbetaling, ingen abonnement</p>
+      <p class="cta-row kjop-hurtig"><a class="btn" href="https://buy.stripe.com/bJebJ04JgeHb0dT5OU77O07" target="_blank" rel="noopener">Kjøp nå (199 kr)</a></p>
       <h3>Dette får du i pakken</h3>
       <p>ZIP-filen <code>lonn-skatt-2027-ROSASEN.zip</code> med tre filer:</p>
       <ul class="kjop-filer">
@@ -226,6 +266,25 @@
     </details>
   </section>
 
+  <section class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Spørsmål om skattekort 2027</h2>
+    <details><summary>Er kalkulatoren gratis?</summary><p>Ja. Kalkulatoren er gratis og regner i nettleseren din, uten innlogging.</p></details>
+    <details><summary>Hva regner kalkulatoren ut?</summary><p>Årsoverslag for skatt med trinnskatt og trygdeavgift, skattetrekk fordelt på 10,5 trekkmåneder og 6G-grensen, for 2027 og 2026. Tallene er veiledende.</p></details>
+    <details><summary>Kan jeg endre skattekortet her?</summary><p>Nei. Skattekortet endrer du selv på skatteetaten.no.</p></details>
+    <details><summary>Hva koster Excel-pakken?</summary><p>199 kr, engangsbetaling. Du får en arbeidsbok med fem faner, bruksanvisning (PDF) og LES_MEG.txt. Du betaler i Stripe Checkout. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen.</p></details>
+  </section>
+  <section class="relatert" aria-labelledby="h-rel">
+    <h2 id="h-rel">Relaterte verktøy og apper</h2>
+    <div class="cards">
+      <a class="rel-kort" href="lonnskalkulator-2027.html"><strong>Lønnskalkulator 2027</strong><span>Brutto til netto</span></a>
+      <a class="rel-kort" href="boliglan.html"><strong>Boliglån</strong><span>Terminbeløp og ekstra avdrag</span></a>
+      <a class="rel-kort" href="budsjettmal-2027.html"><strong>Budsjettmal 2027</strong><span>Privatbudsjett måned for måned</span></a>
+      <a class="rel-kort" href="feriepenger.html"><strong>Feriepenger</strong><span>Ferietrekk og juni-lønn</span></a>
+      <a class="rel-kort" href="https://norskprove-trener.apps.grok.bot" target="_blank" rel="noopener"><strong>Norskprøve-trener (app)</strong><span>Øv til Norskprøven A2–B2</span></a>
+      <a class="rel-kort" href="https://klagehjelpen.apps.grok.bot" target="_blank" rel="noopener"><strong>Klagehjelpen (app)</strong><span>Ferdig klagebrev med lovhenvisninger</span></a>
+      <a class="rel-kort" href="https://teoriproven-b.apps.grok.bot" target="_blank" rel="noopener"><strong>Teoriprøven klasse B (app)</strong><span>Øv til teoriprøven</span></a>
+    </div>
+  </section>
   <nav class="toolnav" aria-label="Andre kalkulatorer">
     <h2>Flere kalkulatorer</h2>
     <ul>
@@ -283,5 +342,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 </script>
+<script src="hjelpebot.js" defer></script>
 </body>
 </html>
