@@ -63,6 +63,7 @@
     "oppsigelsestid": [["lonn"], "Du ser på kalkulatoren for oppsigelsestid.", ""],
     "faktura": [["faktura"], "Du ser på fakturageneratoren.", ""],
     "purring-inkasso": [["faktura"], "Du ser på verktøyet for purring og inkassovarsel.", ""],
+    "skattepakke-2026-2027": [["skattepakke"], "Du ser på Årsoppgjør- og Skattepakken 2026/2027.", ""],
     "mva-kalkulator": [["skattepakke"], "Du ser på MVA-kalkulatoren.", ""],
     "formuesskatt-2027": [["skattepakke"], "Du ser på formuesskattkalkulatoren.", ""],
     "utbytte-vs-lonn-2027": [["skattepakke"], "Du ser på lønn mot utbytte.", ""],
@@ -75,6 +76,7 @@
     "3d-generator": [["desk", "ev"], "Du ser på STL-generatoren.", "You're on the free STL generator."],
     "cardano-fee-staking-calculator": [["ada"], "Du ser på Cardano-kalkulatoren.", "You're on the Cardano fee and staking calculator."],
     "kjopsvilkar": [[], "Du ser på kjøpsvilkårene.", ""],
+    "kjopsvilkar-en": [[], "Du ser på kjøpsvilkårene.", "You're on the Terms of Purchase page."],
     "personvern": [[], "Du ser på personvernerklæringen.", ""]
   };
 
@@ -83,6 +85,8 @@
 
   // Svar bygges av blokker: tekst (streng) eller lenke {a: tekst, h: adresse, btn: kjøpsknapp}
   function link(a, h, btn) { return { a: a, h: h, btn: !!btn }; }
+  // Engelske svar lenker til den engelske vilkårssiden, norske svar til den norske.
+  function termsLink() { return link(T("Kjøpsvilkår", "Terms of Purchase"), T("/kjopsvilkar.html", "/kjopsvilkar-en.html")); }
   function product(k, withText) {
     var x = P[k], pr = EN ? x.p[1] : x.p[0], out = [x.n + " – " + pr + (withText === false ? "" : ": " + (EN ? x.en : x.no))];
     out.push(link(T("Kjøp ", "Buy ") + "(" + pr + ")", x.u, true));
@@ -108,7 +112,7 @@
   function refund() {
     return [T("Forbrukere har som hovedregel 14 dagers angrerett. For digitalt innhold faller den bort etter angrerettloven § 22 bokstav n bare når du uttrykkelig har samtykket til umiddelbar levering, erkjent at angreretten da går tapt, og fått bekreftelse. Mangler ett av vilkårene, gjelder angreretten fortsatt.",
       "Consumers normally have a 14-day right of withdrawal. For digital content it is lost under section 22 (n) of the Norwegian Right of Withdrawal Act only when you have expressly consented to immediate delivery, acknowledged that you lose the right, and received confirmation. If any condition is missing, the right still applies."),
-      link(T("Kjøpsvilkår", "Terms of Purchase (Norwegian)"), "/kjopsvilkar.html"), link(T("Personvern", "Privacy Policy (Norwegian)"), "/personvern.html")].concat(mail(T("Angre eller spørre:", "To withdraw or ask:")));
+      termsLink(), link(T("Personvern", "Privacy Policy (Norwegian)"), "/personvern.html")].concat(mail(T("Angre eller spørre:", "To withdraw or ask:")));
   }
   function support() { return mail(T("Kontakt oss på e-post:", "Contact us by email:")); }
   function privacy() {
@@ -153,7 +157,7 @@
   function license() {
     return [T("Du kan bruke filene privat eller i egen virksomhet, men ikke selge, dele eller legge dem ut for andre. Unntak: filer med egen åpen lisens, som MIT-lisensen i ADA Pay Merchant Kit v1.",
       "You may use the files privately or in your own business, but not sell, share or publish them for others. Exception: files with their own open license, such as the MIT license in ADA Pay Merchant Kit v1."),
-      link(T("Kjøpsvilkår", "Terms of Purchase (Norwegian)"), "/kjopsvilkar.html")];
+      termsLink()];
   }
   function printed() {
     return [T("EV-holderne og SKÅDIS/Gridfinity-modellene er digitalt kontrollert (tette STL/STEP-filer), men ikke fysisk testprintet ennå. Print en prøvedel og sjekk toleranser og passform først.",
@@ -166,12 +170,12 @@
       "Prices are shown in US dollars on the English pages: CS2 Frametime Guide $9, EV Charger Holders $9, 3D Desk Pack $14, Finance & Habit System $14, ADA Pay Merchant Kit v1 $19. The Norwegian packs are priced in NOK. The price and currency are shown at checkout.")];
   }
   function terms() {
-    return [T("Kjøpsvilkårene for ROSÅSEN AS:", "The Terms of Purchase (in Norwegian):"), link(T("Kjøpsvilkår", "Terms of Purchase (Norwegian)"), "/kjopsvilkar.html"),
+    return [T("Kjøpsvilkårene for ROSÅSEN AS:", "The Terms of Purchase:"), termsLink(),
       link(T("Personvern", "Privacy Policy (Norwegian)"), "/personvern.html")];
   }
   function address() {
     return [T("ROSÅSEN AS, org.nr 938 915 741. Forretningsadressen står i kjøpsvilkårene:", "ROSÅSEN AS, org. no. 938 915 741. The business address is listed in the terms of purchase:"),
-      link(T("Kjøpsvilkår", "Terms of Purchase (Norwegian)"), "/kjopsvilkar.html")].concat(mail(T("Kontakt oss på e-post:", "Contact us by email:")));
+      termsLink()].concat(mail(T("Kontakt oss på e-post:", "Contact us by email:")));
   }
 
   var PRODUCTS = [
