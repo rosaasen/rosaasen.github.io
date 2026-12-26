@@ -179,8 +179,8 @@
         <fieldset>
           <legend>Forsinkelse ved ankomst</legend>
           <div class="row">
-            <div><label for="timer">Timer</label><input type="number" id="timer" name="timer" min="0" max="200" step="1" value="0" inputmode="numeric"></div>
-            <div><label for="minutter">Minutter</label><input type="number" id="minutter" name="minutter" min="0" max="59" step="1" value="0" inputmode="numeric"></div>
+            <div><label for="timer">Timer</label><input type="text" id="timer" name="timer" min="0" max="200" step="1" value="0" inputmode="numeric"></div>
+            <div><label for="minutter">Minutter</label><input type="text" id="minutter" name="minutter" min="0" max="59" step="1" value="0" inputmode="numeric"></div>
           </div>
         </fieldset>
       </div>
@@ -194,9 +194,9 @@
         <label class="check"><input type="checkbox" id="omrutet" name="omrutet"> Jeg ble omrutet med et annet fly</label>
         <div id="felt-omruting" hidden>
           <label for="tidligere">Hvor mange minutter tidligere enn planlagt avgang gikk omrutingsflyet? (0 hvis samtidig eller senere)</label>
-          <input type="number" id="tidligere" name="tidligere" min="0" max="20000" step="1" inputmode="numeric">
+          <input type="text" id="tidligere" name="tidligere" min="0" max="20000" step="1" inputmode="numeric">
           <label for="omrutingAnkomst">Hvor mange minutter etter opprinnelig planlagt ankomst kom du fram?</label>
-          <input type="number" id="omrutingAnkomst" name="omrutingAnkomst" min="0" max="20000" step="1" inputmode="numeric">
+          <input type="text" id="omrutingAnkomst" name="omrutingAnkomst" min="0" max="20000" step="1" inputmode="numeric">
         </div>
       </div>
       <label class="check"><input type="checkbox" id="ekstraordinaer" name="ekstraordinaer"> Det forelå ekstraordinære omstendigheter som flyselskapet kan bevise (for eksempel stengt luftrom eller ekstremvær)</label>
@@ -215,9 +215,9 @@
         <option value="2026">2026</option>
       </select>
       <label for="overskudd">Forventet årsoverskudd før lønn og skatt (kr)</label>
-      <input type="number" id="overskudd" name="overskudd" min="0" step="1000" inputmode="numeric" required>
+      <input type="text" id="overskudd" name="overskudd" min="0" step="1000" inputmode="numeric" required>
       <label for="uttak">Hvor mye vil du ta ut til privat forbruk (kr etter skatt)?</label>
-      <input type="number" id="uttak" name="uttak" min="0" step="1000" inputmode="numeric" required>
+      <input type="text" id="uttak" name="uttak" min="0" step="1000" inputmode="numeric" required>
       <label class="check"><input type="checkbox" id="risiko" name="risiko"> Høy økonomisk risiko eller ansatte</label>
       <label class="check"><input type="checkbox" id="sykepenger" name="sykepenger"> Sykepenger fra dag 1 er viktig for meg</label>
       <button type="submit">Sammenlign</button>
@@ -283,6 +283,7 @@
       <article class="card"><h3>CS2 Frametime Guide 2027</h3><p class="pris">9 USD</p><p>ZIP med PDF-guider på norsk og engelsk, sjekklister og diagnoseskript.</p><p class="card-cta"><a href="https://buy.stripe.com/dRm4gyejQ6aF7Glelq77O03" target="_blank" rel="noopener">Kjøp – 9 USD</a></p></article>
       <article class="card"><h3>SKÅDIS &amp; Gridfinity 3D Desk Pack (6 STL)</h3><p class="pris">14 USD</p><p>6 STL-filer til SKÅDIS, Gridfinity og kabelføring, med utskriftsinnstillinger.</p><p class="card-cta"><a href="https://buy.stripe.com/9B67sKcbI1Up1hXelq77O04" target="_blank" rel="noopener">Kjøp – 14 USD</a></p></article>
       <article class="card"><h3>EV Charger 3D Holders Pack (Zaptec Go, Easee, Type 2)</h3><p class="pris">9 USD</p><p>Tre veggholdere som STL og STEP, med utskrifts- og monteringsguide.</p><p class="card-cta"><a href="https://buy.stripe.com/28E3cucbI9mR8Kpdhm77O05" target="_blank" rel="noopener">Kjøp – 9 USD</a></p></article>
+      <p class="note" id="print-status">EV-holderne og SKÅDIS/Gridfinity-modellene er digitalt kontrollert (tette STL/STEP-filer), men ikke fysisk testprintet ennå. Print en prøvedel og sjekk toleranser og passform først.</p>
       <article class="card"><h3>2027 Finance &amp; Habit System (Excel)</h3><p class="pris">14 USD</p><p>Engelsk Excel-system for økonomi og vaner, med dashboard.</p><p class="card-cta"><a href="https://buy.stripe.com/8x2eVc3Fc6aF0dT3GM77O06" target="_blank" rel="noopener">Kjøp – 14 USD</a></p></article>
       <article class="card"><h3>Lønn, Skatt &amp; Skattekort 2027 (Arbeidstaker &amp; Pendler)</h3><p class="pris">199 kr</p><p>Excel med skatteberegning, pendlerfradrag, månedslønn og feriepenger. PDF-veiledning.</p><p class="card-cta"><a href="https://buy.stripe.com/bJebJ04JgeHb0dT5OU77O07" target="_blank" rel="noopener">Kjøp – 199 kr</a></p></article>
       <article class="card"><h3>Faktura-, Purre- og Inkassopakke for små AS/ENK 2027</h3><p class="pris">290 kr</p><p>Fakturamal med KID, purre- og inkassomaler og sjekkliste.</p><p class="card-cta"><a href="https://buy.stripe.com/28E9AScbIaqV9Otcdi77O08" target="_blank" rel="noopener">Kjøp – 290 kr</a></p></article>

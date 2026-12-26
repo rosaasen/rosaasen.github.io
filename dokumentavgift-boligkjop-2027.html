@@ -275,7 +275,9 @@
   /** Leser tall. Tomt = standardverdi. Ugyldig tekst og negative tall = 0 med merknad. Mellomrom og komma godtas. */
   function readNum(v, label, notes, emptyValue) {
     if (tom(v)) return emptyValue || 0;
-    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "");
+    if (/^[+-]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
+    s = s.replace(",", ".");
     if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) { notes.push(label + ": «" + String(v).trim() + "» er ikke et tall og er regnet som 0."); return 0; }
     var n = Number(s);
     if (!isFinite(n) || n > 1e12) { notes.push(label + ": tallet er for stort og er regnet som 0."); return 0; }

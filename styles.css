@@ -210,5 +210,5 @@ a.btn[href*="buy.stripe.com"] { font-size: 1.05rem; padding: .8rem 1.4rem; min-h
 .relatert .rel-kort span { font-size: .93rem; color: var(--muted); }
 .back a { display: inline-block; padding: .35rem 0; }
 .foot { margin-top: 2rem; }
-@media (max-width: 40rem) { .foot { padding-bottom: 4.5rem; } }
+@media (max-width: 40rem) { .foot, footer { padding-bottom: 4.5rem; } }
 @media print { .relatert, .faq, .chips { display: none !important; } }

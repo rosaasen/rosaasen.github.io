@@ -193,6 +193,14 @@ details p, details ul { max-width: 68ch; }
   textarea.code { min-height: 18rem; font-size: .85rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.relatert { padding: 2rem 0 .5rem; }
+.relatert h2 { font-size: 1.5rem; }
+.relatert .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; margin-top: .75rem; }
+.relatert .rel-kort { display: block; padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
+.relatert .rel-kort:hover { border-color: var(--accent); }
+.relatert .rel-kort strong { display: block; color: var(--accent); }
+.relatert .rel-kort span { display: block; font-size: .93rem; color: var(--muted); }
+@media (max-width: 40rem) { .foot, footer { padding-bottom: 4.5rem; } }
 </style>
 </head>
 <body>

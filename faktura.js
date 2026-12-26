@@ -20,7 +20,9 @@
       if (opt.def !== undefined) return opt.def;
       throw FakturaError(label + ": mangler verdi.");
     }
-    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "");
+    if (/^[+-]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
+    s = s.replace(",", ".");
     var n = Number(s);
     if (!isFinite(n)) throw FakturaError(label + ": skriv inn et gyldig tall.");
     if (opt.min !== undefined && n < opt.min) throw FakturaError(label + ": kan ikke være mindre enn " + opt.min + ".");
@@ -175,8 +177,8 @@
     var reg = vatRegistered !== false;
     var byRate = {}, net = 0, vatSum = 0, out = [];
     (lines || []).forEach(function (l, idx) {
-      var qty = parseNum(l.qty, "Antall på linje " + (idx + 1), { def: 0 });
-      var price = parseNum(l.price, "Enhetspris på linje " + (idx + 1), { def: 0 });
+      var qty = parseNum(l.qty, "Antall på linje " + (idx + 1), { def: 0, min: 0 });
+      var price = parseNum(l.price, "Enhetspris på linje " + (idx + 1), { def: 0, min: 0 });
       var rate = reg ? parseNum(l.vat, "MVA-sats på linje " + (idx + 1), { def: 25 }) : 0;
       if (VAT_RATES.indexOf(rate) === -1) throw FakturaError("MVA-sats på linje " + (idx + 1) + ": velg 25, 15, 12 eller 0 %.");
       var amount = round2(qty * price);

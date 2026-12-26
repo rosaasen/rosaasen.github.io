@@ -316,10 +316,13 @@
   ];
   var krFmt = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 0 });
   var pctFmt = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  function kr(n) { return krFmt.format(Math.round(n)).replace(/\u2212/, "−") + " kr"; }
+  function kr(n) { var r = Math.round(n); if (r === 0) r = 0; return krFmt.format(r).replace(/\u2212/, "−") + " kr"; }
   function pct(part, total) { return total > 0 ? pctFmt.format(part / total * 100) + " %" : "–"; }
   function parseNum(v) {
-    var s = String(v == null ? "" : v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    var s = String(v == null ? "" : v).trim().replace(/[\s\u00a0\u202f]/g, "");
+    // Punktum som norsk tusenskille («600.000», «1.200.000», «1.200.000,50»). «600.50» er desimalpunktum.
+    if (/^\+?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
+    s = s.replace(",", ".");
     if (s === "") return 0;
     if (!/^\+?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
     return Number(s);
@@ -361,9 +364,12 @@
 
   function regel(navn, andel, grense, minst, inntekt) {
     var ok;
-    if (inntekt <= 0) return "<tr><th scope=\"row\">" + navn + "</th><td>" + andel + "</td><td>" + grense + "</td><td>–</td></tr>";
+    if (inntekt <= 0) return "<tr><th scope=\"row\">" + navn + "</th><td>–</td><td>" + (minst ? "minst " : "inntil ") + grense + " %</td><td>–</td></tr>";
     ok = minst ? andel >= 20 - 1e-9 : andel <= grense + 1e-9;
-    return "<tr><th scope=\"row\">" + navn + "</th><td>" + pctFmt.format(andel) + " %</td><td>" + (minst ? "minst " : "inntil ") + grense + " %</td><td>" + (ok ? "Innenfor" : "Utenfor") + "</td></tr>";
+    var vist = pctFmt.format(andel);
+    // Vis 2 desimaler når avrunding til 1 desimal ellers skjuler at andelen er utenfor grensen.
+    if (!ok && vist === pctFmt.format(grense)) vist = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(andel);
+    return "<tr><th scope=\"row\">" + navn + "</th><td>" + vist + " %</td><td>" + (minst ? "minst " : "inntil ") + grense + " %</td><td>" + (ok ? "Innenfor" : "Utenfor") + "</td></tr>";
   }
 
   function render() {
@@ -389,7 +395,7 @@
     html += "<dt>Variable utgifter</dt><dd id=\"r-variable\">" + kr(c.variable) + " (" + pct(c.variable, i) + " av inntekt)</dd>";
     html += "<dt>Sparing / buffer</dt><dd id=\"r-sparing\">" + kr(c.sparing) + " (" + pct(c.sparing, i) + " av inntekt)</dd>";
     html += "<dt>Månedlig " + (c.overskudd < -0.5 ? "underskudd" : "overskudd") + "</dt><dd id=\"r-mnd\">" + kr(c.overskudd) + "</dd>";
-    html += "<dt>" + (c.aar < -0.5 ? "Årsunderskudd" : "Årsoverskudd") + " (× 12)</dt><dd id=\"r-aar\">" + kr(c.aar) + "</dd>";
+    html += "<dt>" + (c.aar < -0.5 && Math.abs(c.overskudd) > 0.5 ? "Årsunderskudd" : "Årsoverskudd") + " (× 12)</dt><dd id=\"r-aar\">" + kr(Math.abs(c.overskudd) <= 0.5 ? 0 : c.aar) + "</dd>";
     html += "<dt>Anbefalt 3-måneders buffer (3 × månedlige utgifter)</dt><dd id=\"r-buffer\">" + kr(c.buffer) + "</dd>";
     html += "</dl>";
     html += "<h3>50/30/20-sjekk</h3>";

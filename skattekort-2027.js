@@ -20,7 +20,9 @@
   function num(v, label, opt) {
     opt = opt || {};
     if (v === undefined || v === null || String(v).trim() === "") return opt.def !== undefined ? opt.def : 0;
-    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    var s = String(v).trim().replace(/[\s\u00a0\u202f]/g, "");
+    if (/^\+?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
+    s = s.replace(",", ".");
     var n = Number(s);
     if (!isFinite(n)) throw SkattError(label + ": skriv inn et gyldig tall.");
     if (n < 0) throw SkattError(label + ": kan ikke være negativt.");

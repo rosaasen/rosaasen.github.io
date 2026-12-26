@@ -10,42 +10,42 @@
   var S = "https://buy.stripe.com/";
 
   var P = {
-    privat: { u: S + "dRm9AS3Fc2Yt7Gldhm77O00", n: "Privatøkonomi og Boliglån 2027", p: T("299 kr", "299 NOK"),
+    privat: { u: S + "dRm9AS3Fc2Yt7Gldhm77O00", n: "Privatøkonomi og Boliglån 2027", p: ["299 kr", "299 NOK"],
       no: "Excel-arbeidsbok med seks faner (dashboard, forutsetninger, boliglån mot sparing, foreldrepermisjon, kontantstrøm januar–desember 2027, strøm og bil), bruksanvisning (PDF) og README.",
       en: "Excel workbook with six sheets (dashboard, assumptions, mortgage vs. saving, parental leave, monthly 2027 cash flow, power and car), a PDF guide and a README. In Norwegian." },
-    skattepakke: { u: S + "3cIdR86Ro42x3q52CI77O01", n: "Årsoppgjør- og Skattepakke 2026/2027 (ENK & AS)", p: T("390 kr", "390 NOK"),
-      no: "Fire Excel-ark (lønn mot utbytte, kjøregodtgjørelse og firmabil, MVA-avstemming og bilagssjekk, likviditet og skattebuffer for ENK), brukerveiledning (PDF) og README.",
+    skattepakke: { u: S + "3cIdR86Ro42x3q52CI77O01", n: "Årsoppgjør- og Skattepakke 2026/2027 (ENK & AS)", p: ["390 kr", "390 NOK"],
+      no: "Fire Excel-filer (lønn mot utbytte, kjøregodtgjørelse og firmabil, MVA-avstemming og bilagssjekk, likviditet og skattebuffer for ENK), brukerveiledning (PDF) og README.",
       en: "Four Excel workbooks (salary vs. dividend, mileage and company car, VAT reconciliation, liquidity and tax buffer), a PDF guide and a README. In Norwegian." },
-    bygg: { u: S + "6oU3cu8ZwbuZ4u95OU77O02", n: "ByggKalk v1 – Kalkyleverktøy for byggeoppdrag", p: T("390 kr", "390 NOK"),
+    bygg: { u: S + "6oU3cu8ZwbuZ4u95OU77O02", n: "ByggKalk v1 – Kalkyleverktøy for byggeoppdrag", p: ["390 kr", "390 NOK"],
       no: "Excel-kalkyle for byggeoppdrag, forhåndsvisning (PDF) og LES_MEG.",
       en: "Excel estimating tool for building jobs, a PDF preview and a readme. In Norwegian." },
-    cs2: { u: S + "dRm4gyejQ6aF7Glelq77O03", n: "CS2 Frametime Guide 2027", p: T("9 USD", "$9"),
+    cs2: { u: S + "dRm4gyejQ6aF7Glelq77O03", n: "CS2 Frametime Guide 2027", p: ["9 USD", "$9"],
       no: "ZIP med 12 filer: PDF-guider på engelsk og norsk, sjekklister for Windows 11, BIOS, AMD og NVIDIA, START-HERE og et diagnoseskript som kun leser.",
       en: "ZIP with 12 files: PDF guides in English and Norwegian, checklists for Windows 11, BIOS, AMD and NVIDIA, a START-HERE file and a read-only diagnostic script." },
-    desk: { u: S + "9B67sKcbI1Up1hXelq77O04", n: "SKÅDIS & Gridfinity 3D Desk Pack", p: T("14 USD", "$14"),
-      no: "6 STL-filer (tre til SKÅDIS, to til Gridfinity, én kabelklips under bordet) med utskriftsinnstillinger.",
-      en: "6 STL files (three for SKÅDIS, two for Gridfinity, one under-desk cable clip) with print settings." },
-    ev: { u: S + "28E3cucbI9mR8Kpdhm77O05", n: "EV Charger 3D Holders Pack", p: T("9 USD", "$9"),
-      no: "Tre veggholdere for Zaptec Go, Easee og Type 2 (STL og STEP) og en guide til utskrift og montering.",
-      en: "Three wall holders for Zaptec Go, Easee and Type 2 (STL and STEP) plus a print and mounting guide." },
-    finance: { u: S + "8x2eVc3Fc6aF0dT3GM77O06", n: "2027 Finance & Habit System (Excel)", p: T("14 USD", "$14"),
+    desk: { u: S + "9B67sKcbI1Up1hXelq77O04", n: "SKÅDIS & Gridfinity 3D Desk Pack", p: ["14 USD", "$14"],
+      no: "6 STL-filer (tre til SKÅDIS, to til Gridfinity, én kabelklips under bordet) med utskriftsinnstillinger. Modellene er digitalt kontrollert (tette STL-filer), men ikke fysisk testprintet ennå. Print en prøvedel og sjekk toleransene først.",
+      en: "6 STL files (three for SKÅDIS, two for Gridfinity, one under-desk cable clip) with print settings. The models have been checked digitally (watertight STL files) but have not yet been physically test-printed. Print a test part and check the tolerances first." },
+    ev: { u: S + "28E3cucbI9mR8Kpdhm77O05", n: "EV Charger 3D Holders Pack", p: ["9 USD", "$9"],
+      no: "Tre veggholdere for Zaptec Go, Easee og Type 2 (STL og STEP) og en guide til utskrift og montering. Modellene er digitalt kontrollert (tette STL/STEP-filer), men ikke fysisk testprintet ennå. Print en prøvedel og sjekk passformen mot egen plugg og kabel først.",
+      en: "Three wall holders for Zaptec Go, Easee and Type 2 (STL and STEP) plus a print and mounting guide. The models have been checked digitally (watertight STL/STEP files) but have not yet been physically test-printed. Print a test part and check the fit with your own plug and cable first." },
+    finance: { u: S + "8x2eVc3Fc6aF0dT3GM77O06", n: "2027 Finance & Habit System (Excel)", p: ["14 USD", "$14"],
       no: "Engelsk Excel-system for økonomi og vaner i 2027, med dashboard.",
       en: "English Excel system for money and habits in 2027, with a dashboard." },
-    lonn: { u: S + "bJebJ04JgeHb0dT5OU77O07", n: "Lønn, Skatt & Skattekort 2027", p: T("199 kr", "199 NOK"),
+    lonn: { u: S + "bJebJ04JgeHb0dT5OU77O07", n: "Lønn, Skatt & Skattekort 2027", p: ["199 kr", "199 NOK"],
       no: "Excel-arbeidsbok med fem faner (oversikt, skatteberegning, pendler og reise, månedslønn og feriepenger, satser), bruksanvisning (PDF) og LES_MEG.",
       en: "Excel workbook with five sheets (overview, tax calculation, commuting, monthly pay and holiday pay, rates), a PDF guide and a readme. In Norwegian." },
-    faktura: { u: S + "28E9AScbIaqV9Otcdi77O08", n: "Faktura-, Purre- og Inkassopakke for små AS/ENK 2027", p: T("290 kr", "290 NOK"),
+    faktura: { u: S + "28E9AScbIaqV9Otcdi77O08", n: "Faktura-, Purre- og Inkassopakke for små AS/ENK 2027", p: ["290 kr", "290 NOK"],
       no: "Excel-fakturamal med KID, maler i DOCX og PDF for purring, inkassovarsel (§ 9) og betalingsoppfordring (§ 10), sjekkliste for salgsdokument og LES_MEG.",
       en: "Excel invoice template with KID, DOCX and PDF templates for reminders and Norwegian debt-collection notices, a checklist and a readme. In Norwegian." },
-    ada: { u: S + "cNi6oGb7E0Ql4u9elq77O09", n: "ADA Pay Merchant Kit v1 (Cardano Preprod Testnet)", p: T("19 USD", "$19"),
+    ada: { u: S + "cNi6oGb7E0Ql4u9elq77O09", n: "ADA Pay Merchant Kit v1 (Cardano Preprod Testnet)", p: ["19 USD", "$19"],
       no: "Startpakke for butikk på Cardano Preprod (testnett, ikke mainnet): TypeScript-kildekode, engelsk README og guide, MIT-lisens.",
       en: "Merchant starter kit for Cardano Preprod (testnet only, no mainnet): TypeScript source, English README and guide, MIT license." }
   };
 
   var APPS = [
-    ["Norskprøve-trener", "https://norskprove-trener.apps.grok.bot", T("Øv til Norskprøven A2–B2.", "Practice for the Norwegian language test, A2–B2.")],
-    ["Klagehjelpen", "https://klagehjelpen.apps.grok.bot", T("Ferdig klagebrev med lovhenvisninger.", "Complaint letters with legal references (Norwegian).")],
-    ["Teoriprøven klasse B", "https://teoriproven-b.apps.grok.bot", T("Øv til teoriprøven for bil.", "Practice the Norwegian driving theory test.")]
+    ["Norskprøve-trener", "https://norskprove-trener.apps.grok.bot", ["Øv til Norskprøven A2–B2. 10 oppgaver er gratis. Full tilgang: 79 kr for 1 måned eller 299 kr til du har bestått.", "Practice for the Norwegian language test, A2–B2. 10 tasks are free. Full access: 79 NOK for 1 month or 299 NOK until you pass."]],
+    ["Klagehjelpen", "https://klagehjelpen.apps.grok.bot", ["Ferdig klagebrev med lovhenvisninger. 79 kr per brev, ingen abonnement.", "Complaint letters with legal references (Norwegian). 79 NOK per letter, no subscription."]],
+    ["Teoriprøven klasse B", "https://teoriproven-b.apps.grok.bot", ["Øv til teoriprøven for bil.", "Practice the Norwegian driving theory test."]]
   ];
 
   // Sidenavn -> [pakker, kort om siden (no), kort om siden (en)]
@@ -66,7 +66,7 @@
     "mva-kalkulator": [["skattepakke"], "Du ser på MVA-kalkulatoren.", ""],
     "formuesskatt-2027": [["skattepakke"], "Du ser på formuesskattkalkulatoren.", ""],
     "utbytte-vs-lonn-2027": [["skattepakke"], "Du ser på lønn mot utbytte.", ""],
-    "timepris-bygg-kalkulator": [["bygg"], "Du ser på timeprisskalkulatoren for bygg.", ""],
+    "timepris-bygg-kalkulator": [["bygg"], "Du ser på timepriskalkulatoren for bygg.", ""],
     "oppussing-budsjett-kalkulator": [["bygg"], "Du ser på oppussingskalkulatoren.", ""],
     "elbil-lading": [["ev"], "Du ser på ladekalkulatoren for elbil.", ""],
     "cs2-config": [["cs2"], "Du ser på CS2-konfigverktøyet.", "You're on the CS2 config tool."],
@@ -84,25 +84,25 @@
   // Svar bygges av blokker: tekst (streng) eller lenke {a: tekst, h: adresse, btn: kjøpsknapp}
   function link(a, h, btn) { return { a: a, h: h, btn: !!btn }; }
   function product(k, withText) {
-    var x = P[k], out = [x.n + " – " + x.p + (withText === false ? "" : ": " + (EN ? x.en : x.no))];
-    out.push(link(T("Kjøp ", "Buy ") + "(" + x.p + ")", x.u, true));
+    var x = P[k], pr = EN ? x.p[1] : x.p[0], out = [x.n + " – " + pr + (withText === false ? "" : ": " + (EN ? x.en : x.no))];
+    out.push(link(T("Kjøp ", "Buy ") + "(" + pr + ")", x.u, true));
     return out;
   }
   function mail(text) { return [text, link(MAIL, "mailto:" + MAIL)]; }
   function allProducts() {
     var out = [T("Alle 10 pakker (engangsbetaling, åpner i Stripe):", "All 10 packs (one-time payment, opens in Stripe):")];
-    Object.keys(P).forEach(function (k) { out.push(link(P[k].n + " – " + P[k].p, P[k].u)); });
+    Object.keys(P).forEach(function (k) { out.push(link(P[k].n + " – " + (EN ? P[k].p[1] : P[k].p[0]), P[k].u)); });
     return out;
   }
   function pack() {
-    if (!page[0].length) return allProducts();
+    var keys = page[0].length ? page[0] : Object.keys(P);
     var out = [];
-    page[0].forEach(function (k) { out = out.concat(product(k)); });
+    keys.forEach(function (k) { out = out.concat(product(k)); });
     return out;
   }
   function payment() {
-    return [T("Du betaler i Stripe Checkout med kort, eller Apple Pay / Google Pay når kassen viser det på enheten din. Etter betaling viser Stripe en bekreftelsesside med lenke til umiddelbar digital nedlasting. Ingenting sendes i posten.",
-      "You pay in Stripe Checkout by card, or Apple Pay / Google Pay when the checkout offers it on your device. After payment, Stripe's confirmation page shows the link for instant digital download. Nothing is shipped."),
+    return [T("Du betaler i Stripe Checkout med kort, eller Apple Pay / Google Pay når kassen viser det på enheten din. Kassen viser hvilke betalingsmåter som gjelder for deg, også om Vipps eller PayPal tilbys. Etter betaling viser Stripe en bekreftelsesside med lenke til umiddelbar digital nedlasting. Ingenting sendes i posten.",
+      "You pay in Stripe Checkout by card, or Apple Pay / Google Pay when the checkout offers it on your device. The checkout shows which payment methods apply to you, including whether Vipps or PayPal is offered. After payment, Stripe's confirmation page shows the link for instant digital download. Nothing is shipped."),
       T("Får du ikke lastet ned? Skriv til oss med e-posten du brukte i kassen:", "Download not working? Email us from the address you used at checkout:"), link(MAIL, "mailto:" + MAIL)];
   }
   function refund() {
@@ -124,7 +124,7 @@
   }
   function apps() {
     var out = [T("Våre tre apper (gratis å prøve):", "Our three apps (free to try):")];
-    APPS.forEach(function (a) { out.push(link(a[0], a[1])); out.push(a[2]); });
+    APPS.forEach(function (a) { out.push(link(a[0], a[1])); out.push(T(a[2][0], a[2][1])); });
     return out;
   }
   function which() {
@@ -134,35 +134,104 @@
       "Pick by need: CS2 performance → Frametime Guide ($9). 3D printing → Desk Pack ($14) or EV Holders ($9). Money and habits in English → Finance & Habit System ($14). Cardano testnet development → ADA Pay Kit ($19). The Norwegian finance packs are listed under prices.")];
   }
 
-  var TOPICS = [
-    [/angre|refund|retur|return|pengene tilbake|money back|§ ?22|withdraw(al)?\b|cancel/, refund],
-    [/support|kontakt|contact|e-?post|email|mail|hjelp|help|menneske|human|telefon|phone|\bring\b|adresse|address|virker ikke|not work|problem/, support],
-    [/betal|\bkort\b|apple|google ?pay|vipps|stripe|nedlast|download|levering|deliver|\bpay(ment)?\b|checkout|faktura for kjøp/, payment],
-    [/personvern|privacy|lagre|store|cookie|data\b|gdpr/, privacy],
-    [/\bapp(s|er|ene)?\b|norskprøv|norwegian test|klage|complain|teoripr|driving|førerkort/, apps],
-    [/alle (pakk|produkt|pris)|all (pack|product|price)|prisliste|price list|oversikt|overview/, allProducts],
-    [/hvilken|passer|anbefal|which|recommend|suit|fits/, which],
+  function receipt() {
+    return mail(T("Kvittering for kjøpet kommer fra Stripe. Trenger du faktura eller finner du ikke kvitteringen, skriv til oss med e-posten du brukte i kassen:",
+      "The receipt for your purchase comes from Stripe. If you need an invoice or cannot find the receipt, email us from the address you used at checkout:"));
+  }
+  function vat() {
+    return [T("ROSÅSEN AS er ikke registrert i Merverdiavgiftsregisteret. Prisene er uten merverdiavgift, og det kommer ingen merverdiavgift i tillegg.",
+      "ROSÅSEN AS is not registered for Norwegian VAT. Prices are without VAT, and no VAT is added.")];
+  }
+  function subscription() {
+    return [T("Nei. Pakkene er engangskjøp. Det er ikke et abonnement, og ingenting fornyes automatisk. Klagehjelpen koster 79 kr per brev, uten abonnement. Norskprøve-trener har full tilgang for 79 kr i 1 måned eller 299 kr til du har bestått; se vilkårene i appen.",
+      "No. The packs are one-time purchases. There is no subscription and nothing renews automatically. Klagehjelpen costs 79 NOK per letter, with no subscription. Norskprøve-trener offers full access for 79 NOK for 1 month or 299 NOK until you pass; see the terms in the app.")];
+  }
+  function files() {
+    return [T("Regnearkene er .xlsx-filer uten makroer. De er testet i LibreOffice Calc. Microsoft Excel og Google Sheets er ikke testet separat.",
+      "The spreadsheets are .xlsx files without macros. They are tested in LibreOffice Calc. Microsoft Excel and Google Sheets have not been tested separately.")];
+  }
+  function license() {
+    return [T("Du kan bruke filene privat eller i egen virksomhet, men ikke selge, dele eller legge dem ut for andre. Unntak: filer med egen åpen lisens, som MIT-lisensen i ADA Pay Merchant Kit v1.",
+      "You may use the files privately or in your own business, but not sell, share or publish them for others. Exception: files with their own open license, such as the MIT license in ADA Pay Merchant Kit v1."),
+      link(T("Kjøpsvilkår", "Terms of Purchase (Norwegian)"), "/kjopsvilkar.html")];
+  }
+  function printed() {
+    return [T("EV-holderne og SKÅDIS/Gridfinity-modellene er digitalt kontrollert (tette STL/STEP-filer), men ikke fysisk testprintet ennå. Print en prøvedel og sjekk toleranser og passform først.",
+      "The EV holders and the SKÅDIS/Gridfinity models have been checked digitally (watertight STL/STEP files), but they have not yet been physically test-printed. Print a test part and check tolerances and fit first.")]
+      .concat(product("desk")).concat(product("ev"));
+  }
+  // HB-15: gateadressen skal bare stå i kjopsvilkar.html og personvern.html, så svaret lenker dit.
+  function currency() {
+    return [T("Fem pakker er priset i norske kroner og fem i amerikanske dollar. Pris og valuta står ved hver pakke og i Stripe-kassen.",
+      "Prices are shown in US dollars on the English pages: CS2 Frametime Guide $9, EV Charger Holders $9, 3D Desk Pack $14, Finance & Habit System $14, ADA Pay Merchant Kit v1 $19. The Norwegian packs are priced in NOK. The price and currency are shown at checkout.")];
+  }
+  function terms() {
+    return [T("Kjøpsvilkårene for ROSÅSEN AS:", "The Terms of Purchase (in Norwegian):"), link(T("Kjøpsvilkår", "Terms of Purchase (Norwegian)"), "/kjopsvilkar.html"),
+      link(T("Personvern", "Privacy Policy (Norwegian)"), "/personvern.html")];
+  }
+  function address() {
+    return [T("ROSÅSEN AS, org.nr 938 915 741. Forretningsadressen står i kjøpsvilkårene:", "ROSÅSEN AS, org. no. 938 915 741. The business address is listed in the terms of purchase:"),
+      link(T("Kjøpsvilkår", "Terms of Purchase (Norwegian)"), "/kjopsvilkar.html")].concat(mail(T("Kontakt oss på e-post:", "Contact us by email:")));
+  }
+
+  var PRODUCTS = [
     [/skattepakke|årsoppgj|utbytte|dividend|\bmva\b|\bvat\b|\benk\b|formue/, "skattepakke"],
     [/skatt|skattekort|\blønn|salary|\btax|feriepeng|pendler|reisefradrag/, "lonn"],
     [/bolig|lån|mortgage|budsjett|budget|sparing|privatøkonomi/, "privat"],
     [/faktura|invoice|purr|inkasso|kid\b/, "faktura"],
     [/bygg|tømrer|håndverk|oppussing|timepris|byggkalk/, "bygg"],
-    [/cs2|counter|frametime|fps|launch option|edpi/, "cs2"],
+    [/cs2|counter|frametime|fps|launch option|edpi|diagnostic|diagnoseskript|script/, "cs2"],
     [/zaptec|easee|type ?2|\bev\b|elbil|lader|charger/, "ev"],
     [/skådis|skadis|gridfinity|stl\b|3d|desk/, "desk"],
     [/ada\b|cardano|preprod/, "ada"],
-    [/habit|finance|vane/, "finance"],
-    [/kalkulator|calculator|gratis|free|verktøy|tool/, calculators],
-    [/pris|koster|price|cost|how much|hvor mye/, function () { return page[0].length ? pack() : allProducts(); }],
-    [/innhold|får jeg|pakke|pack|what.?s in|include|get\b/, pack]
+    [/habit|finance|vane/, "finance"]
   ];
 
+  var TOPICS = [
+    [/mainnet|testnet|testnett/, "ada"],
+    [/currency|valuta|\busd\b|dollars?|\bnok\b/, currency],
+    [/\bterms\b|vilkår|vilkar|kj[øo]psvilk/, terms],
+    // Kvittering/faktura for eget kjøp (HB-03), før refusjon og betaling
+    [/kvittering|kvitering|receipt|reciept|recipt|faktura for (kj[øo]pet|kj[øo]p)|faktua|invoice for (my |the |your )?(purchase|order)/, receipt],
+    [/angre|refund|refnd|refunsjon|refusjon|retur|return|pengene tilbake|money back|§ ?22|withdraw(al)?\b|cancel/, refund],
+    [/abonnement|abonnemnt|abonnemang|abonnere|subscription|subscribe|forny|renew/, subscription],
+    [/\bmva\b.*\b(pris|prisen|inkludert|inkl|kommer|p[åa])|\b(pris|prisen).*\bmva\b|\bvat\b|merverdi/, vat],
+    [/lisens|license|licence|\bmit\b|resale|videreselg|videresalg|selge .{0,20}videre|resell|kommersiell|commercial/, license],
+    [/excel|exel|libreoffice|google ?sheets|\bsheets\b|kompatib|compatible|\bmac\b/, files],
+    [/test(ed|et)? ?(print|på en ekte|on a real)|real printer|physically|fysisk test|testprint|ekte printer|printer\?|printet\?/, printed],
+    [/betal|\bkort\b|apple ?pay|google ?pay|vipps|paypal|stripe|nedlast|last\w* ned|last\w* (jeg|du|man) ned|download|downlod|levering|deliver|\bpay(ment)?\b|checkout|f[åa]r jeg fil|get (the |my )?files?|etter kj[øo]p|after (my |the )?purchase|ship|posten|physical item|fysisk/,
+      payment],
+    [/personvern|privacy|lagre|store|cookie|data\b|gdpr/, privacy],
+    [/\bapp(s|er|ene)?\b|norskprøv|norwegian test|klage|complain|teoripr|driving|førerkort/, apps],
+    [/alle (pakk|produkt|pris)|all (pack|product|price)|prisliste|price list|oversikt|overview/, allProducts],
+    [/hvilken|passer|anbefal|velge|which|recommend|suit|fits/, which]
+  ].concat(PRODUCTS).concat([
+    [/kalkulator|calculator|gratis|free|verktøy|tool/, calculators],
+    [/adresse|address|organisasjonsnummer|org\.? ?nr/, address],
+    [/support|supprt|suport|kontakt|contact|e-?post|email|mail|(?<!klage)hjelp|help|menneske|human|telefon|phone|\bring\w*|virker ikke|not work|problem/, support],
+    [/pris|koster|price|cost|how much|hvor mye/, function () { return page[0].length ? pack() : allProducts(); }],
+    [/innhold|hva f[åa]r jeg|pakke|pack|what.?s in|include/, pack]
+  ]);
+
+  var PAGE_EN = EN;
   function answer(q) {
     var s = q.toLowerCase();
+    // HB-11: svarspråk følger spørsmålet når det er tydelig, ellers siden.
+    EN = PAGE_EN;
+    if (/\b(the|what|what's|how|can|do|does|is|are|my|refund|download|price|which|you|your)\b/.test(s) && !/[æøå]|\b(hva|hvordan|kan|jeg|er|og|hvilken|dere|deres)\b/.test(s)) EN = true;
+    else if (/[æøå]|\b(hva|hvordan|kan|jeg|er|og|hvilken|dere|deres|koster|pakken|pakke)\b/.test(s)) EN = false;
+    var res = null, hit = -1;
     for (var i = 0; i < TOPICS.length; i++) {
-      if (TOPICS[i][0].test(s)) return typeof TOPICS[i][1] === "string" ? product(TOPICS[i][1]) : TOPICS[i][1]();
+      if (TOPICS[i][0].test(s)) { hit = i; res = typeof TOPICS[i][1] === "string" ? product(TOPICS[i][1]) : TOPICS[i][1](); break; }
     }
-    return mail(T("Det har jeg ikke et sikkert svar på. Prøv en av knappene, eller send spørsmålet til:", "I don't have a reliable answer to that. Try one of the buttons, or send your question to:"));
+    if (!res) return mail(T("Det har jeg ikke et sikkert svar på. Prøv en av knappene, eller send spørsmålet til:", "I don't have a reliable answer to that. Try one of the buttons, or send your question to:"));
+    // HB-13: kombispørsmål (f.eks. pris + angrerett) får også den navngitte pakken.
+    if (TOPICS[hit][1] === refund && /koster|pris|price|cost|how much/.test(s)) {
+      for (var j = 0; j < PRODUCTS.length; j++) {
+        if (PRODUCTS[j][0].test(s)) { res = res.concat(product(PRODUCTS[j][1])); break; }
+      }
+    }
+    return res;
   }
 
   var CSS = [
@@ -257,7 +326,7 @@
       pending = false;
       if (!panel.hidden) return;
       var r = open.getBoundingClientRect(), hit = false;
-      var els = document.querySelectorAll('a[href*="buy.stripe.com"], a.btn, button[type="submit"]:not(.rb-hb-send)');
+      var els = document.querySelectorAll('a[href*="buy.stripe.com"], a.btn, button:not(.rb-hb-send):not(.rb-hb-q):not(.rb-hb-x), input:not(.rb-hb-in), select, textarea, summary, label, footer a, .rel-kort');
       for (var i = 0; i < els.length && !hit; i++) {
         var b = els[i].getBoundingClientRect();
         hit = b.width > 0 && b.right > r.left && b.left < r.right && b.bottom > r.top && b.top < r.bottom;

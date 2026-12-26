@@ -119,9 +119,16 @@ const PRODUCTS = {
     "ankomst-tredjeland-selskap": false,
     "utenfor": false
   };
+  // Norsk tusenskille: «600.000», «1.200.000», «1.200.000,50», «600 000». «600.50» er desimalpunktum.
+  function normTall(v) {
+    if (typeof v !== "string") return v;
+    var s = v.trim().replace(/[\s\u00a0\u202f]/g, "");
+    if (/^[+-]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
+    return s.replace(",", ".");
+  }
   function num(v) {
     if (v === undefined || v === null || v === "") return undefined;
-    var n = Number(v);
+    var n = Number(normTall(v));
     return Number.isFinite(n) ? n : undefined;
   }
 
@@ -526,7 +533,7 @@ const PRODUCTS = {
       var out = document.getElementById("ut-fly");
       try {
         var kans = fFly.elements.hendelse.value === "kansellering";
-        var h = +fFly.elements.timer.value || 0, m = +fFly.elements.minutter.value || 0;
+        var h = +normTall(fFly.elements.timer.value) || 0, m = +normTall(fFly.elements.minutter.value) || 0;
         var r = eu261({
           event: fFly.elements.hendelse.value,
           band: fFly.elements.avstand.value,
