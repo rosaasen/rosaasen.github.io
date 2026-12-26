@@ -9,9 +9,9 @@
 const PRODUCTS = {
   teoriproven:   { live: true, url: "https://teoriproven-b.apps.grok.bot",                label: "Åpne Teoriprøven", cta: "Åpne Teoriprøven", name: "Teoriprøven" },
   klagehjelpen:  { live: true, url: "https://klagehjelpen.apps.grok.bot",                 label: "Åpne Klagehjelpen", cta: "Lag ferdig brev i Klagehjelpen", name: "Klagehjelpen" },
-  skattepakke:   { live: true,  url: "https://buy.stripe.com/3cIdR86Ro42x3q52CI77O01",     label: "Kjøp Skattepakken (390 kr)", cta: "Kjøp Årsoppgjør- og Skattepakke (390 kr)", name: "Skattepakken" },
-  byggkalk:      { live: true,  url: "https://buy.stripe.com/6oU3cu8ZwbuZ4u95OU77O02",     label: "Kjøp ByggKalk (390 kr)", cta: "Kjøp ByggKalk v1 (390 kr)", name: "ByggKalk" },
-  privatokonomi: { live: true,  url: "https://buy.stripe.com/dRm9AS3Fc2Yt7Gldhm77O00",     label: "Kjøp Privatøkonomi og Boliglån (299 kr)", cta: "Kjøp Privatøkonomi og Boliglån (299 kr)", name: "Privatøkonomi og Boliglån" }
+  skattepakke:   { live: true,  url: "https://buy.stripe.com/6oUdR9eip0cSe17dqk1Jm02",     label: "Kjøp Skattepakken (390 kr)", cta: "Kjøp Årsoppgjør- og Skattepakke (390 kr)", name: "Skattepakken" },
+  byggkalk:      { live: true,  url: "https://buy.stripe.com/4gMaEX5LT4t8f5bae81Jm03",     label: "Kjøp ByggKalk (390 kr)", cta: "Kjøp ByggKalk v1 (390 kr)", name: "ByggKalk" },
+  privatokonomi: { live: true,  url: "https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01",     label: "Kjøp Privatøkonomi og Boliglån (299 kr)", cta: "Kjøp Privatøkonomi og Boliglån (299 kr)", name: "Privatøkonomi og Boliglån" }
 };
 
 /* ROSÅSEN AS – gratisverktøy. Ren vanilla JS, ingen avhengigheter.
