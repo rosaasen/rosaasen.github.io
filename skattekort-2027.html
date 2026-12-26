@@ -82,6 +82,28 @@
   .tool > h2 { margin-bottom: .4rem; }
   form { margin-top: .9rem; }
 }
+
+/* FM-228: eksempel fra pakken, tilbud rett etter resultatet, tydeligere forskjell gratis/betalt. */
+.fm228-ekslenke { font-size: .95rem; margin-top: .45rem !important; padding-top: .45rem; border-top: 1px solid var(--line); }
+.fm228-tilbud { margin: .9rem 0 1.1rem; padding: .8rem .9rem .85rem; border: 2px solid #b5651d; border-radius: var(--radius); background: #fffaf3; }
+.fm228-tilbud p { margin: 0 0 .45rem; }
+.fm228-tilbud .fm228-t { font-weight: 700; font-size: 1.05rem; }
+.fm228-tilbud ul { margin: .2rem 0 .6rem; padding-left: 1.15rem; }
+.fm228-tilbud li { margin: .15rem 0; }
+.fm228-tilbud .btn { display: block; width: 100%; text-align: center; }
+.fm228-tilbud .fm228-mer { display: inline-block; margin-top: .45rem; font-size: .95rem; }
+.fm228-trygg { color: var(--muted); font-size: .88rem; margin: .45rem 0 0 !important; }
+.fm228-eks { margin-top: 1.25rem; max-width: 44rem; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid #b5651d; border-radius: var(--radius); padding: 1rem 1.1rem; }
+.fm228-eks h2 { font-size: 1.3rem; margin-top: 0; }
+.fm228-eks h3 { font-size: 1.05rem; margin: .9rem 0 .35rem; }
+.fm228-eks .tablewrap { overflow-x: auto; }
+.fm228-eks table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.fm228-eks th, .fm228-eks td { text-align: left; padding: .38rem .45rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.fm228-eks td.n, .fm228-eks th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fm228-eks tr.fm228-svar td, .fm228-eks tr.fm228-svar th { font-weight: 700; }
+.fm228-eks .btn { display: block; width: 100%; text-align: center; margin-top: .6rem; }
+.fm228-diff td:first-child, .fm228-diff th:first-child { width: 38%; }
+#fm228-eksempel, #kjop-lonn { scroll-margin-top: .6rem; }
 </style>
 <script type="application/ld+json">
 {
@@ -167,11 +189,7 @@
   <section class="fm210-topp" aria-label="Gratis kalkulator og Excel-pakken">
     <div class="fm210-boks">
       <p class="fm210-gratis"><a href="#form-skatt">Gratis kalkulator: regn ut skatt og trekk for 2027 ↓</a></p>
-      <div class="fm222-kjoprad">
-        <p class="fm210-navn">Excel-pakken · <span class="fm210-pris">199 kr</span></p>
-        <a class="btn" id="cta-lonn-topp" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
-      </div>
-      <p class="fm210-trygg">Engangsbetaling · ROSÅSEN AS, org.nr. <span class="fm210-pris">938 915 741</span> · <a href="kjopsvilkar.html">Kjøpsvilkår</a></p>
+      <p class="fm228-ekslenke">Vil du se om skattekortet trekker riktig gjennom året? <a href="#fm228-eksempel">Se eksempel fra Excel-pakken (199 kr) ↓</a></p>
     </div>
   </section>
 
@@ -212,11 +230,51 @@
       <button type="submit">Beregn skatt</button>
     </form>
     <div id="ut-skatt" class="result" role="status" aria-live="polite" hidden></div>
+    <section class="fm228-eks" id="fm228-eksempel" aria-labelledby="h-fm228-eks">
+      <h2 id="h-fm228-eks">Eksempel fra Excel-pakken: trekker skattekortet riktig?</h2>
+      <p>Den gratis kalkulatoren gir årsskatt og et estimat av trekket. Den spør ikke hva skattekortet ditt faktisk trekker. Excel-pakken sammenligner beregnet skatt med trekket ditt og viser forventet restskatt eller penger tilbake, og hvilken trekkprosent som gir riktig skatt.</p>
+      <p class="note">Eksempelet står i bruksanvisningen i pakken og er regnet på nytt i LibreOffice Calc 26.12.2026: inntektsår 2027, årslønn 600 000 kr, feriepenger 61 200 kr, gjeldsrenter 80 000 kr, 35 km én vei til jobb, 230 arbeidsdager, skattekort med 32 % trekk, halv skatt i desember.</p>
+      <div class="tablewrap">
+      <table class="fm228-diff">
+        <thead><tr><th scope="col">Skattekort-sjekk</th><th scope="col" class="n">Eksempel</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Beregnet skatt for 2027</th><td class="n">123 540 kr</td></tr>
+          <tr><th scope="row">Reisefradrag (35 km én vei)</th><td class="n">18 590 kr</td></tr>
+          <tr><th scope="row">Trekk i året med 32 %</th><td class="n">168 615 kr</td></tr>
+          <tr class="fm228-svar"><th scope="row">Resultat</th><td class="n">45 076 kr tilbake</td></tr>
+          <tr class="fm228-svar"><th scope="row">Trekkprosent som gir riktig skatt</th><td class="n">23,4 %</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>Utbetalt lønn måned for måned (samme eksempel)</h3>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">Måned</th><th scope="col" class="n">Forskuddstrekk</th><th scope="col" class="n">Netto utbetalt</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Januar (vanlig måned)</th><td class="n">16 000 kr</td><td class="n">34 000 kr</td></tr>
+          <tr><th scope="row">Juni (ferietrekk og trekkfrie feriepenger)</th><td class="n">615 kr</td><td class="n">62 508 kr</td></tr>
+          <tr><th scope="row">Desember (halv skatt)</th><td class="n">8 000 kr</td><td class="n">42 000 kr</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Pakken viser alle tolv månedene, med bonus, ferietrekk, feriepenger og halv skatt i november eller desember. Endring av skattekort gjør du selv på skatteetaten.no.</p>
+      <a class="btn" id="cta-lonn-eks" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
+      <p class="fm228-trygg">Engangskjøp, ikke abonnement · Vipps, kort eller Klarna hos Stripe · Nedlastingslenke på Stripes bekreftelsesside etter betaling · <a href="#kjop-lonn">Se hele innholdet</a></p>
+    </section>
+
     <section class="cta-blokk result kjop-pakke" id="kjop-lonn" aria-labelledby="h-kjop-lonn">
       <p class="kjop-dyn" id="kjop-dyn-skatt">Regn ut skatten din over. Da viser denne linjen beregnet skatt og netto utbetalt per måned, og hva Excel-pakken kan regne videre på.</p>
       <h2 id="h-kjop-lonn">Lønn, Skatt &amp; Skattekort 2027 (Arbeidstaker &amp; Pendler)</h2>
-      <p class="kjop-pris"><strong>199 kr</strong> · engangsbetaling, ingen abonnement</p>
-      <p class="cta-row kjop-hurtig"><a class="btn" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp nå (199 kr)</a></p>
+      <p class="kjop-pris"><strong>199 kr</strong> · engangskjøp, ingen abonnement</p>
+      <h3>Dette gjør Excel-pakken som den gratis kalkulatoren ikke gjør</h3>
+      <ul>
+        <li>Skattekort-sjekk: skriv inn trekkprosenten på skattekortet ditt, og få forventet restskatt eller penger tilbake og trekkprosenten som gir riktig skatt. Har du lønnsslipp, kan du legge inn forskuddstrekk betalt hittil og antall utbetalinger.</li>
+        <li>Måned for måned januar–desember: månedslønn, bonus, ferietrekk, trekkfrie feriepenger, forskuddstrekk og netto utbetalt, med halv skatt i november eller desember.</li>
+        <li>Pendler- og reisefradrag regnet fra km én vei, arbeidsdager, bom/ferge og besøksreiser, med skattebesparelsen. Fradraget går automatisk inn i skatteberegningen.</li>
+        <li>Fradrag hver for seg: gjeldsrenter, fagforeningskontingent (begrenset til maksbeløpet), foreldrefradrag etter antall barn og andre fradrag.</li>
+        <li>Ferieordning 4 uker + 1 dag eller 5 uker, som styrer ferietrekket i juni.</li>
+        <li>Oversikt med nøkkeltall, skattekort-sjekk og to diagrammer. Filen er din og kan brukes på nytt.</li>
+      </ul>
       <h3>Dette får du i pakken</h3>
       <p>ZIP-filen <code>lonn-skatt-2027-ROSASEN.zip</code> med tre filer:</p>
       <ul class="kjop-filer">
@@ -232,40 +290,35 @@
         <li><code>Bruksanvisning_Lonn_Skatt_og_Skattekort_2027.pdf</code> – bruksanvisning på 2 sider med satser og kilder</li>
         <li><code>LES_MEG.txt</code> – kort bruksanvisning</li>
       </ul>
-      <p class="note">Standard .xlsx uten makroer. Testet i LibreOffice Calc. Veiledende beregning for lønnstakere, ikke en skattemelding.</p>
+      <p class="note">Standard .xlsx uten makroer. Testet i LibreOffice Calc. Du fyller bare ut de lyseblå cellene. Veiledende beregning for lønnstakere, ikke en skattemelding.</p>
       <p class="cta-row">
         <a class="btn" id="cta-lonn" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Lønn, Skatt &amp; Skattekort 2027 (199 kr)</a>
       </p>
       <ul class="kjop-trygg">
+        <li>Engangskjøp, ingen abonnement</li>
+        <li>Betaling hos Stripe med Vipps, kort eller Klarna</li>
+        <li>Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen</li>
         <li>Selger: ROSÅSEN AS, org.nr. 938 915 741, Vennesla</li>
-        <li>Betaling hos Stripe. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen.</li>
         <li>Norsk support på e-post: <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a></li>
         <li><a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></li>
       </ul>
     </section>
+
     <section class="fm210-sammenlign" aria-labelledby="h-sammenlign">
       <h2 id="h-sammenlign">Gratis kalkulator eller Excel-pakken?</h2>
       <dl>
         <div class="fm210-rad">
-          <dt>Skatteetaten</dt>
-          <dd>Endring av skattekort gjør du selv på skatteetaten.no.</dd>
-        </div>
-        <div class="fm210-rad">
           <dt>Gratis kalkulator her</dt>
-          <dd>Gir raskt årsoverslag for lønn, skatt og trinnskatt, og et estimat av skattetrekket fordelt på 10,5 trekkmåneder.</dd>
+          <dd>Årsoverslag for skatt, trinnskatt og trygdeavgift, estimert trekk fordelt på 10,5 trekkmåneder og 6G-grensen. Spør ikke hva skattekortet ditt trekker.</dd>
         </div>
         <div class="fm210-rad fm210-betalt">
-          <dt>Excel-pakken – 199 kr, engangsbetaling</dt>
-          <dd>Alle fem fanene i <code>Lonn_Skatt_og_Skattekort_2027_ROSASEN.xlsx</code> + bruksanvisning på 2 sider (PDF) og <code>LES_MEG.txt</code>:</dd>
-          <dd><ul>
-            <li><code>Oversikt</code> – nøkkeltall, skattekort-sjekk og to diagrammer</li>
-            <li><code>Inndata_og_Skatt</code> – lønn, feriepenger, fradrag og full skatteberegning; velg inntektsår 2027 eller 2026</li>
-            <li><code>Pendler_og_Reise</code> – reisefradrag for pendlere og skattebesparelsen med fradraget</li>
-            <li><code>Manedslonn_og_Ferie</code> – utbetalt lønn januar–desember med ferietrekk, trekkfrie feriepenger og halv skatt, og skattekort-sjekk med forventet restskatt eller penger tilbake og trekkprosent som gir riktig skatt</li>
-            <li><code>Satser_2026_2027</code> – satser for 2026 og 2027 med kilde og dato</li>
-          </ul></dd>
-          <dd>Standard .xlsx uten makroer, testet i LibreOffice Calc. Du fyller bare ut de lyseblå cellene.</dd>
-          <dd><a href="#kjop-lonn">Se hele innholdet og kjøp (199 kr)</a></dd>
+          <dt>Excel-pakken – 199 kr, engangskjøp</dt>
+          <dd>Skattekort-sjekk mot trekkprosenten din, utbetalt lønn januar–desember med feriepenger, ferietrekk og halv skatt, pendler- og reisefradrag fra km, og gjeldsrenter, fagforening og foreldrefradrag hver for seg.</dd>
+          <dd><a href="#fm228-eksempel">Se eksempelet</a> · <a href="#kjop-lonn">Se hele innholdet og kjøp (199 kr)</a></dd>
+        </div>
+        <div class="fm210-rad">
+          <dt>Skatteetaten</dt>
+          <dd>Endring av skattekort gjør du selv på skatteetaten.no.</dd>
         </div>
       </dl>
     </section>
@@ -335,29 +388,74 @@
 <script src="calc-ui.js" defer></script>
 <script src="skattekort-2027.js" defer></script>
 <script>
-/* FM-209: dynamisk setning i kjøpsboksen. Leser bare viste tall fra resultatet. Ingen nettverkskall. */
+/* FM-228: dynamisk setning i kjøpsblokken og tilbudskort rett etter «Beregnet skatt». Leser bare viste tall. Ingen nettverkskall. */
 (function () {
   "use strict";
+  var STRIPE = "https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04";
   function init() {
     var out = document.getElementById("ut-skatt");
     var dyn = document.getElementById("kjop-dyn-skatt");
     if (!out || !dyn) return;
     var fallback = dyn.textContent;
     function txt(id) { var el = document.getElementById(id); return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+    function card(year, skatt, netto) {
+      var d = document.createElement("div");
+      d.className = "fm228-tilbud";
+      d.id = "fm228-tilbud";
+      var p1 = document.createElement("p");
+      p1.className = "fm228-t";
+      p1.textContent = "Trekker skattekortet ditt riktig i " + year + "?";
+      var p2 = document.createElement("p");
+      p2.textContent = "Kalkulatoren har regnet " + skatt + " i skatt" + (netto ? " og " + netto + " netto i en vanlig måned" : "") + ". Den vet ikke hva skattekortet ditt faktisk trekker.";
+      var ul = document.createElement("ul");
+      ["Skattekort-sjekk: forventet restskatt eller penger tilbake, og trekkprosenten som gir riktig skatt.",
+       "Utbetalt lønn januar–desember med feriepenger, ferietrekk og halv skatt.",
+       "Pendler- og reisefradrag regnet fra km, og gjeldsrenter, fagforening og foreldrefradrag hver for seg."
+      ].forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+      var a = document.createElement("a");
+      a.className = "btn";
+      a.id = "cta-lonn-etter";
+      a.href = STRIPE;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Kjøp Excel-pakken (199 kr)";
+      var p3 = document.createElement("p");
+      p3.className = "fm228-trygg";
+      p3.textContent = "Engangskjøp, ikke abonnement · Vipps, kort eller Klarna hos Stripe · Nedlastingslenke på Stripes bekreftelsesside";
+      var mer = document.createElement("a");
+      mer.className = "fm228-mer";
+      mer.href = "#fm228-eksempel";
+      mer.textContent = "Se eksempel fra pakken ↓";
+      d.appendChild(p1); d.appendChild(p2); d.appendChild(ul); d.appendChild(a); d.appendChild(p3); d.appendChild(mer);
+      return d;
+    }
+    var busy = false;
     function update() {
+      if (busy) return;
+      busy = true;
       try {
         var skatt = txt("r-skatt");
         var m = skatt.match(/^Beregnet skatt (\d{4}):\s*(.+)$/);
-        if (out.hidden || /error/.test(out.className) || !m) { dyn.textContent = fallback; return; }
-        var s = "Du har regnet ut " + m[2] + " i skatt for " + m[1];
+        var old = document.getElementById("fm228-tilbud");
+        if (out.hidden || /error/.test(out.className) || !m) {
+          dyn.textContent = fallback;
+          if (old) old.remove();
+          return;
+        }
         var netto = txt("r-netto-mnd");
+        var s = "Du har regnet ut " + m[2] + " i skatt for " + m[1];
         if (netto) s += ". Netto utbetalt i en vanlig måned er " + netto;
         var trinn = txt("r-trinn");
         if (trinn) s += ", og trinnskatten er " + trinn;
-        s += ". I Excel-pakken kan du legge inn feriepenger og ferietrekk og se utbetalt lønn måned for måned, regne pendler- og reisefradrag";
-        s += ", og sjekke om skattekortet trekker riktig gjennom året.";
-        dyn.textContent = s;
+        s += ". Excel-pakken sjekker i tillegg om skattekortet ditt trekker riktig, og viser forventet restskatt eller penger tilbake og trekkprosenten som gir riktig skatt.";
+        if (dyn.textContent !== s) dyn.textContent = s;
+        var head = document.getElementById("r-skatt");
+        if (head && (!old || old.previousElementSibling !== head)) {
+          if (old) old.remove();
+          head.insertAdjacentElement("afterend", card(m[1], m[2], netto));
+        }
       } catch (e) { dyn.textContent = fallback; }
+      finally { busy = false; }
     }
     new MutationObserver(update).observe(out, { childList: true, subtree: true, characterData: true, attributes: true });
     var form = document.getElementById("form-skatt");
