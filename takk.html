@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takk for kjøpet | ROSÅSEN AS</title>
+<meta name="description" content="Takk for kjøpet hos ROSÅSEN AS.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18631159804"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18631159804');
+</script>
+<script>
+/* FM-250: kjøpskonvertering til Google Ads. Sendes én gang per fane (sessionStorage), også ved reload. */
+(function () {
+  "use strict";
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var raw = q.get("v");
+    var parsed = raw === null ? NaN : parseFloat(String(raw).replace(/\s/g, "").replace(",", "."));
+    var value = (isFinite(parsed) && parsed > 0 && parsed < 100000) ? parsed : 199;
+    var sid = (q.get("session_id") || "").trim().slice(0, 200);
+    var key = "rosaasen_ads_kjop_" + (sid || ("v" + value));
+    var sent = false;
+    try { sent = window.sessionStorage.getItem(key) === "1"; } catch (e) {}
+    if (sent) return;
+    try { window.sessionStorage.setItem(key, "1"); } catch (e) {}
+    gtag("event", "conversion", {
+      send_to: "AW-18631159804/4aZxCMyEt9YdEPzfg7RF",
+      value: value,
+      currency: "NOK",
+      transaction_id: sid
+    });
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="skattekort-2027.html">Skattekort</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="budsjettmal-2027.html">Budsjettmal</a>
+      <a href="lonnskalkulator-2027.html">Lønn</a>
+      <a href="faktura.html">Faktura</a>
+      <a href="/#apper">Apper</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold" class="wrap">
+  <section class="hero">
+    <p class="kicker">Kjøp fullført</p>
+    <h1>Takk for kjøpet</h1>
+    <p class="lead">Betalingen er registrert hos Stripe. Kvitteringen og nedlastingslenken kommer fra Stripe, på skjermen etter betaling eller på e-post.</p>
+  </section>
+  <section aria-labelledby="h-hjelp">
+    <h2 id="h-hjelp">Trenger du hjelp?</h2>
+    <p>Finner du ikke kvitteringen eller filen, skriv til <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a> og oppgi e-postadressen du brukte ved kjøpet.</p>
+    <p><a href="/">Tilbake til alle verktøy</a> · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></div>
+</footer>
+</body>
+</html>
