@@ -263,7 +263,8 @@
     ".rb-hb-root .rb-hb-send{background:#2f4a3a;color:#fff;border:0;border-radius:8px;padding:0 12px;font-weight:600}",
     ".rb-hb-root button:focus-visible,.rb-hb-root input:focus-visible,.rb-hb-root a:focus-visible{outline:3px solid #b5651d;outline-offset:1px}",
     "@media print{.rb-hb-root{display:none!important}}",
-    "@media (max-width:40rem){footer.foot,footer{padding-bottom:4.5rem}footer.foot>.wrap,footer>.wrap{padding-right:170px}}"
+    "@media (max-width:40rem){footer.foot,footer{padding-bottom:4.5rem}footer.foot>.wrap,footer>.wrap{padding-right:170px}}",
+    "body.rb-hb-pad{padding-bottom:76px!important}"
   ].join("");
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -327,16 +328,64 @@
       ask(q, function () { return answer(q); });
     });
 
-    // Skjul knappen mens den ellers ville dekket en kjøps- eller skjemaknapp.
+    // Skjul knappen mens den ellers ville dekket en lenke, knapp, skjemafelt eller synlig tekst (også resultattall og priser).
+    // Nederst på siden legges det inn tom bunnluft (body.rb-hb-pad), slik at knappen alltid kan nås der.
     var pending = false;
+    var PAD = 4;
+    function rectsHit(list, r) {
+      for (var k = 0; k < list.length; k++) {
+        var b = list[k];
+        if (b.width > 0 && b.height > 0 && b.right > r.left - PAD && b.left < r.right + PAD && b.bottom > r.top - PAD && b.top < r.bottom + PAD) return true;
+      }
+      return false;
+    }
+    function shown(elm) {
+      // checkVisibility fanger også innhold i lukkede <details>, som ellers gir usynlige tekstbokser.
+      if (elm.checkVisibility && !elm.checkVisibility({ checkVisibilityCSS: true, contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true })) return false;
+      var cs = getComputedStyle(elm);
+      if (cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity) <= 0.05) return false;
+      var d = elm.closest("details:not([open])");
+      return !(d && !elm.closest("summary"));
+    }
+    function overlapsContent(r) {
+      var els = document.querySelectorAll('a[href], a.btn, button, input, select, textarea, summary, label, [role="button"], [contenteditable="true"], img, svg, canvas, video, iframe, .rel-kort, .kjop-trygg li, .kjop-trygg a');
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i];
+        if (root.contains(e) || !shown(e)) continue;
+        if (rectsHit([e.getBoundingClientRect()], r)) return true;
+      }
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+          var p = n.parentElement;
+          if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE)$/.test(p.tagName) || root.contains(p)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var node;
+      while ((node = walker.nextNode())) {
+        var parent = node.parentElement;
+        var pb = parent.getBoundingClientRect();
+        // Rask forhåndssjekk: bare tekstnoder der forelderens boks er nær knappen måles med Range.
+        if (!(pb.right > r.left - 8 && pb.left < r.right + 8 && pb.bottom > r.top - 8 && pb.top < r.bottom + 8)) continue;
+        if (!shown(parent) || parent.closest("[hidden]")) continue;
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        if (rectsHit(range.getClientRects(), r)) return true;
+      }
+      return false;
+    }
     function avoid() {
       pending = false;
       if (!panel.hidden) return;
-      var r = open.getBoundingClientRect(), hit = false;
-      var els = document.querySelectorAll('a[href], a.btn, button:not(.rb-hb-send):not(.rb-hb-q):not(.rb-hb-x):not(.rb-hb-open), input:not(.rb-hb-in), select, textarea, summary, label, footer a, .rel-kort, .kjop-trygg li, .kjop-trygg a');
-      for (var i = 0; i < els.length && !hit; i++) {
-        var b = els[i].getBoundingClientRect();
-        hit = b.width > 0 && b.right > r.left && b.left < r.right && b.bottom > r.top && b.top < r.bottom;
+      var r = open.getBoundingClientRect();
+      var hit = overlapsContent(r);
+      var doc = document.documentElement;
+      var atBottom = window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
+      if (hit && atBottom && !document.body.classList.contains("rb-hb-pad")) {
+        // Nederst og fortsatt treff: legg til tom bunnluft og mål på nytt etter layout.
+        document.body.classList.add("rb-hb-pad");
+        hit = overlapsContent(open.getBoundingClientRect());
       }
       root.classList.toggle("rb-hb-away", hit);
     }
@@ -344,6 +393,21 @@
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
     addEventListener("load", queue);
+    document.addEventListener("input", queue, true);
+    document.addEventListener("change", queue, true);
+    document.addEventListener("click", function () { queue(); setTimeout(queue, 150); }, true);
+    document.addEventListener("toggle", queue, true);
+    if (window.MutationObserver) {
+      new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          var t = muts[i].target;
+          var host = t.nodeType === 1 ? t : t.parentElement;
+          if (host && (root.contains(host) || host === document.body && muts[i].type === "attributes" && muts[i].attributeName === "class")) continue;
+          queue(); return;
+        }
+      }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "style", "hidden", "open", "value"] });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
     queue();
   }
 

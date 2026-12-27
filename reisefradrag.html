@@ -19,6 +19,13 @@
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<style>
+/* P2 27.12.2026: lange tall i resultatlisten skal brytes, ikke gi vannrett overflow på smal skjerm. */
+.tool, .tool form, .tool .result, .tool details { min-width: 0; }
+.tool .result dl, .tool .result dt, .tool .result dd, .tool .result p, .tool .result .big,
+.tool label, .tool .hint, .tool .warn, .tool input, .tool select { min-width: 0; overflow-wrap: anywhere; }
+.tool .warn[hidden] { display: none; }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,8 +80,9 @@
       <input type="text" inputmode="decimal" id="km" name="km" value="30">
       <p class="hint" id="hint-km">Fradrag gis bare når reiseavstanden er minst 2,5 km hver vei. Avstanden er den korteste strekningen av vei og rutegående transport (for eksempel tog eller ferge), uansett hvordan du faktisk reiser. Er strekningen langs vei lengre, kan du likevel bruke veiavstanden når bil sparer minst 2 timer reise- og ventetid tur-retur.</p>
       <label for="days">Antall arbeidsdager per år</label>
-      <input type="text" inputmode="decimal" id="days" name="days" value="230">
-      <p class="hint">Ved fulltidsarbeid regnes det normalt med 230 arbeidsdager i året.</p>
+      <input type="text" inputmode="decimal" id="days" name="days" value="230" max="365" aria-describedby="hint-days days-varsel">
+      <p class="hint" id="hint-days">Ved fulltidsarbeid regnes det normalt med 230 arbeidsdager i året.</p>
+      <p class="warn" id="days-varsel" role="alert" hidden>Du har ført mer enn 365 arbeidsdager. Et år har 365 dager (2026 og 2027 er ikke skuddår), så sjekk antallet. Beregningen bruker tallet du har ført.</p>
       <label for="toll">Årlige utgifter til bom og ferge (kr)</label>
       <input type="text" inputmode="decimal" id="toll" name="toll" value="0">
       <label class="check"><input type="checkbox" id="twoHours" name="twoHours"> Reisen med bil sparer minst 2 timer per dag tur-retur sammenlignet med kollektivtransport</label>
@@ -215,8 +223,19 @@
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("form-reise");
     var out = document.getElementById("ut-reise");
+    var daysWarn = document.getElementById("days-varsel");
+    function checkDays(v) {
+      // Samme tolkning som readNum, men uten merknader. Ugyldig/negativt = 0.
+      var probe = [];
+      var d = readNum(v, "Arbeidsdager", probe);
+      var over = d > 365;
+      daysWarn.hidden = !over;
+      if (over) form.elements.days.setAttribute("aria-invalid", "true");
+      else form.elements.days.removeAttribute("aria-invalid");
+    }
     function run() {
       var f = form.elements;
+      checkDays(f.days.value);
       var r = beregn({ year: f.year.value, km: f.km.value, days: f.days.value, toll: f.toll.value, twoHours: f.twoHours.checked, zone: f.zone.value, besokKm: f.besokKm.value, besokAntall: f.besokAntall.value });
       out.className = "result";
       out.innerHTML = render(r);
