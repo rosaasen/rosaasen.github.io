@@ -34,6 +34,14 @@
   "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
 }
 </script>
+<style>
+/* FM-248: kjøpsknapp over folden på 375×812, samme Stripe-lenke og pris som lenger ned */
+.fm248-topp { margin: 0; padding: .45rem 0 0; }
+.fm248-boks { background: var(--surface); border: 2px solid #b5651d; border-radius: var(--radius); padding: .55rem .7rem; max-width: 44rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.fm248-boks p { margin: 0; font-weight: 700; font-size: 1rem; flex: 1 1 12rem; }
+.fm248-boks .btn { margin: 0; flex: 0 0 auto; white-space: nowrap; text-align: center; padding-left: .9rem; padding-right: .9rem; }
+@media (max-width: 40rem) { .fm248-boks .btn { width: 100%; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#innhold">Hopp til innhold</a>
@@ -59,6 +67,14 @@
     <h1>Lønnskalkulator 2027: brutto til netto</h1>
     <p class="lead">Regn ut hvor mye du sitter igjen med av lønnen i 2027, med minstefradrag, personfradrag, trygdeavgift og trinnskatt. Alt regnes ut i nettleseren din.</p>
   </section>
+
+  <section class="fm248-topp" aria-label="Excel-pakken for lønn og skatt">
+    <div class="fm248-boks">
+      <p>Excel-pakken: Lønn, Skatt &amp; Skattekort 2027 · 199 kr</p>
+      <a class="btn" id="cta-lonn-topp" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
+    </div>
+  </section>
+
 
   <section class="tool" aria-labelledby="h-kalk">
     <h2 id="h-kalk">Kalkulator</h2>

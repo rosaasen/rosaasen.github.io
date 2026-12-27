@@ -90,6 +90,14 @@
   ]
 }
 </script>
+<style>
+/* FM-248: kjøpsknapp over folden på 375×812, samme Stripe-lenke og pris som lenger ned */
+.fm248-topp { margin: 0; padding: .45rem 0 0; }
+.fm248-boks { background: var(--surface); border: 2px solid #b5651d; border-radius: var(--radius); padding: .55rem .7rem; max-width: 44rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.fm248-boks p { margin: 0; font-weight: 700; font-size: 1rem; flex: 1 1 12rem; }
+.fm248-boks .btn { margin: 0; flex: 0 0 auto; white-space: nowrap; text-align: center; padding-left: .9rem; padding-right: .9rem; }
+@media (max-width: 40rem) { .fm248-boks .btn { width: 100%; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -114,6 +122,14 @@
     <p class="lead">Fee formula, minimum ADA per output and reward estimates. Everything is computed in your browser.</p>
     <p class="note">Mainnet protocol parameters verified on <time datetime="2026-12-25">25 Dec 2026</time> (epoch 675, protocol 11.0, via the Koios API). Parameters can change through on-chain governance.</p>
   </section>
+
+  <section class="fm248-topp" aria-label="ADA Pay Merchant Kit">
+    <div class="fm248-boks">
+      <p>ADA Pay Merchant Kit v1 (Preprod) · $19</p>
+      <a class="btn" id="cta-kit-topp" href="https://buy.stripe.com/4gMeVd3DL0cS5uBfys1Jm0a" target="_blank" rel="noopener noreferrer">Buy the Preprod kit ($19)</a>
+    </div>
+  </section>
+
 
   <section id="fee" class="tool" aria-labelledby="h-fee">
     <h2 id="h-fee">Cardano transaction fee calculator</h2>

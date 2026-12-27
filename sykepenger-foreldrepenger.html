@@ -34,6 +34,14 @@
   "publisher": { "@type": "Organization", "name": "ROSÅSEN AS", "url": "https://rosaasen.github.io/" }
 }
 </script>
+<style>
+/* FM-248: kjøpsknapp over folden på 375×812, samme Stripe-lenke og pris som lenger ned */
+.fm248-topp { margin: 0; padding: .45rem 0 0; }
+.fm248-boks { background: var(--surface); border: 2px solid #b5651d; border-radius: var(--radius); padding: .55rem .7rem; max-width: 44rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.fm248-boks p { margin: 0; font-weight: 700; font-size: 1rem; flex: 1 1 12rem; }
+.fm248-boks .btn { margin: 0; flex: 0 0 auto; white-space: nowrap; text-align: center; padding-left: .9rem; padding-right: .9rem; }
+@media (max-width: 40rem) { .fm248-boks .btn { width: 100%; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#innhold">Hopp til innhold</a>
@@ -59,6 +67,14 @@
     <h1>Sykepenger og foreldrepenger</h1>
     <p class="lead">Sammenlign 80 % og 100 % foreldrepenger, og se hva Nav dekker ved sykdom. Alt regnes ut i nettleseren din.</p>
   </section>
+
+  <section class="fm248-topp" aria-label="Excel-pakken for privatøkonomi">
+    <div class="fm248-boks">
+      <p>Excel-pakken: Privatøkonomi og Boliglån 2027 · 299 kr</p>
+      <a class="btn" id="cta-privat-topp" href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" rel="noopener">Kjøp Excel-pakken (299 kr)</a>
+    </div>
+  </section>
+
 
   <section class="tool" aria-labelledby="h-fp">
     <h2 id="h-fp">Del A – Foreldrepenger: 80 % eller 100 %</h2>

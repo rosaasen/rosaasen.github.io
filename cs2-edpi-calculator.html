@@ -135,6 +135,14 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
   .panel { padding: 1rem; }
 }
 </style>
+<style>
+/* FM-248: kjøpsknapp over folden på 375×812, samme Stripe-lenke og pris som lenger ned */
+.fm248-topp { margin: 0; padding: .45rem 0 0; }
+.fm248-boks { background: var(--surface); border: 2px solid #b5651d; border-radius: var(--radius); padding: .55rem .7rem; max-width: 44rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.fm248-boks p { margin: 0; font-weight: 700; font-size: 1rem; flex: 1 1 12rem; }
+.fm248-boks .btn { margin: 0; flex: 0 0 auto; white-space: nowrap; text-align: center; padding-left: .9rem; padding-right: .9rem; }
+@media (max-width: 40rem) { .fm248-boks .btn { width: 100%; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -161,6 +169,14 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
     <p class="lead">Enter your DPI and in-game sensitivity to get eDPI, cm/360 and in/360. Convert to another DPI, work backwards from a target cm/360, and see what <code>m_yaw</code> changes on 4:3 stretched. Everything runs in your browser.</p>
     <p class="topline">Sensitivity set, but the game still stutters? The <a href="https://buy.stripe.com/3cI7sL0rz5xc7CJ2LG1Jm06" target="_blank" rel="noopener noreferrer">CS2 Frametime Guide 2027 ($9)</a> covers measuring and fixing 1% lows.</p>
   </section>
+
+  <section class="fm248-topp" aria-label="CS2 Frametime Guide 2027">
+    <div class="fm248-boks">
+      <p>CS2 Frametime Guide 2027 · $9</p>
+      <a class="btn" id="cta-guide-topp" href="https://buy.stripe.com/3cI7sL0rz5xc7CJ2LG1Jm06" target="_blank" rel="noopener noreferrer">Get the guide ($9)</a>
+    </div>
+  </section>
+
 
   <!-- 1. Main calculator -->
   <section id="calculator" class="tool" aria-labelledby="h-calc">
