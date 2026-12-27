@@ -77,7 +77,8 @@
     "cardano-fee-staking-calculator": [["ada"], "Du ser på Cardano-kalkulatoren.", "You're on the Cardano fee and staking calculator."],
     "kjopsvilkar": [[], "Du ser på kjøpsvilkårene.", ""],
     "kjopsvilkar-en": [[], "Du ser på kjøpsvilkårene.", "You're on the Terms of Purchase page."],
-    "personvern": [[], "Du ser på personvernerklæringen.", ""]
+    "personvern": [[], "Du ser på personvernerklæringen.", ""],
+    "personvern-en": [[], "Du ser på personvernerklæringen.", "You're on the Privacy Policy page."]
   };
 
   var slug = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
@@ -87,6 +88,7 @@
   function link(a, h, btn) { return { a: a, h: h, btn: !!btn }; }
   // Engelske svar lenker til den engelske vilkårssiden, norske svar til den norske.
   function termsLink() { return link(T("Kjøpsvilkår", "Terms of Purchase"), T("/kjopsvilkar.html", "/kjopsvilkar-en.html")); }
+  function privacyLink() { return link(T("Personvern", "Privacy Policy"), T("/personvern.html", "/personvern-en.html")); }
   function product(k, withText) {
     var x = P[k], pr = EN ? x.p[1] : x.p[0], out = [x.n + " – " + pr + (withText === false ? "" : ": " + (EN ? x.en : x.no))];
     out.push(link(T("Kjøp ", "Buy ") + "(" + pr + ")", x.u, true));
@@ -112,13 +114,13 @@
   function refund() {
     return [T("Forbrukere har som hovedregel 14 dagers angrerett. For digitalt innhold faller den bort etter angrerettloven § 22 bokstav n bare når du uttrykkelig har samtykket til umiddelbar levering, erkjent at angreretten da går tapt, og fått bekreftelse. Mangler ett av vilkårene, gjelder angreretten fortsatt.",
       "Consumers normally have a 14-day right of withdrawal. For digital content it is lost under section 22 (n) of the Norwegian Right of Withdrawal Act only when you have expressly consented to immediate delivery, acknowledged that you lose the right, and received confirmation. If any condition is missing, the right still applies."),
-      termsLink(), link(T("Personvern", "Privacy Policy (Norwegian)"), "/personvern.html")].concat(mail(T("Angre eller spørre:", "To withdraw or ask:")));
+      termsLink(), privacyLink()].concat(mail(T("Angre eller spørre:", "To withdraw or ask:")));
   }
   function support() { return mail(T("Kontakt oss på e-post:", "Contact us by email:")); }
   function privacy() {
     return [T("Kalkulatorene er gratis og regner i nettleseren din. Tallene du skriver inn lagres ikke på noen server. Denne hjelperen sender heller ikke noe.",
       "The calculators are free and run in your browser. The numbers you enter are not stored on any server. This helper sends nothing either."),
-      link(T("Personvern", "Privacy Policy (Norwegian)"), "/personvern.html")];
+      privacyLink()];
   }
   function calculators() {
     return [T("Alle kalkulatorene er 100 % gratis, kjører i nettleseren og lagrer ikke tallene dine på server.", "All calculators are free, run in your browser and do not store your numbers on a server."),
@@ -171,7 +173,7 @@
   }
   function terms() {
     return [T("Kjøpsvilkårene for ROSÅSEN AS:", "The Terms of Purchase:"), termsLink(),
-      link(T("Personvern", "Privacy Policy (Norwegian)"), "/personvern.html")];
+      privacyLink()];
   }
   function address() {
     return [T("ROSÅSEN AS, org.nr 938 915 741. Forretningsadressen står i kjøpsvilkårene:", "ROSÅSEN AS, org. no. 938 915 741. The business address is listed in the terms of purchase:"),
@@ -260,7 +262,8 @@
     ".rb-hb-root input.rb-hb-in{flex:1;width:100%;min-width:0;min-height:40px;margin:0;padding:6px 10px;font:inherit;font-size:16px;border:1px solid #9c9385;border-radius:8px;background:#fff;color:#1f1d1a}",
     ".rb-hb-root .rb-hb-send{background:#2f4a3a;color:#fff;border:0;border-radius:8px;padding:0 12px;font-weight:600}",
     ".rb-hb-root button:focus-visible,.rb-hb-root input:focus-visible,.rb-hb-root a:focus-visible{outline:3px solid #b5651d;outline-offset:1px}",
-    "@media print{.rb-hb-root{display:none!important}}"
+    "@media print{.rb-hb-root{display:none!important}}",
+    "@media (max-width:40rem){footer.foot,footer{padding-bottom:4.5rem}footer.foot>.wrap,footer>.wrap{padding-right:170px}}"
   ].join("");
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
