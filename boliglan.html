@@ -82,6 +82,40 @@
   ]
 }
 </script>
+<style>
+/* FM-246: bare denne siden. Pris og direkte kjøpsknapp over folden på 375×812, samme stil som skattekort-2027.html. */
+.fm210-topp { margin: 0; padding: .8rem 0 0; }
+.fm210-boks { background: var(--surface); border: 2px solid #b5651d; border-radius: var(--radius); padding: .7rem .9rem .75rem; max-width: 44rem; }
+.fm210-boks p { margin: 0 0 .3rem; }
+.fm210-gratis { font-size: .98rem; }
+.fm210-gratis a { font-weight: 700; }
+.fm210-navn { font-weight: 700; font-size: 1.05rem; }
+.fm210-pris { white-space: nowrap; }
+.fm222-kjoprad { display: flex; align-items: center; gap: .6rem; margin-top: .45rem; padding-top: .45rem; border-top: 1px solid var(--line); }
+.fm222-kjoprad .fm210-navn { flex: 1 1 auto; }
+.fm222-kjoprad .btn { margin-top: 0; width: auto; flex: 0 0 auto; white-space: nowrap; padding-left: .9rem; padding-right: .9rem; }
+#form-boliglan { scroll-margin-top: .75rem; }
+@media (min-width: 40.01rem) {
+  .back { margin-top: .35rem; }
+  .back + .hero { padding-top: .25rem; padding-bottom: .45rem; }
+  .hero h1 { margin-bottom: .25rem; }
+  .fm210-topp { padding-top: .35rem; }
+  .fm210-boks { padding: .55rem .85rem .55rem; }
+}
+@media (max-width: 40rem) {
+  .top .bar { padding: .5rem 0 .45rem; gap: .1rem .85rem; flex-direction: column; align-items: flex-start; }
+  .top nav a { font-size: .88rem; }
+  .back { display: none; }
+  .hero { padding-top: .45rem; padding-bottom: .35rem; }
+  .hero .kicker { display: none; }
+  .hero h1 { font-size: 1.7rem; margin-bottom: .3rem; }
+  .hero .lead { font-size: .95rem; line-height: 1.45; }
+  .fm210-topp { padding-top: .45rem; }
+  .fm210-boks { padding: .55rem .7rem .55rem; }
+  .fm222-kjoprad { flex-wrap: wrap; gap: .35rem; }
+  .fm222-kjoprad .btn { width: 100%; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#innhold">Hopp til innhold</a>
@@ -106,6 +140,16 @@
     <p class="kicker">Boliglån 2027</p>
     <h1>Boliglån og ekstra avdrag</h1>
     <p class="lead">Annuitetslån, ekstra avdrag, 22 % rentefradrag og rentestresstest. Alt regnes ut i nettleseren din.</p>
+  </section>
+
+  <section class="fm210-topp" aria-label="Gratis kalkulator og Excel-pakken">
+    <div class="fm210-boks">
+      <p class="fm210-gratis"><a href="#form-boliglan">Gratis kalkulator: regn ut terminbeløp og ekstra avdrag ↓</a></p>
+      <div class="fm222-kjoprad">
+        <p class="fm210-navn">Excel-pakken: Privatøkonomi og Boliglån 2027 · <span class="fm210-pris">299 kr</span></p>
+        <a class="btn" id="cta-bolig-topp" href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" target="_blank" rel="noopener">Kjøp nå (299 kr)</a>
+      </div>
+    </div>
   </section>
 
   <section class="tool" aria-labelledby="h-kalk">
