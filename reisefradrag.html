@@ -77,8 +77,9 @@
         <option value="2026">2026</option>
       </select>
       <label for="km">Avstand hjem–arbeid én vei (km)</label>
-      <input type="text" inputmode="decimal" id="km" name="km" value="30">
+      <input type="text" inputmode="decimal" id="km" name="km" value="30" aria-describedby="hint-km km-varsel">
       <p class="hint" id="hint-km">Fradrag gis bare når reiseavstanden er minst 2,5 km hver vei. Avstanden er den korteste strekningen av vei og rutegående transport (for eksempel tog eller ferge), uansett hvordan du faktisk reiser. Er strekningen langs vei lengre, kan du likevel bruke veiavstanden når bil sparer minst 2 timer reise- og ventetid tur-retur.</p>
+      <p class="warn" id="km-varsel" role="alert" hidden>Avstanden virker urealistisk for en daglig arbeidsreise: over 500 km én vei er mer enn 1 000 km tur-retur per arbeidsdag. Sjekk at du har ført avstanden én vei. Beregningen bruker tallet du har ført, begrenset av den øvre grensen på 120 000 kr.</p>
       <label for="days">Antall arbeidsdager per år</label>
       <input type="text" inputmode="decimal" id="days" name="days" value="230" max="365" aria-describedby="hint-days days-varsel">
       <p class="hint" id="hint-days">Ved fulltidsarbeid regnes det normalt med 230 arbeidsdager i året.</p>
@@ -206,7 +207,8 @@
     h += row("Avstandsfradrag (" + kmf.format(r.annualKm) + " km × 1,90 kr)", fmtKr(r.gross), "r-brutto");
     if (r.besokBelop > 0) h += row("Besøksreiser for pendlere (" + kmf.format(r.besokKmAar) + " km × 1,90 kr)", fmtKr(r.besokBelop), "r-besok");
     h += row("Bom og ferge tatt med", fmtKr(r.tollIncluded), "r-bom");
-    if (r.tollIncluded > 0) h += '<p class="note" id="r-ferge-varsel">Har du ført fergebillett, skal fergestrekningen være trukket fra km i avstandsfeltet. Fergebillett gis i stedet for kilometersats på fergestrekningen.</p>';
+    // P2 27.12.2026: <p> inne i <dl> forskyver 2-kolonne-griden. Lukk <dl>, vis merknaden, åpne ny <dl>.
+    if (r.tollIncluded > 0) h += '</dl><p class="note" id="r-ferge-varsel">Har du ført fergebillett, skal fergestrekningen være trukket fra km i avstandsfeltet. Fergebillett gis i stedet for kilometersats på fergestrekningen.</p><dl>';
     h += row("Grunnlag før bunnfradrag", fmtKr(r.basis), "r-grunnlag");
     if (r.cappedFlag) h += row("Grunnlag begrenset til øvre grense", fmtKr(r.capped), "r-tak");
     h += row("Bunnfradrag", "− " + fmtKr(BUNN));
@@ -224,6 +226,17 @@
     var form = document.getElementById("form-reise");
     var out = document.getElementById("ut-reise");
     var daysWarn = document.getElementById("days-varsel");
+    var kmWarn = document.getElementById("km-varsel");
+    var KM_UREALISTISK = 500; // km én vei; over dette er mer enn 1 000 km tur-retur per arbeidsdag.
+    function checkKm(v) {
+      // Samme tolkning som readNum, men uten merknader. Ugyldig/negativt = 0.
+      var probe = [];
+      var k = readNum(v, "Avstand", probe);
+      var over = k > KM_UREALISTISK;
+      kmWarn.hidden = !over;
+      if (over) form.elements.km.setAttribute("aria-invalid", "true");
+      else form.elements.km.removeAttribute("aria-invalid");
+    }
     function checkDays(v) {
       // Samme tolkning som readNum, men uten merknader. Ugyldig/negativt = 0.
       var probe = [];
@@ -236,6 +249,7 @@
     function run() {
       var f = form.elements;
       checkDays(f.days.value);
+      checkKm(f.km.value);
       var r = beregn({ year: f.year.value, km: f.km.value, days: f.days.value, toll: f.toll.value, twoHours: f.twoHours.checked, zone: f.zone.value, besokKm: f.besokKm.value, besokAntall: f.besokAntall.value });
       out.className = "result";
       out.innerHTML = render(r);

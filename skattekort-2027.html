@@ -104,6 +104,8 @@
 .fm228-eks .btn { display: block; width: 100%; text-align: center; margin-top: .6rem; }
 .fm228-diff td:first-child, .fm228-diff th:first-child { width: 38%; }
 #fm228-eksempel, #kjop-lonn { scroll-margin-top: .6rem; }
+/* FM-243: pris og direkte kjøpsknapp over bretten på 375×812. */
+.fm243-eks { font-size: .9rem; margin: .35rem 0 0 !important; }
 </style>
 <script type="application/ld+json">
 {
@@ -183,13 +185,17 @@
   <section class="hero">
     <p class="kicker">Skatt 2027</p>
     <h1>Skattekort 2027 og 6G</h1>
-    <p class="lead">Gratis kalkulator for skatt, trinnskatt, skattetrekk og 6G-grensen med vedtatte satser for 2027 og 2026. Uten innlogging, rett i nettleseren.</p>
+    <p class="lead">Sjekk skattekortet ditt for 2027 gratis: regn ut skatt og skattetrekk her, uten innlogging. Vil du se om skattekortet trekker riktig gjennom året, går Excel-pakken dypere.</p>
   </section>
 
   <section class="fm210-topp" aria-label="Gratis kalkulator og Excel-pakken">
     <div class="fm210-boks">
       <p class="fm210-gratis"><a href="#form-skatt">Gratis kalkulator: regn ut skatt og trekk for 2027 ↓</a></p>
-      <p class="fm228-ekslenke">Vil du se om skattekortet trekker riktig gjennom året? <a href="#fm228-eksempel">Se eksempel fra Excel-pakken (199 kr) ↓</a></p>
+      <div class="fm222-kjoprad fm243-kjop">
+        <p class="fm210-navn">Excel-pakken: skattekort-sjekk og måned for måned · <span class="fm210-pris" id="fm243-pris">199 kr</span></p>
+        <a class="btn" id="cta-lonn-topp" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
+      </div>
+      <p class="fm243-eks"><a href="#fm228-eksempel">Se eksempel fra Excel-pakken ↓</a></p>
     </div>
   </section>
 
