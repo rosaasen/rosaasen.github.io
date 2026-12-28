@@ -115,7 +115,33 @@
   .fm222-kjoprad { flex-wrap: wrap; gap: .35rem; }
   .fm222-kjoprad .btn { width: 100%; }
 }
+
+/* P1-3: angrerett-samtykke før kjøp (angrerettloven § 22 bokstav n) */
+.angre-boks { flex: 1 0 100%; width: 100%; box-sizing: border-box; margin: .1rem 0 .15rem; }
+.angre-label { display: flex; gap: .45rem; align-items: flex-start; font-size: .8rem; line-height: 1.28; font-weight: 500; color: var(--ink); cursor: pointer; }
+.angre-label input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; margin: .12rem 0 0; accent-color: #2f4a3a; }
+.angre-feil { color: #8a1c1c; font-weight: 700; font-size: .82rem; margin: .2rem 0 0 !important; }
+.angre-feil[hidden] { display: none; }
 </style>
+<!-- Google Consent Mode v2: standard avslått til brukeren velger -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var saved = null;
+    try { saved = window.localStorage.getItem('rosaasen_ads_consent'); } catch (e) {}
+    var granted = saved === 'granted';
+    gtag('consent', 'default', {
+      ad_storage: granted ? 'granted' : 'denied',
+      ad_user_data: granted ? 'granted' : 'denied',
+      ad_personalization: granted ? 'granted' : 'denied',
+      analytics_storage: granted ? 'granted' : 'denied',
+      wait_for_update: 500
+    });
+    gtag('set', 'ads_data_redaction', !granted);
+    gtag('set', 'url_passthrough', false);
+  })();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18631159804"></script>
 <script>
@@ -156,7 +182,8 @@
       <p class="fm210-gratis"><a href="#form-boliglan">Gratis kalkulator: regn ut terminbeløp og ekstra avdrag ↓</a></p>
       <div class="fm222-kjoprad">
         <p class="fm210-navn">Excel-pakken: Privatøkonomi og Boliglån 2027 · <span class="fm210-pris">299 kr</span></p>
-        <a class="btn" id="cta-bolig-topp" href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" target="_blank" rel="noopener">Kjøp nå (299 kr)</a>
+        <div class="angre-boks"><label class="angre-label" for="angre-bolig-topp"><input type="checkbox" class="angre-samtykke" id="angre-bolig-topp" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
+                <a class="btn" id="cta-bolig-topp" href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" target="_blank" rel="noopener">Kjøp nå (299 kr)</a>
       </div>
     </div>
   </section>
@@ -185,6 +212,7 @@
       <p class="kjop-dyn" id="kjop-dyn-bolig">Regn ut lånet ditt over. Da viser denne linjen terminbeløpet og rentene dine, og hva Excel-pakken kan regne videre på.</p>
       <h2 id="h-kjop-privat">Privatøkonomi og Boliglån 2027</h2>
       <p class="kjop-pris"><strong>299 kr</strong> · engangsbetaling, ingen abonnement</p>
+      <div class="angre-boks"><label class="angre-label" for="angre-bolig-hurtig"><input type="checkbox" class="angre-samtykke" id="angre-bolig-hurtig" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
       <p class="cta-row kjop-hurtig"><a class="btn" href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" target="_blank" rel="noopener">Kjøp nå (299 kr)</a></p>
       <h3>Dette får du i pakken</h3>
       <p>ZIP-filen <code>Privatokonomi_og_Boliglan_2027_ROSASEN.zip</code> med tre filer:</p>
@@ -203,6 +231,7 @@
         <li><code>README.md</code> – kort bruksanvisning</li>
       </ul>
       <p class="note">Standard .xlsx uten makroer. Testet i LibreOffice Calc.</p>
+      <div class="angre-boks"><label class="angre-label" for="angre-bolig-privat"><input type="checkbox" class="angre-samtykke" id="angre-bolig-privat" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
       <p class="cta-row">
         <a class="btn" id="cta-privat" href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" target="_blank" rel="noopener">Kjøp Privatøkonomi og Boliglån 2027 (299 kr)</a>
       </p>
@@ -297,5 +326,97 @@
 })();
 </script>
 <script src="hjelpebot.js" defer></script>
+<script src="samtykke.js" defer></script>
+
+<script>
+/* P1-3: kjøpslenker til Stripe krever avkrysset angrerett-samtykke ved den knappen. */
+(function () {
+  "use strict";
+  var TEXT = "Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n).";
+  var n = 0;
+  function makeBox() {
+    n += 1;
+    var id = "angre-dyn-" + n;
+    var box = document.createElement("div");
+    box.className = "angre-boks";
+    var label = document.createElement("label");
+    label.className = "angre-label";
+    label.htmlFor = id;
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.className = "angre-samtykke";
+    input.id = id;
+    input.required = true;
+    input.setAttribute("aria-required", "true");
+    var span = document.createElement("span");
+    span.appendChild(document.createTextNode(TEXT + " "));
+    var a = document.createElement("a");
+    a.href = "kjopsvilkar.html";
+    a.textContent = "Kjøpsvilkår";
+    span.appendChild(a);
+    label.appendChild(input);
+    label.appendChild(span);
+    var err = document.createElement("p");
+    err.className = "angre-feil";
+    err.setAttribute("role", "alert");
+    err.hidden = true;
+    err.textContent = "Kryss av i boksen før du går til betaling.";
+    box.appendChild(label);
+    box.appendChild(err);
+    return box;
+  }
+  function anchorPoint(link) {
+    var p = link.parentElement;
+    if (p && p.classList && p.classList.contains("cta-row")) return p;
+    return link;
+  }
+  function boxFor(link) {
+    var point = anchorPoint(link);
+    var prev = point.previousElementSibling;
+    if (prev && prev.classList && prev.classList.contains("angre-boks")) return prev;
+    return null;
+  }
+  function ensureBoxes() {
+    var links = document.querySelectorAll('a[href*="buy.stripe.com"]');
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (boxFor(link)) continue;
+      var point = anchorPoint(link);
+      point.parentNode.insertBefore(makeBox(), point);
+    }
+  }
+  function block(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var link = t.closest('a[href*="buy.stripe.com"]');
+    if (!link) return;
+    ensureBoxes();
+    var box = boxFor(link);
+    var cb = box ? box.querySelector('input.angre-samtykke') : null;
+    if (cb && cb.checked) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (box) {
+      var err = box.querySelector(".angre-feil");
+      if (err) err.hidden = false;
+    }
+    if (cb) cb.focus();
+  }
+  document.addEventListener("click", block, true);
+  document.addEventListener("auxclick", block, true);
+  document.addEventListener("change", function (e) {
+    var cb = e.target;
+    if (!cb || !cb.classList || !cb.classList.contains("angre-samtykke") || !cb.checked) return;
+    var box = cb.closest(".angre-boks");
+    var err = box && box.querySelector(".angre-feil");
+    if (err) err.hidden = true;
+  });
+  function start() {
+    ensureBoxes();
+    new MutationObserver(ensureBoxes).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
 </body>
 </html>

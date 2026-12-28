@@ -28,6 +28,25 @@
   } catch (e) {}
 })();
 </script>
+<!-- Google Consent Mode v2: standard avslått til brukeren velger -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var saved = null;
+    try { saved = window.localStorage.getItem('rosaasen_ads_consent'); } catch (e) {}
+    var granted = saved === 'granted';
+    gtag('consent', 'default', {
+      ad_storage: granted ? 'granted' : 'denied',
+      ad_user_data: granted ? 'granted' : 'denied',
+      ad_personalization: granted ? 'granted' : 'denied',
+      analytics_storage: granted ? 'granted' : 'denied',
+      wait_for_update: 500
+    });
+    gtag('set', 'ads_data_redaction', !granted);
+    gtag('set', 'url_passthrough', false);
+  })();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18631159804"></script>
 <script>
@@ -230,5 +249,6 @@ window.ROSAASEN_TAKK = {
   } catch (e) {}
 })();
 </script>
+<script src="samtykke.js" defer></script>
 </body>
 </html>

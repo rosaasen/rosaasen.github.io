@@ -106,6 +106,13 @@
 #fm228-eksempel, #kjop-lonn { scroll-margin-top: .6rem; }
 /* FM-243: pris og direkte kjøpsknapp over bretten på 375×812. */
 .fm243-eks { font-size: .9rem; margin: .35rem 0 0 !important; }
+
+/* P1-3: angrerett-samtykke før kjøp (angrerettloven § 22 bokstav n) */
+.angre-boks { flex: 1 0 100%; width: 100%; box-sizing: border-box; margin: .1rem 0 .15rem; }
+.angre-label { display: flex; gap: .45rem; align-items: flex-start; font-size: .8rem; line-height: 1.28; font-weight: 500; color: var(--ink); cursor: pointer; }
+.angre-label input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; margin: .12rem 0 0; accent-color: #2f4a3a; }
+.angre-feil { color: #8a1c1c; font-weight: 700; font-size: .82rem; margin: .2rem 0 0 !important; }
+.angre-feil[hidden] { display: none; }
 </style>
 <script type="application/ld+json">
 {
@@ -162,6 +169,25 @@
   ]
 }
 </script>
+<!-- Google Consent Mode v2: standard avslått til brukeren velger -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var saved = null;
+    try { saved = window.localStorage.getItem('rosaasen_ads_consent'); } catch (e) {}
+    var granted = saved === 'granted';
+    gtag('consent', 'default', {
+      ad_storage: granted ? 'granted' : 'denied',
+      ad_user_data: granted ? 'granted' : 'denied',
+      ad_personalization: granted ? 'granted' : 'denied',
+      analytics_storage: granted ? 'granted' : 'denied',
+      wait_for_update: 500
+    });
+    gtag('set', 'ads_data_redaction', !granted);
+    gtag('set', 'url_passthrough', false);
+  })();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18631159804"></script>
 <script>
@@ -202,7 +228,8 @@
       <p class="fm210-gratis"><a href="#form-skatt">Gratis kalkulator: regn ut skatt og trekk for 2027 ↓</a></p>
       <div class="fm222-kjoprad fm243-kjop">
         <p class="fm210-navn">Excel-pakken: skattekort-sjekk og måned for måned · <span class="fm210-pris" id="fm243-pris">199 kr</span></p>
-        <a class="btn" id="cta-lonn-topp" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
+        <div class="angre-boks"><label class="angre-label" for="angre-lonn-topp"><input type="checkbox" class="angre-samtykke" id="angre-lonn-topp" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
+                <a class="btn" id="cta-lonn-topp" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
       </div>
       <p class="fm243-eks"><a href="#fm228-eksempel">Se eksempel fra Excel-pakken ↓</a></p>
     </div>
@@ -273,7 +300,8 @@
       </table>
       </div>
       <p class="note">Pakken viser alle tolv månedene, med bonus, ferietrekk, feriepenger og halv skatt i november eller desember. Endring av skattekort gjør du selv på skatteetaten.no.</p>
-      <a class="btn" id="cta-lonn-eks" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
+      <div class="angre-boks"><label class="angre-label" for="angre-lonn-eks"><input type="checkbox" class="angre-samtykke" id="angre-lonn-eks" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
+            <a class="btn" id="cta-lonn-eks" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
       <p class="fm228-trygg">Engangskjøp, ikke abonnement · Vipps, kort eller Klarna hos Stripe · Nedlastingslenke på Stripes bekreftelsesside etter betaling · <a href="#kjop-lonn">Se hele innholdet</a></p>
     </section>
 
@@ -306,6 +334,7 @@
         <li><code>LES_MEG.txt</code> – kort bruksanvisning</li>
       </ul>
       <p class="note">Standard .xlsx uten makroer. Testet i LibreOffice Calc. Du fyller bare ut de lyseblå cellene. Veiledende beregning for lønnstakere, ikke en skattemelding.</p>
+      <div class="angre-boks"><label class="angre-label" for="angre-lonn"><input type="checkbox" class="angre-samtykke" id="angre-lonn" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
       <p class="cta-row">
         <a class="btn" id="cta-lonn" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Lønn, Skatt &amp; Skattekort 2027 (199 kr)</a>
       </p>
@@ -481,5 +510,97 @@
 })();
 </script>
 <script src="hjelpebot.js" defer></script>
+<script src="samtykke.js" defer></script>
+
+<script>
+/* P1-3: kjøpslenker til Stripe krever avkrysset angrerett-samtykke ved den knappen. */
+(function () {
+  "use strict";
+  var TEXT = "Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n).";
+  var n = 0;
+  function makeBox() {
+    n += 1;
+    var id = "angre-dyn-" + n;
+    var box = document.createElement("div");
+    box.className = "angre-boks";
+    var label = document.createElement("label");
+    label.className = "angre-label";
+    label.htmlFor = id;
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.className = "angre-samtykke";
+    input.id = id;
+    input.required = true;
+    input.setAttribute("aria-required", "true");
+    var span = document.createElement("span");
+    span.appendChild(document.createTextNode(TEXT + " "));
+    var a = document.createElement("a");
+    a.href = "kjopsvilkar.html";
+    a.textContent = "Kjøpsvilkår";
+    span.appendChild(a);
+    label.appendChild(input);
+    label.appendChild(span);
+    var err = document.createElement("p");
+    err.className = "angre-feil";
+    err.setAttribute("role", "alert");
+    err.hidden = true;
+    err.textContent = "Kryss av i boksen før du går til betaling.";
+    box.appendChild(label);
+    box.appendChild(err);
+    return box;
+  }
+  function anchorPoint(link) {
+    var p = link.parentElement;
+    if (p && p.classList && p.classList.contains("cta-row")) return p;
+    return link;
+  }
+  function boxFor(link) {
+    var point = anchorPoint(link);
+    var prev = point.previousElementSibling;
+    if (prev && prev.classList && prev.classList.contains("angre-boks")) return prev;
+    return null;
+  }
+  function ensureBoxes() {
+    var links = document.querySelectorAll('a[href*="buy.stripe.com"]');
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (boxFor(link)) continue;
+      var point = anchorPoint(link);
+      point.parentNode.insertBefore(makeBox(), point);
+    }
+  }
+  function block(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var link = t.closest('a[href*="buy.stripe.com"]');
+    if (!link) return;
+    ensureBoxes();
+    var box = boxFor(link);
+    var cb = box ? box.querySelector('input.angre-samtykke') : null;
+    if (cb && cb.checked) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (box) {
+      var err = box.querySelector(".angre-feil");
+      if (err) err.hidden = false;
+    }
+    if (cb) cb.focus();
+  }
+  document.addEventListener("click", block, true);
+  document.addEventListener("auxclick", block, true);
+  document.addEventListener("change", function (e) {
+    var cb = e.target;
+    if (!cb || !cb.classList || !cb.classList.contains("angre-samtykke") || !cb.checked) return;
+    var box = cb.closest(".angre-boks");
+    var err = box && box.querySelector(".angre-feil");
+    if (err) err.hidden = true;
+  });
+  function start() {
+    ensureBoxes();
+    new MutationObserver(ensureBoxes).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
 </body>
 </html>

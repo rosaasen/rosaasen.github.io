@@ -116,8 +116,10 @@
 
   <section id="cookies" aria-labelledby="h-cookies">
     <h2 id="h-cookies">3. Informasjonskapsler og sporing</h2>
-    <p>rosaasen.github.io setter ikke egne informasjonskapsler. Vi bruker ikke analyseverktøy som Google Analytics eller Meta Pixel. Nettstedet bruker Google Ads-konverteringsmåling (gtag.js) for å måle effekten av annonsene våre. Sidene gjør ingen eksterne kall for å regne ut noe. Beregningene skjer lokalt i nettleseren.</p>
-    <p>Etter ekomloven § 3-15 er det ikke tillatt å lagre eller hente opplysninger i brukerens utstyr uten informasjon og samtykke, med mindre lagringen bare trengs for å overføre kommunikasjon eller er strengt nødvendig for en tjeneste brukeren selv har bedt om. Siden vi ikke setter egne informasjonskapsler, ber vi ikke om slikt samtykke på nettstedet.</p>
+    <p>Sidene som måler annonser, bruker Google Ads-måling (AW-18631159804) for å måle om annonsene våre gir salg. Målingen bruker Google Consent Mode v2. Standard er avslått: ingen annonse-informasjonskapsler settes før du trykker «Godta». Vi bruker ikke Google Analytics eller Meta Pixel. Sidene gjør ingen eksterne kall for å regne ut noe. Beregningene skjer lokalt i nettleseren.</p>
+    <p>Etter ekomloven § 3-15 er det ikke tillatt å lagre eller hente opplysninger i brukerens utstyr uten informasjon og samtykke, med mindre lagringen bare trengs for å overføre kommunikasjon eller er strengt nødvendig for en tjeneste brukeren selv har bedt om. Derfor spør samtykkeboksen nederst på siden om du godtar annonse-informasjonskapsler fra Google Ads.</p>
+    <p>Valget ditt lagres lokalt i nettleseren under nøkkelen <code>rosaasen_ads_consent</code>, som «granted» eller «denied». Lagringen trengs for å huske valget. Du kan endre valget når som helst.</p>
+    <p><button type="button" class="rs-endre-samtykke" data-endre-samtykke>Endre samtykkevalg</button></p>
     <p>Betaling skjer på Stripes egen side, buy.stripe.com. Stripe kan bruke informasjonskapsler der etter sine egne vilkår. Det skjer ikke på sidene til rosaasen.github.io.</p>
   </section>
 
@@ -156,7 +158,7 @@
 
   <section id="oppdatert" aria-labelledby="h-oppdatert">
     <h2 id="h-oppdatert">7. Sist oppdatert og kilder</h2>
-    <p>Sist oppdatert 25.12.2026.</p>
+    <p>Sist oppdatert 28.12.2026.</p>
     <p>Lovhenvisningene er kontrollert mot Lovdata 25.12.2026:</p>
     <ul>
       <li><a href="https://lovdata.no/dokument/NL/lov/2018-06-15-38">Personopplysningsloven</a> § 1</li>
@@ -172,5 +174,6 @@
   <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html" aria-current="page">Personvern</a></div>
 </footer>
 <script src="hjelpebot.js" defer></script>
+<script src="samtykke.js" defer></script>
 </body>
 </html>
