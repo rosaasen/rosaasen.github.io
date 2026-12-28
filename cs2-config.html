@@ -764,7 +764,12 @@ details p, details ul { max-width: 68ch; }
       L.push("sensitivity " + trimNum(sens, 6) + (dpi > 0 ? "   // " + trimNum(dpi, 0) + " DPI, " + trimNum(dpi * sens, 2) + " eDPI" : ""));
     }
     if (zoom > 0) L.push("zoom_sensitivity_ratio " + trimNum(zoom, 4));
-    L.push("m_yaw 0.022   // default; keeps horizontal and vertical sensitivity equal");
+    var yaw = num("myaw");
+    if (yaw > 0) {
+      L.push("m_yaw " + trimNum(yaw, 6) + (Math.abs(yaw - 0.022) < 1e-9 ? "   // default; keeps horizontal and vertical sensitivity equal" : "   // custom m_yaw"));
+    } else {
+      L.push("// m_yaw not written: enter an m_yaw above 0 (default 0.022).");
+    }
     L.push("");
     L.push("// --- Frame rate ---");
     var f = fpsValue();

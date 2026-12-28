@@ -51,6 +51,13 @@
 
   gtag('config', 'AW-18631159804');
 </script>
+<style>
+/* OPPGAVE G P2-3: toppmeny brytes på mobil i stedet for å klippes på høyre kant */
+@media (max-width: 40rem) {
+  .top nav { flex-wrap: wrap; overflow-x: visible; -webkit-mask-image: none; mask-image: none; }
+  .top nav a:last-child { margin-right: 0; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#innhold">Hopp til innhold</a>

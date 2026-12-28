@@ -143,6 +143,16 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
 .fm248-boks .btn { margin: 0; flex: 0 0 auto; white-space: nowrap; text-align: center; padding-left: .9rem; padding-right: .9rem; }
 @media (max-width: 40rem) { .fm248-boks .btn { width: 100%; } }
 </style>
+<style>
+/* OPPGAVE G P2-3: toppmeny brytes på mobil i stedet for å klippes på høyre kant */
+@media (max-width: 40rem) {
+  .top nav { flex-wrap: wrap; overflow-x: visible; -webkit-mask-image: none; mask-image: none; }
+  .top nav a:last-child { margin-right: 0; }
+  .top nav { gap: .1rem .15rem; }
+  .top nav a { font-size: .85rem; padding: .3rem .3rem; }
+  .top .bar { padding: .45rem 0; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -242,17 +252,15 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
 
       <div class="scale" id="scale" role="img" aria-label="Sensitivity scale from 200 to 2000 eDPI">
         <div class="seg seg-low" style="width:22.222%"></div>
-        <div class="seg" style="width:5.556%; background:#b3c8ae"></div>
-        <div class="seg seg-mid" style="width:13.889%"></div>
-        <div class="seg" style="width:2.778%; background:#b0b183"></div>
+        <div class="seg seg-mid" style="width:22.222%"></div>
         <div class="seg seg-high" style="width:55.556%"></div>
         <div class="marker" id="scale-marker" style="left:33.333%"></div>
       </div>
       <div class="scale-labels" aria-hidden="true"><span style="left:0">200</span><span style="left:22.222%">600</span><span style="left:33.333%">800</span><span style="left:44.444%">1000</span><span style="left:100%">2000+</span></div>
       <ul class="legend">
-        <li><i class="seg-low"></i>Low: under 700</li>
+        <li><i class="seg-low"></i>Low: under 600</li>
         <li><i class="seg-mid"></i>Typical pro range: 600–1000 (median about 800)</li>
-        <li><i class="seg-high"></i>High: over 950</li>
+        <li><i class="seg-high"></i>High: over 1000</li>
       </ul>
       <p class="note" id="scale-note"></p>
 
@@ -430,12 +438,9 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
     sensFromCm: function (cm, dpi, yaw) { return (360 * 2.54) / (cm * dpi * yaw); },
     sensFromIn: function (inch, dpi, yaw) { return 360 / (inch * dpi * yaw); },
     bands: function (edpi) {
-      var b = [];
-      if (edpi < 700) b.push("Low");
-      if (edpi >= 600 && edpi <= 1000) b.push("Typical pro range");
-      if (edpi > 950) b.push("High");
-      if (edpi > 1000) b = ["High"];
-      return b;
+      if (edpi < 600) return ["Low"];
+      if (edpi <= 1000) return ["Typical pro range"];
+      return ["High"];
     }
   };
   if (typeof window !== "undefined") window.CS2SensMath = M;
