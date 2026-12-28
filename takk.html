@@ -19,28 +19,79 @@
   gtag('config', 'AW-18631159804');
 </script>
 <script>
-/* FM-250: kjøpskonvertering til Google Ads. Sendes én gang per fane (sessionStorage), også ved reload. */
-(function () {
-  "use strict";
-  try {
-    var q = new URLSearchParams(window.location.search);
-    var raw = q.get("v");
-    var parsed = raw === null ? NaN : parseFloat(String(raw).replace(/\s/g, "").replace(",", "."));
-    var value = (isFinite(parsed) && parsed > 0 && parsed < 100000) ? parsed : 199;
-    var sid = (q.get("session_id") || "").trim().slice(0, 200);
-    var key = "rosaasen_ads_kjop_" + (sid || ("v" + value));
-    var sent = false;
-    try { sent = window.sessionStorage.getItem(key) === "1"; } catch (e) {}
-    if (sent) return;
-    try { window.sessionStorage.setItem(key, "1"); } catch (e) {}
-    gtag("event", "conversion", {
-      send_to: "AW-18631159804/4aZxCMyEt9YdEPzfg7RF",
-      value: value,
-      currency: "NOK",
-      transaction_id: sid
-    });
-  } catch (e) {}
-})();
+/* FM-253: produktside etter Stripe-betaling. ?p=<slug> velger produkt. ?v= beholdes for eldre lenker uten ?p=. */
+window.ROSAASEN_TAKK = {
+  "privatokonomi-boliglan-2027": {
+    "name": "Privatøkonomi og Boliglån 2027",
+    "price": 299,
+    "currency": "NOK",
+    "download": "https://drive.google.com/uc?export=download&id=1qLoU575ngauOqf-uO-v4hbh9nZZMA1h7",
+    "lang": "no"
+  },
+  "skattepakke-2026-2027": {
+    "name": "Årsoppgjør- og Skattepakke 2026/2027 (ENK & AS)",
+    "price": 390,
+    "currency": "NOK",
+    "download": "https://drive.google.com/uc?export=download&id=1lMCXbD0MQniSRFtKxu8y4CeMsyYFPUf9",
+    "lang": "no"
+  },
+  "byggkalk-v1": {
+    "name": "ByggKalk v1 – Kalkyleverktøy for byggeoppdrag",
+    "price": 390,
+    "currency": "NOK",
+    "download": "https://drive.google.com/uc?export=download&id=1bkmN8Vi5Kh50A42Q-YXqVuJzZpuaUqUm",
+    "lang": "no"
+  },
+  "cs2-frametime-guide-2027": {
+    "name": "CS2 Frametime Guide 2027",
+    "price": 9,
+    "currency": "USD",
+    "download": "https://drive.google.com/uc?export=download&id=10yQVnT6LHd0I9LQXH7ocLExG_KrpFBTu",
+    "lang": "en"
+  },
+  "skadis-gridfinity-3d-desk-pack": {
+    "name": "SKÅDIS & Gridfinity 3D Desk Pack (6 STL)",
+    "price": 14,
+    "currency": "USD",
+    "download": "https://drive.google.com/uc?export=download&id=1n7OXKTIWfvmDOEpU5t4HKL5IfiEN9md0",
+    "lang": "en"
+  },
+  "ev-charger-3d-holders-pack": {
+    "name": "EV Charger 3D Holders Pack (Zaptec Go, Easee, Type 2)",
+    "price": 9,
+    "currency": "USD",
+    "download": "https://drive.google.com/uc?export=download&id=12qzOSw4_153uLCioDHLrIjgyhlYR7V8K",
+    "lang": "en"
+  },
+  "2027-finance-habit-system": {
+    "name": "2027 Finance & Habit System (Excel)",
+    "price": 14,
+    "currency": "USD",
+    "download": "https://drive.google.com/uc?export=download&id=1od4P5BCZ4brV96IxUDDcnQwadj3r9G8f",
+    "lang": "en"
+  },
+  "lonn-skatt-skattekort-2027": {
+    "name": "Lønn, Skatt & Skattekort 2027 (Arbeidstaker & Pendler)",
+    "price": 199,
+    "currency": "NOK",
+    "download": "https://drive.google.com/uc?export=download&id=14GaKOyKJBPK5JnL50zOE5dpSjIrTFeCl",
+    "lang": "no"
+  },
+  "faktura-purring-inkasso-2027": {
+    "name": "Faktura-, Purre- og Inkassopakke for små AS/ENK 2027",
+    "price": 290,
+    "currency": "NOK",
+    "download": "https://drive.google.com/uc?export=download&id=1MKrpC_JwrCidhrNwx2ub97xJbg88D1u4",
+    "lang": "no"
+  },
+  "ada-pay-merchant-kit-v1": {
+    "name": "ADA Pay Merchant Kit v1 (Cardano Preprod Testnet)",
+    "price": 19,
+    "currency": "USD",
+    "download": "https://drive.google.com/uc?export=download&id=1SMW8Bv8fMR8QQAMX4ikFzEr1gC9j4Jqj",
+    "lang": "en"
+  }
+};
 </script>
 </head>
 <body>
@@ -64,8 +115,20 @@
   <section class="hero">
     <p class="kicker">Kjøp fullført</p>
     <h1>Takk for kjøpet</h1>
-    <p class="lead">Betalingen er registrert hos Stripe. Kvitteringen og nedlastingslenken kommer fra Stripe, på skjermen etter betaling eller på e-post.</p>
+    <p class="lead" id="takk-lead">Betalingen er registrert hos Stripe. Kvitteringen kommer også fra Stripe på e-post. Nedlastingen vises under når produktet er kjent.</p>
   </section>
+
+  <section id="levering" aria-labelledby="h-levering">
+    <h2 id="h-levering">Nedlasting</h2>
+    <div id="produkt" hidden>
+      <p id="produkt-navn"></p>
+      <p id="produkt-pris"></p>
+      <p class="cta-row"><a class="btn" id="nedlasting" href="#">Last ned filen</a></p>
+    </div>
+    <p id="levering-fallback">Finner du ikke filen på denne siden, bruk nedlastingslenken i kvitteringen fra Stripe på e-post, eller skriv til <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a> og oppgi e-postadressen du brukte ved kjøpet.</p>
+    <p id="kvittering-epost">Kvitteringen kommer også fra Stripe på e-post.</p>
+  </section>
+
   <section aria-labelledby="h-hjelp">
     <h2 id="h-hjelp">Trenger du hjelp?</h2>
     <p>Finner du ikke kvitteringen eller filen, skriv til <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a> og oppgi e-postadressen du brukte ved kjøpet.</p>
@@ -76,5 +139,78 @@
 <footer class="foot">
   <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></div>
 </footer>
+<script>
+(function () {
+  "use strict";
+  var PRODUCTS = window.ROSAASEN_TAKK || {};
+  var ALIASES = { "skattekort-2027": "lonn-skatt-skattekort-2027" };
+
+  function priceLabel(product) {
+    if (product.currency === "USD") return product.price + " USD";
+    return product.price + " kr";
+  }
+
+  function showProduct(product) {
+    var box = document.getElementById("produkt");
+    var name = document.getElementById("produkt-navn");
+    var price = document.getElementById("produkt-pris");
+    var link = document.getElementById("nedlasting");
+    var lead = document.getElementById("takk-lead");
+    if (!box || !name || !price || !link) return;
+    name.textContent = product.name;
+    price.textContent = "Pris: " + priceLabel(product);
+    link.href = product.download;
+    link.textContent = "Last ned " + product.name;
+    link.setAttribute("rel", "noopener");
+    box.hidden = false;
+    if (lead) {
+      lead.textContent = "Betalingen er registrert hos Stripe. Last ned filen under. Kvitteringen kommer også fra Stripe på e-post.";
+    }
+  }
+
+  function conversionAlreadySent(key) {
+    try { return window.sessionStorage.getItem(key) === "1"; } catch (e) { return false; }
+  }
+  function markConversionSent(key) {
+    try { window.sessionStorage.setItem(key, "1"); } catch (e) {}
+  }
+
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var slug = (q.get("p") || "").trim();
+    if (ALIASES[slug]) slug = ALIASES[slug];
+    var product = slug && Object.prototype.hasOwnProperty.call(PRODUCTS, slug) ? PRODUCTS[slug] : null;
+    if (product) showProduct(product);
+
+    var sid = (q.get("session_id") || "").trim().slice(0, 200);
+    var value = null;
+    var currency = "NOK";
+    if (product) {
+      value = product.price;
+      currency = product.currency;
+    } else if (!slug) {
+      var raw = q.get("v");
+      var parsed = raw === null ? NaN : parseFloat(String(raw).replace(/\s/g, "").replace(",", "."));
+      if (isFinite(parsed) && parsed > 0 && parsed < 100000) {
+        value = parsed;
+        currency = "NOK";
+      }
+    }
+
+    if (value === null) return;
+    if (!product && !sid && q.get("v") === null) return;
+
+    var key = "rosaasen_ads_kjop_" + (sid || (product ? ("p_" + slug) : ("v" + value)));
+    if (conversionAlreadySent(key)) return;
+    markConversionSent(key);
+    gtag("event", "conversion", {
+      send_to: "AW-18631159804/4aZxCMyEt9YdEPzfg7RF",
+      value: value,
+      currency: currency,
+      transaction_id: sid
+    });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
