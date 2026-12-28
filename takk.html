@@ -6,9 +6,28 @@
 <title>Takk for kjøpet | ROSÅSEN AS</title>
 <meta name="description" content="Takk for kjøpet hos ROSÅSEN AS.">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<script>
+/* Les og rens session_id fra adressefeltet før gtag leser sidens URL */
+(function () {
+  try {
+    var raw = window.location.search || "";
+    window.__ROSAASEN_TAKK_SEARCH = raw;
+    var q = new URLSearchParams(raw);
+    if (q.has("session_id")) {
+      q.delete("session_id");
+      var rest = q.toString();
+      var clean = window.location.pathname + (rest ? "?" + rest : "") + (window.location.hash || "");
+      if (window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(null, "", clean);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18631159804"></script>
 <script>
@@ -19,7 +38,7 @@
   gtag('config', 'AW-18631159804');
 </script>
 <script>
-/* FM-253: produktside etter Stripe-betaling. ?p=<slug> velger produkt. ?v= beholdes for eldre lenker uten ?p=. */
+/* FM-253: produktside etter Stripe-betaling. Krever gyldig ?p=<slug> og ?session_id=cs_live_... */
 window.ROSAASEN_TAKK = {
   "privatokonomi-boliglan-2027": {
     "name": "Privatøkonomi og Boliglån 2027",
@@ -113,9 +132,9 @@ window.ROSAASEN_TAKK = {
 
 <main id="innhold" class="wrap">
   <section class="hero">
-    <p class="kicker">Kjøp fullført</p>
-    <h1>Takk for kjøpet</h1>
-    <p class="lead" id="takk-lead">Betalingen er registrert hos Stripe. Kvitteringen kommer også fra Stripe på e-post. Nedlastingen vises under når produktet er kjent.</p>
+    <p class="kicker" id="takk-kicker">Ordrebekreftelse</p>
+    <h1 id="takk-h1">Nedlasting etter kjøp</h1>
+    <p class="lead" id="takk-lead">Har du nettopp betalt hos Stripe, sendes du hit automatisk med gyldig kvitteringslenke. Mangler du filen, bruk lenken i kvitteringen fra Stripe på e-post.</p>
   </section>
 
   <section id="levering" aria-labelledby="h-levering">
@@ -123,10 +142,10 @@ window.ROSAASEN_TAKK = {
     <div id="produkt" hidden>
       <p id="produkt-navn"></p>
       <p id="produkt-pris"></p>
-      <p class="cta-row"><a class="btn" id="nedlasting" href="#">Last ned filen</a></p>
+      <p class="cta-row"><a class="btn" id="nedlasting" href="#" rel="noopener noreferrer" referrerpolicy="no-referrer">Last ned filen</a></p>
     </div>
     <p id="levering-fallback">Finner du ikke filen på denne siden, bruk nedlastingslenken i kvitteringen fra Stripe på e-post, eller skriv til <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a> og oppgi e-postadressen du brukte ved kjøpet.</p>
-    <p id="kvittering-epost">Kvitteringen kommer også fra Stripe på e-post.</p>
+    <p id="kvittering-epost">Kvitteringen kommer fra Stripe på e-post etter fullført betaling.</p>
   </section>
 
   <section aria-labelledby="h-hjelp">
@@ -144,6 +163,7 @@ window.ROSAASEN_TAKK = {
   "use strict";
   var PRODUCTS = window.ROSAASEN_TAKK || {};
   var ALIASES = { "skattekort-2027": "lonn-skatt-skattekort-2027" };
+  var LIVE_SID_RE = /^cs_live_[A-Za-z0-9_]{16,200}$/;
 
   function priceLabel(product) {
     if (product.currency === "USD") return product.price + " USD";
@@ -155,58 +175,56 @@ window.ROSAASEN_TAKK = {
     var name = document.getElementById("produkt-navn");
     var price = document.getElementById("produkt-pris");
     var link = document.getElementById("nedlasting");
+    var kicker = document.getElementById("takk-kicker");
+    var h1 = document.getElementById("takk-h1");
     var lead = document.getElementById("takk-lead");
     if (!box || !name || !price || !link) return;
     name.textContent = product.name;
     price.textContent = "Pris: " + priceLabel(product);
     link.href = product.download;
     link.textContent = "Last ned " + product.name;
-    link.setAttribute("rel", "noopener");
+    link.setAttribute("rel", "noopener noreferrer");
+    link.setAttribute("referrerpolicy", "no-referrer");
     box.hidden = false;
+    if (kicker) kicker.textContent = "Kjøp fullført";
+    if (h1) h1.textContent = "Takk for kjøpet";
     if (lead) {
       lead.textContent = "Betalingen er registrert hos Stripe. Last ned filen under. Kvitteringen kommer også fra Stripe på e-post.";
     }
   }
 
   function conversionAlreadySent(key) {
-    try { return window.sessionStorage.getItem(key) === "1"; } catch (e) { return false; }
+    try { if (window.localStorage.getItem(key) === "1") return true; } catch (e) {}
+    try { if (window.sessionStorage.getItem(key) === "1") return true; } catch (e) {}
+    return false;
   }
   function markConversionSent(key) {
+    try { window.localStorage.setItem(key, "1"); } catch (e) {}
     try { window.sessionStorage.setItem(key, "1"); } catch (e) {}
   }
 
   try {
-    var q = new URLSearchParams(window.location.search);
+    var rawSearch = typeof window.__ROSAASEN_TAKK_SEARCH === "string"
+      ? window.__ROSAASEN_TAKK_SEARCH
+      : (window.location.search || "");
+    var q = new URLSearchParams(rawSearch);
     var slug = (q.get("p") || "").trim();
     if (ALIASES[slug]) slug = ALIASES[slug];
     var product = slug && Object.prototype.hasOwnProperty.call(PRODUCTS, slug) ? PRODUCTS[slug] : null;
-    if (product) showProduct(product);
+    var sid = (q.get("session_id") || "").trim();
+    var hasValidSid = LIVE_SID_RE.test(sid);
 
-    var sid = (q.get("session_id") || "").trim().slice(0, 200);
-    var value = null;
-    var currency = "NOK";
-    if (product) {
-      value = product.price;
-      currency = product.currency;
-    } else if (!slug) {
-      var raw = q.get("v");
-      var parsed = raw === null ? NaN : parseFloat(String(raw).replace(/\s/g, "").replace(",", "."));
-      if (isFinite(parsed) && parsed > 0 && parsed < 100000) {
-        value = parsed;
-        currency = "NOK";
-      }
-    }
+    if (!product || !hasValidSid) return;
 
-    if (value === null) return;
-    if (!product && !sid && q.get("v") === null) return;
+    showProduct(product);
 
-    var key = "rosaasen_ads_kjop_" + (sid || (product ? ("p_" + slug) : ("v" + value)));
+    var key = "rosaasen_ads_kjop_" + slug + ":" + sid;
     if (conversionAlreadySent(key)) return;
     markConversionSent(key);
     gtag("event", "conversion", {
       send_to: "AW-18631159804/4aZxCMyEt9YdEPzfg7RF",
-      value: value,
-      currency: currency,
+      value: product.price,
+      currency: product.currency,
       transaction_id: sid
     });
   } catch (e) {}
