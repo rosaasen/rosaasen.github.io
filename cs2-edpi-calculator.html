@@ -226,7 +226,7 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
       <div class="grid2">
         <div>
           <label for="dpi">Mouse DPI</label>
-          <input type="number" id="dpi" value="800" min="50" max="32000" step="any" inputmode="decimal">
+          <input type="text" id="dpi" value="800" min="50" max="32000" step="any" inputmode="decimal" autocomplete="off" spellcheck="false">
           <div class="presets" role="group" aria-label="DPI presets">
             <button type="button" data-dpi="400" aria-pressed="false">400</button>
             <button type="button" data-dpi="800" aria-pressed="true">800</button>
@@ -236,7 +236,7 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
         </div>
         <div>
           <label for="sens">In-game sensitivity (<code>sensitivity</code>)</label>
-          <input type="number" id="sens" value="1" min="0.001" max="100" step="any" inputmode="decimal">
+          <input type="text" id="sens" value="1" min="0.001" max="100" step="any" inputmode="decimal" autocomplete="off" spellcheck="false">
         </div>
         <div>
           <label for="aspect">Aspect ratio / <code>m_yaw</code></label>
@@ -249,12 +249,12 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
           <p class="hint" id="aspect-hint">m_yaw 0.022 is the CS2 default and the recommended choice on 4:3 stretched.</p>
           <div id="myaw-wrap" hidden>
             <label for="myaw">Custom m_yaw</label>
-            <input type="number" id="myaw" value="0.022" min="0.0001" max="1" step="any" inputmode="decimal">
+            <input type="text" id="myaw" value="0.022" min="0.0001" max="1" step="any" inputmode="decimal" autocomplete="off" spellcheck="false">
           </div>
         </div>
         <div>
           <label for="zoom">Zoom sensitivity ratio (<code>zoom_sensitivity_ratio</code>)</label>
-          <input type="number" id="zoom" value="1" min="0.01" max="10" step="any" inputmode="decimal">
+          <input type="text" id="zoom" value="1" min="0.01" max="10" step="any" inputmode="decimal" autocomplete="off" spellcheck="false">
           <div class="presets" role="group" aria-label="Zoom sensitivity presets">
             <button type="button" data-zoom="1" aria-pressed="true">1.0 (default)</button>
             <button type="button" data-zoom="0.818933" aria-pressed="false">0.818933 (1:1 monitor distance, AWP zoom 1)</button>
@@ -312,7 +312,7 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
       <div class="grid2">
         <div>
           <label for="newdpi">New mouse DPI</label>
-          <input type="number" id="newdpi" value="1600" min="50" max="32000" step="any" inputmode="decimal">
+          <input type="text" id="newdpi" value="1600" min="50" max="32000" step="any" inputmode="decimal" autocomplete="off" spellcheck="false">
           <div class="presets" role="group" aria-label="New DPI presets">
             <button type="button" data-newdpi="400">400</button>
             <button type="button" data-newdpi="800">800</button>
@@ -338,7 +338,7 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
       <div class="grid2">
         <div>
           <label for="target">Target distance per 360°</label>
-          <input type="number" id="target" value="51.9545" min="0.1" step="any" inputmode="decimal">
+          <input type="text" id="target" value="51.9545" min="0.1" step="any" inputmode="decimal" autocomplete="off" spellcheck="false">
         </div>
         <div>
           <label for="target-unit">Unit</label>
@@ -349,7 +349,7 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
         </div>
         <div>
           <label for="target-dpi">Mouse DPI</label>
-          <input type="number" id="target-dpi" value="800" min="50" max="32000" step="any" inputmode="decimal">
+          <input type="text" id="target-dpi" value="800" min="50" max="32000" step="any" inputmode="decimal" autocomplete="off" spellcheck="false">
         </div>
       </div>
       <p class="note">sensitivity = (360 × 2.54) ÷ (cm/360 × DPI × m_yaw). For inches: sensitivity = 360 ÷ (in/360 × DPI × m_yaw).</p>
@@ -477,8 +477,41 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
 
   var $ = function (id) { return document.getElementById(id); };
   function num(id) {
-    var v = parseFloat(String($(id).value).replace(",", "."));
-    return isFinite(v) ? v : NaN;
+    var v = String($(id).value).trim();
+    if (!/^[+-]?(?:(?:\d+(?:[.,]\d*)?)|(?:[.,]\d+))(?:e[+-]?\d+)?$/i.test(v)) return NaN;
+    var n = Number(v.replace(",", "."));
+    return isFinite(n) ? n : NaN;
+  }
+  function fieldError(id) {
+    var e = $(id), v = num(id);
+    var min = Number(e.getAttribute("min"));
+    var hasMax = e.hasAttribute("max"), max = Number(e.getAttribute("max"));
+    var label = e.id && document.querySelector('label[for="' + id + '"]');
+    var name = label ? label.textContent.replace(/\s*\(.*$/, "").trim() : id;
+    var err = "";
+    if (!isFinite(v) || v < min || (hasMax && v > max)) {
+      err = name + ": enter a number " + (hasMax ? "from " + min + " to " + max : "of at least " + min) + ".";
+    } else if ((id === "fpscustom" || id === "hz") && !Number.isInteger(v)) {
+      err = name + ": enter a whole number from " + min + " to " + max + ".";
+    }
+    return err;
+  }
+  function mark(id, err, errorId) {
+    var e = $(id);
+    e.setAttribute("aria-invalid", err ? "true" : "false");
+    var ids = (e.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    if (errorId && ids.indexOf(errorId) < 0) { ids.push(errorId); e.setAttribute("aria-describedby", ids.join(" ")); }
+    return err;
+  }
+  function setBlocked(id, blocked) {
+    var b = $(id);
+    b.disabled = !!blocked;
+    b.setAttribute("aria-disabled", String(!!blocked));
+  }
+  function decimal(n) {
+    var s = String(n);
+    if (/e/i.test(s)) s = n.toFixed(12).replace(/0+$/, "").replace(/\.$/, "");
+    return s;
   }
   function f(n, d) { return isFinite(n) ? n.toFixed(d) : "–"; }
   function trim(n, d) {
@@ -593,10 +626,11 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
     setPressed("data-zoom", zoom);
 
     var errs = [];
-    if (!pos(dpi)) errs.push("Enter a DPI above 0.");
-    if (!pos(sens)) errs.push("Enter a sensitivity above 0.");
-    if (!pos(yaw)) errs.push("Enter an m_yaw above 0.");
-    if (!pos(zoom)) errs.push("Enter a zoom sensitivity ratio above 0.");
+    ["dpi", "sens", "myaw", "zoom"].forEach(function (id) {
+      var err = id === "myaw" && $("aspect").value !== "custom" ? "" : fieldError(id);
+      mark(id, err, "calc-err");
+      if (err) errs.push(err);
+    });
     $("calc-err").textContent = errs.join(" ");
 
     var ok = errs.length === 0;
@@ -620,7 +654,7 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
       $("scale-note").textContent = "";
     }
 
-    consoleText = ok ? "sensitivity " + trim(sens, 6) + "; zoom_sensitivity_ratio " + trim(zoom, 6) + "; m_yaw " + trim(yaw, 6) : "";
+    consoleText = ok ? "sensitivity " + decimal(sens) + "; zoom_sensitivity_ratio " + decimal(zoom) + "; m_yaw " + decimal(yaw) : "";
     $("console-line").firstChild.textContent = consoleText || "–";
 
     $("cmp-cm-std").textContent = ok ? f(M.cm360(dpi, sens, 0.022), 2) + " cm" : "–";
@@ -634,14 +668,18 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
     var nd = num("newdpi");
     var cerr = [];
     if (!ok) cerr.push("Fix the values in the calculator above first.");
-    if (!pos(nd)) cerr.push("Enter a new DPI above 0.");
+    var ndErr = mark("newdpi", fieldError("newdpi"), "conv-err");
+    if (ndErr) cerr.push(ndErr);
+    var ns = cerr.length === 0 ? M.sensForNewDpi(sens, dpi, nd) : NaN;
+    if (cerr.length === 0 && !(isFinite(ns) && Number(converted(ns)) >= 0.001 && Number(converted(ns)) <= 100)) {
+      cerr.push("The converted sensitivity is outside the allowed range from 0.001 to 100.");
+    }
     $("conv-err").textContent = cerr.join(" ");
     if (cerr.length === 0) {
-      var ns = M.sensForNewDpi(sens, dpi, nd);
-      convText = "sensitivity " + trim(ns, 4);
+      convText = "sensitivity " + converted(ns);
       $("conv-cmd").firstChild.textContent = convText;
       $("conv-from").textContent = "Current: " + trim(dpi, 2) + " DPI × " + trim(sens, 4) + " = " + trim(edpi, 2) + " eDPI, " + f(M.cm360(dpi, sens, yaw), 2) + " cm/360.";
-      $("conv-detail").textContent = "At " + trim(nd, 2) + " DPI: " + trim(ns, 4) + " sensitivity keeps " + trim(M.edpi(nd, ns), 2) + " eDPI and " + f(M.cm360(nd, ns, yaw), 2) + " cm/360.";
+      $("conv-detail").textContent = "At " + trim(nd, 2) + " DPI: " + converted(ns) + " sensitivity keeps " + trim(M.edpi(nd, ns), 2) + " eDPI and " + f(M.cm360(nd, ns, yaw), 2) + " cm/360.";
     } else {
       convText = "";
       $("conv-cmd").firstChild.textContent = "–";
@@ -652,33 +690,82 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
     /* target cm/360 converter */
     var t = num("target"), td = num("target-dpi"), unit = $("target-unit").value;
     var terr = [];
-    if (!pos(t)) terr.push("Enter a target distance above 0.");
-    if (!pos(td)) terr.push("Enter a DPI above 0.");
-    if (!pos(yaw)) terr.push("Enter an m_yaw above 0 in the calculator above.");
+    var tErr = fieldError("target");
+    if (!tErr && !isFinite(t * 2.54)) tErr = "Target distance per 360°: enter a smaller number.";
+    mark("target", tErr, "target-err");
+    if (tErr) terr.push(tErr);
+    var tdErr = mark("target-dpi", fieldError("target-dpi"), "target-err");
+    if (tdErr) terr.push(tdErr);
+    if ($("aspect").value === "custom" ? !!fieldError("myaw") : !pos(yaw)) terr.push("Enter a valid m_yaw from 0.0001 to 1 in the calculator above.");
+    var ts = terr.length === 0 ? (unit === "in" ? M.sensFromIn(t, td, yaw) : M.sensFromCm(t, td, yaw)) : NaN;
+    if (terr.length === 0 && !(isFinite(ts) && Number(converted(ts)) >= 0.001 && Number(converted(ts)) <= 100)) {
+      terr.push("The calculated sensitivity is outside the allowed range from 0.001 to 100.");
+    }
     $("target-err").textContent = terr.join(" ");
     if (terr.length === 0) {
-      var ts = unit === "in" ? M.sensFromIn(t, td, yaw) : M.sensFromCm(t, td, yaw);
-      targetText = "sensitivity " + trim(ts, 4);
+      targetText = "sensitivity " + converted(ts);
       $("target-cmd").firstChild.textContent = targetText;
       var cmv = unit === "in" ? t * 2.54 : t;
-      $("target-detail").textContent = f(cmv, 2) + " cm/360 (" + f(cmv / 2.54, 2) + " in/360) at " + trim(td, 2) + " DPI and m_yaw " + trim(yaw, 6) + " gives " + trim(ts, 4) + " sensitivity, " + trim(M.edpi(td, ts), 2) + " eDPI.";
+      $("target-detail").textContent = f(cmv, 2) + " cm/360 (" + f(cmv / 2.54, 2) + " in/360) at " + trim(td, 2) + " DPI and m_yaw " + trim(yaw, 6) + " gives " + converted(ts) + " sensitivity, " + trim(M.edpi(td, ts), 2) + " eDPI.";
     } else {
       targetText = "";
       $("target-cmd").firstChild.textContent = "–";
       $("target-detail").textContent = "";
     }
+    var fields = ["dpi", "sens", "zoom", "newdpi", "target", "target-dpi"];
+    if ($("aspect").value === "custom") fields.push("myaw");
+    var anyInvalid = fields.some(function (id) {
+      return !!fieldError(id) || $(id).getAttribute("aria-invalid") === "true";
+    });
+    if (anyInvalid) {
+      consoleText = "";
+      convText = "";
+      targetText = "";
+      $("console-line").firstChild.textContent = "–";
+      $("conv-cmd").firstChild.textContent = "–";
+      $("target-cmd").firstChild.textContent = "–";
+    }
+    setBlocked("copy-console", !consoleText);
+    setBlocked("copy-conv", !convText);
+    setBlocked("copy-target", !targetText);
+  }
+
+  function converted(n) {
+    var rounded = Number(n.toFixed(4));
+    if (rounded === 0 && n > 0) rounded = Number(n.toFixed(6));
+    return decimal(rounded);
   }
 
   function bindCopy(btn, getText, status, msg) {
     $(btn).addEventListener("click", function () {
+      update();
       var t = getText();
-      if (!t) { $(status).textContent = "Nothing to copy yet."; return; }
+      if (!t) { $(status).textContent = "Copying is blocked. Fix the invalid values first."; return; }
       copyText(t, $(status), msg);
     });
   }
 
   function init() {
     buildRef();
+  function readHash() {
+    var hash = location.hash.slice(1);
+    if (!hash || (hash.indexOf("=") < 0 && hash.indexOf("&") < 0)) return false;
+    var params = new URLSearchParams(hash);
+    var allowed = ["dpi","sens","myaw","zoom","newdpi","target","target-dpi"];
+    var changed = false;
+    allowed.forEach(function (id) {
+      if (!params.has(id)) return;
+      var e = $(id);
+      if (!e) return;
+      e.value = params.get(id);
+      
+      if (id === "myaw") $("aspect").value = "custom";
+      changed = true;
+    });
+    return changed;
+  }
+
+    readHash();
     var ids = ["dpi", "sens", "aspect", "myaw", "zoom", "newdpi", "target", "target-unit", "target-dpi"];
     ids.forEach(function (id) {
       $(id).addEventListener("input", update);
@@ -699,6 +786,8 @@ tr.you td, tr.you th { background: #e3ecdf; font-weight: 700; }
     bindCopy("copy-console", function () { return consoleText; }, "console-status", "Console commands copied.");
     bindCopy("copy-conv", function () { return convText; }, "conv-status", "Sensitivity command copied.");
     bindCopy("copy-target", function () { return targetText; }, "target-status", "Sensitivity command copied.");
+    window.addEventListener("hashchange", function () { if (readHash()) update(); });
+    window.addEventListener("pageshow", update);
     update();
   }
 

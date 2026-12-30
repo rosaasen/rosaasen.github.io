@@ -1,3 +1,211 @@
+/* ROSÅSEN AS – samtykke til umiddelbar levering av digitalt innhold (angrerettloven § 22 bokstav n). */
+(function () {
+  "use strict";
+  if (window.__rbKjop) return;
+  window.__rbKjop = true;
+  var EN = /^en/i.test(document.documentElement.lang || "");
+  var T = function (no, en) { return EN ? en : no; };
+  var SEL = 'a[href*="buy.stripe.com"]';
+  var map = new WeakMap();
+  var counter = 0;
+
+  var css = [
+    ".rb-kjop{display:block;flex:1 0 100%;grid-column:1/-1;width:100%;max-width:100%;box-sizing:border-box;margin:.45rem 0 .35rem;text-align:left;white-space:normal;scroll-margin-top:1rem}",
+    ".card > .rb-kjop,.cards .rb-kjop{flex:0 0 auto;width:100%;margin-top:.15rem}",
+    ".card-cta .rb-kjop{flex:0 0 auto}",
+    ".rb-kjop .rb-kjop-label{display:flex;gap:.5rem;align-items:flex-start;margin:0;font-size:.86rem;line-height:1.35;font-weight:500;color:var(--ink,#1f1d1a);cursor:pointer}",
+    ".rb-kjop input[type=checkbox]{width:1.15rem;height:1.15rem;min-width:1.15rem;min-height:0;margin:.08rem 0 0;padding:0;flex:none;accent-color:#2f4a3a}",
+    ".rb-kjop .rb-kjop-feil{display:block;margin:.2rem 0 0;color:var(--error,#8a2b1e);font-size:.84rem;font-weight:700}",
+    ".rb-kjop [hidden]{display:none!important}",
+    ".angre-boks{scroll-margin-top:1rem}",
+    'a[href*="buy.stripe.com"][aria-disabled="true"]{opacity:.5;cursor:not-allowed;filter:none;box-shadow:none}',
+    ".calc-feil{color:var(--error,#8a2b1e);font-weight:600;margin:.4rem 0}",
+    'input[aria-invalid="true"]{border-color:var(--error,#8a2b1e)!important}',
+    "button:disabled{opacity:.5;cursor:not-allowed}"
+  ].join("");
+
+  function isStripe(a) { return a && a.getAttribute && (a.getAttribute("href") || "").indexOf("buy.stripe.com") >= 0; }
+  function code(url) { return String(url).split("buy.stripe.com/")[1].split(/[?#]/)[0].replace(/[^a-zA-Z0-9_-]/g, ""); }
+
+  function create(link) {
+    var parent = link.parentElement;
+    var point = link;
+    if (parent && parent.tagName === "P") {
+      var anchors = parent.querySelectorAll("a");
+      if (anchors.length === 1 && parent.textContent.trim() === link.textContent.trim()) point = parent;
+    }
+    counter += 1;
+    var id = "rb-kjop-samtykke-" + counter;
+    while (document.getElementById(id)) { counter += 1; id = "rb-kjop-samtykke-" + counter; }
+    var box = document.createElement("span");
+    box.className = "rb-kjop angre-boks";
+    var label = document.createElement("label");
+    label.className = "rb-kjop-label";
+    label.htmlFor = id;
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.id = id;
+    cb.required = true;
+    cb.defaultChecked = false;
+    cb.checked = false;
+    cb.setAttribute("autocomplete", "off");
+    cb.setAttribute("aria-required", "true");
+    var text = document.createElement("span");
+    text.textContent = T(
+      "Jeg samtykker uttrykkelig til umiddelbar levering av det digitale innholdet og erkjenner at jeg mister 14 dagers angrerett når leveringen starter.",
+      "I expressly consent to immediate delivery of the digital content and acknowledge that I lose my 14-day right of withdrawal once delivery begins."
+    );
+    label.appendChild(cb);
+    label.appendChild(text);
+    var err = document.createElement("span");
+    err.className = "rb-kjop-feil";
+    err.setAttribute("role", "alert");
+    err.hidden = true;
+    err.textContent = T("Kryss av i boksen før du går til betaling.", "Check this box before going to payment.");
+    box.appendChild(label);
+    box.appendChild(err);
+    point.parentNode.insertBefore(box, point);
+    return box;
+  }
+
+  function existing(link) {
+    var old = map.get(link);
+    if (old && old.isConnected) return old;
+    var parent = link.parentElement;
+    var candidates = [link.previousElementSibling];
+    if (parent && parent.tagName === "P") candidates.push(parent.previousElementSibling);
+    for (var i = 0; i < candidates.length; i++) {
+      var c = candidates[i];
+      if (c && (c.classList.contains("angre-boks") || c.classList.contains("rb-kjop"))) return c;
+    }
+    return null;
+  }
+
+  function sync() {
+    var links = document.querySelectorAll(SEL);
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.closest(".rb-hb-root")) continue;
+      var box = existing(a);
+      if (!box) {
+        box = create(a);
+      }
+      map.set(a, box);
+      var cb = box.querySelector('input[type="checkbox"]');
+      var ok = !!(cb && cb.checked);
+      if (a.getAttribute("aria-disabled") !== String(!ok)) a.setAttribute("aria-disabled", String(!ok));
+      if (cb) {
+        var desc = a.getAttribute("aria-describedby") || "";
+        if (desc.split(/\s+/).indexOf(cb.id) < 0) a.setAttribute("aria-describedby", (desc ? desc + " " : "") + cb.id);
+      }
+      if (!box.id) {
+        var anchor = "kjopssamtykke-" + code(a.getAttribute("href"));
+        if (!document.getElementById(anchor)) box.id = anchor;
+        else {
+          var k = 2;
+          while (document.getElementById(anchor + "-" + k)) k++;
+          box.id = anchor + "-" + k;
+        }
+      }
+    }
+  }
+
+  function find(url) {
+    sync();
+    var want = code(url), links = document.querySelectorAll(SEL);
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.closest(".rb-hb-root")) continue;
+      if (code(a.getAttribute("href")) !== want) continue;
+      var box = map.get(a);
+      if (box && box.getClientRects().length) return box;
+    }
+    return null;
+  }
+
+  function go(box) {
+    if (!box) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    var cb = box.querySelector('input[type="checkbox"]');
+    if (cb) cb.focus({ preventScroll: true });
+  }
+
+  function block(e) {
+    var t = e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    var a = t && t.closest ? t.closest(SEL) : null;
+    if (!a) return;
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    sync();
+    var box = map.get(a);
+    var cb = box && box.querySelector('input[type="checkbox"]');
+    if (cb && cb.checked && !a.closest(".rb-hb-root")) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (box) {
+      var err = box.querySelector(".rb-kjop-feil, .angre-feil");
+      if (err && e.type !== "contextmenu" && e.type !== "dragstart") err.hidden = false;
+    }
+    if (cb && e.type !== "contextmenu" && e.type !== "dragstart") cb.focus();
+  }
+  ["click", "auxclick", "keydown", "contextmenu", "dragstart"].forEach(function (name) {
+    window.addEventListener(name, block, true);
+  });
+
+  document.addEventListener("change", function (e) {
+    var cb = e.target;
+    if (!cb || !cb.matches || !cb.matches('input[type="checkbox"]')) return;
+    var box = cb.closest(".rb-kjop, .angre-boks");
+    if (!box) return;
+    var err = box.querySelector(".rb-kjop-feil, .angre-feil");
+    if (err && cb.checked) err.hidden = true;
+    sync();
+  }, true);
+
+  function reset() {
+    document.querySelectorAll(".rb-kjop input, .angre-boks input").forEach(function (cb) { cb.checked = false; });
+    sync();
+  }
+
+  window.RosasenKjop = { code: code, find: find, go: go, sync: sync };
+
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    var style = document.createElement("style");
+    style.textContent = css;
+    document.head.appendChild(style);
+    sync();
+    reset();
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.target.closest && m.target.closest(".rb-hb-root")) continue;
+        sync();
+        return;
+      }
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+    function initialHash() {
+      var h = location.hash.slice(1);
+      if (h.indexOf("kjopssamtykke-") === 0) {
+        var b = document.getElementById(h);
+        if (b) go(b);
+      }
+    }
+    initialHash();
+    window.addEventListener("hashchange", initialHash);
+    // Nettleseren kan flytte fokus når den fullfører en navigasjon til et anker.
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () { requestAnimationFrame(initialHash); });
+    }, { once: true });
+  }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) reset(); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+
 /* ROSÅSEN AS – hjelpebot. Kjører kun i nettleseren: ingen nettverkskall, ingen lagring, ingen nøkler. */
 (function () {
   "use strict";
@@ -104,7 +312,7 @@
   }
   function mail(text) { return [text, link(MAIL, "mailto:" + MAIL)]; }
   function allProducts() {
-    var out = [T("Alle 10 pakker (engangsbetaling, åpner i Stripe):", "All 10 packs (one-time payment, opens in Stripe):")];
+    var out = [T("Alle 10 pakker (engangsbetaling, betaling i Stripe etter samtykke):", "All 10 packs (one-time payment, payment in Stripe after consent):")];
     Object.keys(P).forEach(function (k) { out.push(link(P[k].n + " – " + (EN ? P[k].p[1] : P[k].p[0]), P[k].u)); });
     return out;
   }
@@ -272,7 +480,7 @@
     ".rb-hb-root button:focus-visible,.rb-hb-root input:focus-visible,.rb-hb-root a:focus-visible{outline:3px solid #b5651d;outline-offset:1px}",
     "@media print{.rb-hb-root{display:none!important}}",
     "@media (max-width:40rem){footer.foot,footer{padding-bottom:4.5rem}footer.foot>.wrap,footer>.wrap{padding-right:170px}}",
-    "body.rb-hb-pad{padding-bottom:76px!important}"
+    "body.rb-hb-has-help{padding-bottom:64px!important}"
   ].join("");
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -281,8 +489,13 @@
     var style = el("style"); style.textContent = CSS; document.head.appendChild(style);
     var root = el("div", "rb-hb-root");
     var open = el("button", "rb-hb-open", T("Lurer du på noe?", "Need help?"));
+    open.id = "rb-hb-open";
+    open.setAttribute("aria-controls", "rb-hb-panel");
     open.type = "button"; open.setAttribute("aria-expanded", "false"); open.setAttribute("aria-haspopup", "dialog");
-    var panel = el("div", "rb-hb-panel"); panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", T("Hjelp fra ROSÅSEN AS", "Help from ROSÅSEN AS"));
+    var panel = el("div", "rb-hb-panel"); panel.hidden = true;
+    panel.id = "rb-hb-panel";
+    panel.setAttribute("aria-modal", "true");
+    panel.tabIndex = -1; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", T("Hjelp fra ROSÅSEN AS", "Help from ROSÅSEN AS"));
     var head = el("div", "rb-hb-head"); head.appendChild(el("span", "", T("Hjelp – ROSÅSEN AS", "Help – ROSÅSEN AS")));
     var x = el("button", "rb-hb-x", "×"); x.type = "button"; x.setAttribute("aria-label", T("Lukk", "Close")); head.appendChild(x);
     var log = el("div", "rb-hb-log"); log.setAttribute("aria-live", "polite");
@@ -293,14 +506,34 @@
     var send = el("button", "rb-hb-send", T("Send", "Send")); send.type = "submit";
     form.appendChild(input); form.appendChild(send);
     [head, log, quick, form].forEach(function (n) { panel.appendChild(n); });
-    root.appendChild(open); root.appendChild(panel); document.body.appendChild(root);
+    root.appendChild(open); root.appendChild(panel); document.body.appendChild(root); document.body.classList.add("rb-hb-has-help");
 
     function say(blocks, me) {
       var m = el("div", "rb-hb-msg" + (me ? " rb-hb-me" : ""));
       blocks.forEach(function (b) {
         if (typeof b === "string") { m.appendChild(el("p", "", b)); return; }
         var a = el("a", b.btn ? "rb-hb-buy" : "", b.a); a.href = b.h;
-        if (/^https:/.test(b.h)) { a.target = "_blank"; a.rel = "noopener"; }
+        if (b.h.indexOf(S) === 0) {
+          var purchaseUrl = b.h;
+          var localBox = window.RosasenKjop.find(purchaseUrl);
+          a.href = localBox ? "#" + localBox.id : "/index.html#kjopssamtykke-" + window.RosasenKjop.code(purchaseUrl);
+          a.setAttribute("data-kjop", purchaseUrl);
+          if (b.btn) {
+            var price = b.a.replace(/^(Kjøp|Buy)\s*/, "");
+            a.textContent = T("Gå til kjøpsboksen ", "Go to purchase box ") + price;
+          }
+          a.addEventListener("click", function (e) {
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            var target = window.RosasenKjop.find(purchaseUrl);
+            show(false);
+            if (target) {
+              e.preventDefault();
+              window.RosasenKjop.go(target);
+            } else {
+              this.href = "/index.html#kjopssamtykke-" + window.RosasenKjop.code(purchaseUrl);
+            }
+          });
+        } else if (/^https:/.test(b.h)) { a.target = "_blank"; a.rel = "noopener"; }
         m.appendChild(a);
       });
       log.appendChild(m);
@@ -319,16 +552,38 @@
 
     var greeted = false;
     function show(v) {
-      panel.hidden = !v; open.hidden = v; open.setAttribute("aria-expanded", String(v));
+      panel.hidden = !v;
+      root.style.top = ""; root.style.bottom = ""; root.style.left = ""; root.style.right = ""; open.hidden = v; open.setAttribute("aria-expanded", String(v));
       if (v && !greeted) {
         greeted = true;
         say([T("Hei! " + page[1] + " Hva lurer du på?", "Hi! " + (page[2] || "You're on a ROSÅSEN AS page.") + " How can I help?")]);
       }
-      if (v) x.focus(); else open.focus();
+      if (v) x.focus(); else { open.focus(); if (typeof queue === "function") queue(); }
     }
     open.addEventListener("click", function () { show(true); });
     x.addEventListener("click", function () { show(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) show(false); });
+    function focusables() {
+      return Array.prototype.filter.call(panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'), function (n) {
+        return n.getClientRects().length > 0 && getComputedStyle(n).visibility !== "hidden" && !n.closest("[hidden]");
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (panel.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); show(false); return; }
+      if (e.key !== "Tab") return;
+      var f = focusables();
+      if (!f.length) { e.preventDefault(); panel.focus(); return; }
+      var first = f[0], last = f[f.length - 1], active = document.activeElement;
+      if (!panel.contains(active) || active === panel) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+      else if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    });
+    document.addEventListener("focusin", function (e) {
+      if (!panel.hidden && !panel.contains(e.target)) {
+        var f = focusables();
+        (f[0] || panel).focus();
+      }
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var q = input.value.trim(); if (!q) return;
@@ -336,66 +591,103 @@
       ask(q, function () { return answer(q); });
     });
 
-    // Skjul knappen mens den ellers ville dekket en lenke, knapp, skjemafelt eller synlig tekst (også resultattall og priser).
-    // Nederst på siden legges det inn tom bunnluft (body.rb-hb-pad), slik at knappen alltid kan nås der.
+    // Hjelpeknappen er alltid synlig. Den flyttes bare hvis den ellers dekker en kjøpsboks.
     var pending = false;
     var PAD = 4;
-    function rectsHit(list, r) {
-      for (var k = 0; k < list.length; k++) {
-        var b = list[k];
-        if (b.width > 0 && b.height > 0 && b.right > r.left - PAD && b.left < r.right + PAD && b.bottom > r.top - PAD && b.top < r.bottom + PAD) return true;
-      }
-      return false;
-    }
     function shown(elm) {
-      // checkVisibility fanger også innhold i lukkede <details>, som ellers gir usynlige tekstbokser.
       if (elm.checkVisibility && !elm.checkVisibility({ checkVisibilityCSS: true, contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true })) return false;
       var cs = getComputedStyle(elm);
       if (cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity) <= 0.05) return false;
       var d = elm.closest("details:not([open])");
       return !(d && !elm.closest("summary"));
     }
-    function overlapsContent(r) {
-      var els = document.querySelectorAll('a[href], a.btn, button, input, select, textarea, summary, label, [role="button"], [contenteditable="true"], img, svg, canvas, video, iframe, .rel-kort, .kjop-trygg li, .kjop-trygg a');
-      for (var i = 0; i < els.length; i++) {
-        var e = els[i];
-        if (root.contains(e) || !shown(e)) continue;
-        if (rectsHit([e.getBoundingClientRect()], r)) return true;
-      }
-      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-        acceptNode: function (n) {
-          if (!n.nodeValue || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
-          var p = n.parentElement;
-          if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE)$/.test(p.tagName) || root.contains(p)) return NodeFilter.FILTER_REJECT;
-          return NodeFilter.FILTER_ACCEPT;
+    function purchaseAreas() {
+      var list = [];
+      var links = document.querySelectorAll('a[href*="buy.stripe.com"]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        if (root.contains(a) || !shown(a)) continue;
+        list.push(a.getBoundingClientRect());
+        var box = a.closest(".fm248-boks, .fm210-boks, .fm214-boks, .cta, .cta-blokk, .kjop-pakke, .pakke, .card, article, .fm228-tilbud");
+        if (box && shown(box)) {
+          var br = box.getBoundingClientRect();
+          if (br.height <= window.innerHeight * 0.7) list.push(br);
+          else list.push((a.closest("p") || a).getBoundingClientRect());
         }
-      });
-      var node;
-      while ((node = walker.nextNode())) {
-        var parent = node.parentElement;
-        var pb = parent.getBoundingClientRect();
-        // Rask forhåndssjekk: bare tekstnoder der forelderens boks er nær knappen måles med Range.
-        if (!(pb.right > r.left - 8 && pb.left < r.right + 8 && pb.bottom > r.top - 8 && pb.top < r.bottom + 8)) continue;
-        if (!shown(parent) || parent.closest("[hidden]")) continue;
-        var range = document.createRange();
-        range.selectNodeContents(node);
-        if (rectsHit(range.getClientRects(), r)) return true;
       }
-      return false;
+      var consents = document.querySelectorAll(".rb-kjop, .angre-boks");
+      for (var j = 0; j < consents.length; j++) {
+        if (shown(consents[j])) list.push(consents[j].getBoundingClientRect());
+      }
+      return list;
     }
+
     function avoid() {
       pending = false;
+      root.classList.remove("rb-hb-away");
       if (!panel.hidden) return;
-      var r = open.getBoundingClientRect();
-      var hit = overlapsContent(r);
-      var doc = document.documentElement;
-      var atBottom = window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
-      if (hit && atBottom && !document.body.classList.contains("rb-hb-pad")) {
-        // Nederst og fortsatt treff: legg til tom bunnluft og mål på nytt etter layout.
-        document.body.classList.add("rb-hb-pad");
-        hit = overlapsContent(open.getBoundingClientRect());
+      var areas = purchaseAreas();
+      var spots = [
+        { bottom: "12px", right: "12px" },
+        { bottom: "12px", left: "12px" },
+        { top: "12px", right: "12px" },
+        { top: "12px", left: "12px" }
+      ];
+      for (var y = 72; y < window.innerHeight - 100; y += 52) {
+        spots.push({ top: y + "px", right: "12px" });
+        spots.push({ top: y + "px", left: "12px" });
       }
-      root.classList.toggle("rb-hb-away", hit);
+      function place(sp) {
+        root.style.top = sp.top || "auto";
+        root.style.bottom = sp.bottom || "auto";
+        root.style.left = sp.left || "auto";
+        root.style.right = sp.right || "auto";
+      }
+      function intersection(r, b) {
+        var w = Math.min(r.right + PAD, b.right) - Math.max(r.left - PAD, b.left);
+        var hh = Math.min(r.bottom + PAD, b.bottom) - Math.max(r.top - PAD, b.top);
+        return w > 0 && hh > 0 ? w * hh : 0;
+      }
+      place(spots[0]);
+      var defaultRect = open.getBoundingClientRect();
+      var defaultOverlap = 0;
+      for (var d = 0; d < areas.length; d++) defaultOverlap += intersection(defaultRect, areas[d]);
+      var best = spots[0];
+      if (defaultOverlap > 0) {
+        var other = [];
+        var controls = document.querySelectorAll('a[href], button, input, select, textarea, summary, label');
+        for (var c = 0; c < controls.length; c++) {
+          var control = controls[c];
+          if (root.contains(control) || !shown(control)) continue;
+          var cr = control.getBoundingClientRect();
+          if (cr.bottom > 0 && cr.top < window.innerHeight && cr.width > 0) other.push(cr);
+        }
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+          if (!node.nodeValue || !/\S/.test(node.nodeValue)) continue;
+          var parent = node.parentElement;
+          if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE)$/.test(parent.tagName) || root.contains(parent)) continue;
+          var pr = parent.getBoundingClientRect();
+          if (pr.bottom <= 0 || pr.top >= window.innerHeight || !shown(parent)) continue;
+          var range = document.createRange();
+          range.selectNodeContents(node);
+          var rects = range.getClientRects();
+          for (var q = 0; q < rects.length; q++) other.push(rects[q]);
+        }
+        var bestScore = Infinity;
+        for (var i = 0; i < spots.length; i++) {
+          place(spots[i]);
+          var r = open.getBoundingClientRect();
+          var overlap = 0, secondary = 0;
+          for (var j = 0; j < areas.length; j++) overlap += intersection(r, areas[j]);
+          for (var k = 0; k < other.length; k++) secondary += intersection(r, other[k]);
+          var score = overlap * 10000 + secondary;
+          if (score < bestScore) { best = spots[i]; bestScore = score; }
+          if (score === 0) break;
+        }
+      }
+      place(best);
     }
     function queue() { if (!pending) { pending = true; requestAnimationFrame(avoid); } }
     addEventListener("scroll", queue, { passive: true });

@@ -281,7 +281,7 @@ details p, details ul { max-width: 68ch; }
       <div class="grid2">
         <div>
           <label for="dpi">Mouse DPI</label>
-          <input type="number" id="dpi" value="800" min="50" max="32000" step="50" inputmode="decimal">
+          <input type="text" id="dpi" value="800" min="50" max="32000" step="50" inputmode="decimal" autocomplete="off" spellcheck="false">
           <div class="presets" role="group" aria-label="DPI presets">
             <button type="button" data-dpi="400" aria-pressed="false">400</button>
             <button type="button" data-dpi="800" aria-pressed="true">800</button>
@@ -291,17 +291,17 @@ details p, details ul { max-width: 68ch; }
         </div>
         <div>
           <label for="sens">In-game sensitivity</label>
-          <input type="number" id="sens" value="1" min="0.01" max="100" step="0.01" inputmode="decimal">
+          <input type="text" id="sens" value="1" min="0.01" max="100" step="0.01" inputmode="decimal" autocomplete="off" spellcheck="false">
           <p class="hint">The <code>sensitivity</code> value in CS2.</p>
         </div>
         <div>
           <label for="zoom">Zoom sensitivity ratio (<code>zoom_sensitivity_ratio</code>)</label>
-          <input type="number" id="zoom" value="1" min="0.01" max="10" step="0.01" inputmode="decimal">
+          <input type="text" id="zoom" value="1" min="0.01" max="10" step="0.01" inputmode="decimal" autocomplete="off" spellcheck="false">
           <p class="hint">Default is 1. Scales scoped sensitivity for the AWP, SSG 08 and scoped rifles.</p>
         </div>
         <div>
           <label for="myaw">m_yaw</label>
-          <input type="number" id="myaw" value="0.022" min="0.001" max="1" step="0.0005" inputmode="decimal">
+          <input type="text" id="myaw" value="0.022" min="0.001" max="1" step="0.0005" inputmode="decimal" autocomplete="off" spellcheck="false">
           <p class="hint">Leave at 0.022 unless you know why you changed it.</p>
         </div>
       </div>
@@ -327,7 +327,7 @@ details p, details ul { max-width: 68ch; }
       <div class="grid2">
         <div>
           <label for="newdpi">New mouse DPI</label>
-          <input type="number" id="newdpi" value="1600" min="50" max="32000" step="50" inputmode="decimal">
+          <input type="text" id="newdpi" value="1600" min="50" max="32000" step="50" inputmode="decimal" autocomplete="off" spellcheck="false">
         </div>
         <div>
           <label for="convsens">New in-game sensitivity</label>
@@ -377,8 +377,9 @@ details p, details ul { max-width: 68ch; }
         </div>
         <div>
           <label for="hz">Refresh rate (Hz)</label>
-          <input type="number" id="hz" value="240" min="24" max="1000" step="1" inputmode="numeric">
+          <input type="text" id="hz" value="240" min="24" max="1000" step="1" inputmode="decimal" autocomplete="off" spellcheck="false">
           <p class="hint">Used for the optional <code>-refresh</code> flag below.</p>
+          <p class="calc-feil" id="hz-err" role="alert"></p>
         </div>
       </div>
     </div>
@@ -470,7 +471,8 @@ details p, details ul { max-width: 68ch; }
         </div>
         <div id="fpscustom-wrap" hidden>
           <label for="fpscustom">Custom fps_max</label>
-          <input type="number" id="fpscustom" value="360" min="0" max="2000" step="1" inputmode="numeric">
+          <input type="text" id="fpscustom" value="360" min="0" max="2000" step="1" inputmode="decimal" autocomplete="off" spellcheck="false">
+          <p class="calc-feil" id="fps-err" role="alert"></p>
         </div>
         <div>
           <label for="buffer">cl_net_buffer_ticks</label>
@@ -501,7 +503,6 @@ details p, details ul { max-width: 68ch; }
         <legend>Binds</legend>
         <label class="check"><input type="checkbox" id="b-jump" checked> <span>Mouse wheel down to jump (<code>bind "mwheeldown" "+jump"</code>)<small>One jump input per wheel step. Makes consistent jump throws and bunny hops easier.</small></span></label>
         <label class="check"><input type="checkbox" id="b-nades" checked> <span>Direct grenade binds: smoke on C, flash on F, HE on X, molotov on V<small>Selects the grenade directly instead of cycling with 4.</small></span></label>
-        <label class="check"><input type="checkbox" id="b-clear"> <span>Clear decals and blood on mouse wheel up (<code>bind "mwheelup" "r_cleardecals"</code>)</span></label>
       </fieldset>
       <p class="note" style="margin-top:.9rem">Jump-throw binds from CS:GO do not work in CS2 matchmaking. Since 19 August 2024, CS2 ignores binds that combine jump with attack by default. Jump, then release the throw right after; the timing is reliable without a bind.</p>
     </div>
@@ -509,6 +510,7 @@ details p, details ul { max-width: 68ch; }
     <div class="result">
       <h3>Preview</h3>
       <label for="cfg-out" class="hint" style="margin-top:0">autoexec.cfg</label>
+      <p class="calc-feil" id="cfg-err" role="status"></p>
       <textarea class="code" id="cfg-out" readonly spellcheck="false" aria-label="autoexec.cfg preview"></textarea>
       <div class="actions">
         <button type="button" class="secondary" id="copy-cfg">Copy autoexec.cfg</button>
@@ -584,8 +586,41 @@ details p, details ul { max-width: 68ch; }
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   function num(id) {
-    var v = parseFloat(String($(id).value).replace(",", "."));
-    return isFinite(v) ? v : NaN;
+    var v = String($(id).value).trim();
+    if (!/^[+-]?(?:(?:\d+(?:[.,]\d*)?)|(?:[.,]\d+))(?:e[+-]?\d+)?$/i.test(v)) return NaN;
+    var n = Number(v.replace(",", "."));
+    return isFinite(n) ? n : NaN;
+  }
+  function fieldError(id) {
+    var e = $(id), v = num(id);
+    var min = Number(e.getAttribute("min"));
+    var hasMax = e.hasAttribute("max"), max = Number(e.getAttribute("max"));
+    var label = e.id && document.querySelector('label[for="' + id + '"]');
+    var name = label ? label.textContent.replace(/\s*\(.*$/, "").trim() : id;
+    var err = "";
+    if (!isFinite(v) || v < min || (hasMax && v > max)) {
+      err = name + ": enter a number " + (hasMax ? "from " + min + " to " + max : "of at least " + min) + ".";
+    } else if ((id === "fpscustom" || id === "hz") && !Number.isInteger(v)) {
+      err = name + ": enter a whole number from " + min + " to " + max + ".";
+    }
+    return err;
+  }
+  function mark(id, err, errorId) {
+    var e = $(id);
+    e.setAttribute("aria-invalid", err ? "true" : "false");
+    var ids = (e.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    if (errorId && ids.indexOf(errorId) < 0) { ids.push(errorId); e.setAttribute("aria-describedby", ids.join(" ")); }
+    return err;
+  }
+  function setBlocked(id, blocked) {
+    var b = $(id);
+    b.disabled = !!blocked;
+    b.setAttribute("aria-disabled", String(!!blocked));
+  }
+  function decimal(n) {
+    var s = String(n);
+    if (/e/i.test(s)) s = n.toFixed(12).replace(/0+$/, "").replace(/\.$/, "");
+    return s;
   }
   function fmt(n, d) {
     if (!isFinite(n)) return "–";
@@ -632,10 +667,10 @@ details p, details ul { max-width: 68ch; }
   function calcEdpi() {
     var dpi = num("dpi"), sens = num("sens"), zoom = num("zoom"), yaw = num("myaw");
     var errs = [];
-    if (!(dpi > 0)) errs.push("Mouse DPI must be above 0.");
-    if (!(sens > 0)) errs.push("Sensitivity must be above 0.");
-    if (!(zoom > 0)) errs.push("Zoom sensitivity ratio must be above 0.");
-    if (!(yaw > 0)) errs.push("m_yaw must be above 0.");
+    ["dpi", "sens", "zoom", "myaw"].forEach(function (id) {
+      var err = mark(id, fieldError(id), "edpi-err");
+      if (err) errs.push(err);
+    });
     $("edpi-err").textContent = errs.join(" ");
     updateDpiButtons();
     if (errs.length) {
@@ -662,14 +697,20 @@ details p, details ul { max-width: 68ch; }
     if (Math.abs(yaw - 0.022) > 1e-9) ctx += " m_yaw is not 0.022, so eDPI alone is not comparable with other players.";
     $("out-context").textContent = ctx;
 
-    var nd = num("newdpi");
-    if (nd > 0) {
+    var nd = num("newdpi"), ndErr = mark("newdpi", fieldError("newdpi"), "conv-note");
+    if (!ndErr) {
       var ns = sens * dpi / nd;
-      $("convsens").value = trimNum(ns, 6);
-      $("conv-note").textContent = trimNum(dpi, 0) + " DPI × " + trimNum(sens, 4) + " = " + trimNum(nd, 0) + " DPI × " + trimNum(ns, 6) + " = " + trimNum(edpi, 2) + " eDPI.";
+      var rounded = Number(ns.toFixed(6));
+      if (!isFinite(rounded) || rounded < 0.01 || rounded > 100) {
+        $("convsens").value = "";
+        $("conv-note").textContent = "The converted sensitivity is outside the allowed range from 0.01 to 100. Choose another DPI.";
+      } else {
+        $("convsens").value = decimal(rounded);
+        $("conv-note").textContent = trimNum(dpi, 0) + " DPI × " + trimNum(sens, 4) + " = " + trimNum(nd, 0) + " DPI × " + decimal(rounded) + " = " + trimNum(edpi, 2) + " eDPI.";
+      }
     } else {
       $("convsens").value = "";
-      $("conv-note").textContent = "New DPI must be above 0.";
+      $("conv-note").textContent = ndErr;
     }
     return { dpi: dpi, sens: sens, zoom: zoom, edpi: edpi };
   }
@@ -680,8 +721,9 @@ details p, details ul { max-width: 68ch; }
     });
   });
   $("apply-conv").addEventListener("click", function () {
+    updateAll();
     var nd = num("newdpi"), cs = parseFloat($("convsens").value);
-    if (nd > 0 && isFinite(cs) && cs > 0) {
+    if (!fieldError("newdpi") && isFinite(cs) && cs >= 0.01 && cs <= 100) {
       $("dpi").value = trimNum(nd, 0);
       $("sens").value = trimNum(cs, 6);
       updateAll();
@@ -701,7 +743,7 @@ details p, details ul { max-width: 68ch; }
   function currentRes() {
     var n = parseRes($("native").value), g = parseRes($("cs2res").value);
     var hz = num("hz");
-    return { n: n, g: g, hz: hz > 0 ? Math.round(hz) : null };
+    return { n: n, g: g, hz: !fieldError("hz") ? hz : null };
   }
   function flagsString() {
     var r = currentRes();
@@ -747,9 +789,11 @@ details p, details ul { max-width: 68ch; }
     }
     list.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; steps.appendChild(li); });
     $("scaling-note").textContent = note;
-    $("res-flags").textContent = flagsString();
+    var hzErr = mark("hz", fieldError("hz"), "hz-err");
+    $("hz-err").textContent = hzErr;
+    $("res-flags").textContent = hzErr ? "–" : flagsString();
   }
-  $("copy-flags").addEventListener("click", function () { copyText(flagsString(), $("flags-status"), "Flags copied."); });
+  $("copy-flags").addEventListener("click", function () { if (blockedConfig("flags-status")) return; copyText(flagsString(), $("flags-status"), "Flags copied."); });
 
   /* ---------- 3. launch options ---------- */
   function launchString() {
@@ -766,16 +810,16 @@ details p, details ul { max-width: 68ch; }
   }
   function renderLaunch() {
     var s = launchString();
-    $("launch-out").textContent = s || "(no launch options selected)";
+    $("launch-out").textContent = fieldError("hz") ? "–" : (s || "(no launch options selected)");
   }
-  $("copy-launch").addEventListener("click", function () { copyText(launchString(), $("launch-status"), "Launch options copied."); });
+  $("copy-launch").addEventListener("click", function () { if (blockedConfig("launch-status")) return; copyText(launchString(), $("launch-status"), "Launch options copied."); });
 
   /* ---------- 4. autoexec ---------- */
   function fpsValue() {
     var v = $("fpsmax").value;
     if (v === "custom") {
       var c = num("fpscustom");
-      return c >= 0 ? Math.round(c) : 0;
+      return !fieldError("fpscustom") ? c : NaN;
     }
     return parseInt(v, 10);
   }
@@ -790,20 +834,20 @@ details p, details ul { max-width: 68ch; }
     L.push("// Current launch options from the builder: " + (lo || "(none)"));
     L.push("");
     L.push("// --- Mouse ---");
-    if (sens > 0) {
-      L.push("sensitivity " + trimNum(sens, 6) + (dpi > 0 ? "   // " + trimNum(dpi, 0) + " DPI, " + trimNum(dpi * sens, 2) + " eDPI" : ""));
+    if (!fieldError("sens")) {
+      L.push("sensitivity " + decimal(sens) + (dpi > 0 ? "   // " + trimNum(dpi, 0) + " DPI, " + trimNum(dpi * sens, 2) + " eDPI" : ""));
     }
-    if (zoom > 0) L.push("zoom_sensitivity_ratio " + trimNum(zoom, 4));
+    if (!fieldError("zoom")) L.push("zoom_sensitivity_ratio " + decimal(zoom));
     var yaw = num("myaw");
-    if (yaw > 0) {
-      L.push("m_yaw " + trimNum(yaw, 6) + (Math.abs(yaw - 0.022) < 1e-9 ? "   // default; keeps horizontal and vertical sensitivity equal" : "   // custom m_yaw"));
+    if (!fieldError("myaw")) {
+      L.push("m_yaw " + decimal(yaw) + (Math.abs(yaw - 0.022) < 1e-9 ? "   // default; keeps horizontal and vertical sensitivity equal" : "   // custom m_yaw"));
     } else {
       L.push("// m_yaw not written: enter an m_yaw above 0 (default 0.022).");
     }
     L.push("");
     L.push("// --- Frame rate ---");
     var f = fpsValue();
-    L.push("fps_max " + f + (f === 0 ? "   // 0 = no cap" : ""));
+    if (isFinite(f)) L.push("fps_max " + f + (f === 0 ? "   // 0 = no cap" : ""));
     L.push("");
     L.push("// --- Network ---");
     var b = $("buffer").value;
@@ -860,7 +904,6 @@ details p, details ul { max-width: 68ch; }
       L.push('bind "v" "slot10"   // molotov / incendiary');
       anyBind = true;
     }
-    if ($("b-clear").checked) { L.push('bind "mwheelup" "r_cleardecals"'); anyBind = true; }
     if (!anyBind) L.push("// No binds selected.");
     L.push("// Jump-throw binds are ignored in CS2 matchmaking since August 2024; jump and release manually.");
     L.push("");
@@ -870,12 +913,44 @@ details p, details ul { max-width: 68ch; }
     L.push("");
     return L.join("\r\n");
   }
+  function configErrors() {
+    var out = [];
+    var fields = ["dpi", "sens", "zoom", "myaw", "newdpi", "hz"];
+    if ($("fpsmax").value === "custom") fields.push("fpscustom");
+    fields.forEach(function (id) { var e = fieldError(id); if (e) out.push(e); });
+    return out;
+  }
+  function fpsErrors() {
+    var err = $("fpsmax").value === "custom" ? fieldError("fpscustom") : "";
+    mark("fpscustom", err, "fps-err");
+    $("fps-err").textContent = err;
+  }
   function renderCfg() {
     $("fpscustom-wrap").hidden = $("fpsmax").value !== "custom";
-    $("cfg-out").value = buildCfg();
+    fpsErrors();
+    var errs = configErrors();
+    $("cfg-err").textContent = errs.length ? "Copying and downloading are blocked. " + errs.join(" ") : "";
+    $("cfg-out").value = errs.length ? "" : buildCfg();
+    setBlocked("copy-cfg", errs.length > 0);
+    setBlocked("download-cfg", errs.length > 0);
+    setBlocked("copy-flags", errs.length > 0);
+    setBlocked("copy-launch", errs.length > 0);
+    if (!isFinite(num("newdpi")) || fieldError("newdpi")) mark("newdpi", "invalid", "conv-note");
+    else mark("newdpi", "", "conv-note");
+    mark("hz", fieldError("hz"), "hz-err");
   }
-  $("copy-cfg").addEventListener("click", function () { copyText($("cfg-out").value, $("cfg-status"), "autoexec.cfg copied."); });
+  function blockedConfig(statusId) {
+    updateAll();
+    if (!configErrors().length) return false;
+    $(statusId).textContent = "Fix the invalid values before copying or downloading.";
+    return true;
+  }
+  $("copy-cfg").addEventListener("click", function () {
+    if (blockedConfig("cfg-status")) return;
+    copyText($("cfg-out").value, $("cfg-status"), "autoexec.cfg copied.");
+  });
   $("download-cfg").addEventListener("click", function () {
+    if (blockedConfig("cfg-status")) return;
     var blob = new Blob([buildCfg()], { type: "text/plain;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -898,12 +973,32 @@ details p, details ul { max-width: 68ch; }
   }
   var ids = ["dpi", "sens", "zoom", "myaw", "newdpi", "native", "cs2res", "gpu", "hz",
     "lo-fullscreen", "lo-res", "lo-refresh", "lo-console", "lo-exec", "lo-noreflex", "lo-thirdparty",
-    "fpsmax", "fpscustom", "buffer", "radar", "vm", "b-jump", "b-nades", "b-clear"];
+    "fpsmax", "fpscustom", "buffer", "radar", "vm", "b-jump", "b-nades"];
   ids.forEach(function (id) {
     var el = $(id);
     el.addEventListener("input", updateAll);
     el.addEventListener("change", updateAll);
   });
+  function readHash() {
+    var hash = location.hash.slice(1);
+    if (!hash || (hash.indexOf("=") < 0 && hash.indexOf("&") < 0)) return false;
+    var params = new URLSearchParams(hash);
+    var allowed = ["dpi","sens","zoom","myaw","newdpi","hz","fpscustom"];
+    var changed = false;
+    allowed.forEach(function (id) {
+      if (!params.has(id)) return;
+      var e = $(id);
+      if (!e) return;
+      e.value = params.get(id);
+      if (id === "fpscustom") $("fpsmax").value = "custom";
+      
+      changed = true;
+    });
+    return changed;
+  }
+  readHash();
+  window.addEventListener("hashchange", function () { if (readHash()) updateAll(); });
+  window.addEventListener("pageshow", updateAll);
   updateAll();
 })();
 </script>

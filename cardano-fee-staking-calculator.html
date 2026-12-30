@@ -178,12 +178,12 @@
         <button type="button" class="btn secondary" data-fee="metadata">CIP-20 metadata ~650 B</button>
         <button type="button" class="btn secondary" data-fee="plutus">Plutus tx ~2,500 B</button>
       </div>
-      <div><label for="tx-size">Transaction size (bytes, max 16,384)</label><input type="number" id="tx-size" value="300" min="0" max="16384" step="1" inputmode="numeric"></div>
+      <div><label for="tx-size">Transaction size (bytes, max 16,384)</label><input type="text" id="tx-size" value="300" min="0" max="16384" step="1" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
       <div class="row">
-        <div><label for="ex-mem">Plutus memory units (optional)</label><input type="number" id="ex-mem" value="0" min="0" max="16500000" step="1" inputmode="numeric"></div>
-        <div><label for="ex-steps">Plutus CPU steps (optional)</label><input type="number" id="ex-steps" value="0" min="0" max="10000000000" step="1" inputmode="numeric"></div>
+        <div><label for="ex-mem">Plutus memory units (optional)</label><input type="text" id="ex-mem" value="0" min="0" max="16500000" step="1" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+        <div><label for="ex-steps">Plutus CPU steps (optional)</label><input type="text" id="ex-steps" value="0" min="0" max="10000000000" step="1" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
       </div>
-      <div><label for="ada-usd">Your ADA price in USD (optional, not fetched)</label><input type="number" id="ada-usd" value="" min="0" step="any" inputmode="decimal"></div>
+      <div><label for="ada-usd">Your ADA price in USD (optional, not fetched)</label><input type="text" id="ada-usd" value="" min="0" step="any" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
     </form>
     <p id="fee-error" class="result error" role="alert" hidden></p>
     <div id="fee-result" class="result" aria-live="polite">
@@ -211,13 +211,13 @@
       </div>
       <div class="row">
         <div><label for="address">Address type</label><select id="address"><option value="base">Base (57 bytes)</option><option value="enterprise">Enterprise (29 bytes)</option></select></div>
-        <div><label for="policies">Distinct policy IDs</label><input type="number" id="policies" value="0" min="0" max="100" step="1" inputmode="numeric"></div>
-        <div><label for="assets">Distinct native tokens</label><input type="number" id="assets" value="0" min="0" max="500" step="1" inputmode="numeric"></div>
-        <div><label for="name-len">Average asset name (0–32 bytes)</label><input type="number" id="name-len" value="0" min="0" max="32" step="1" inputmode="numeric"></div>
+        <div><label for="policies">Distinct policy IDs</label><input type="text" id="policies" value="0" min="0" max="100" step="1" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+        <div><label for="assets">Distinct native tokens</label><input type="text" id="assets" value="0" min="0" max="500" step="1" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+        <div><label for="name-len">Average asset name (0–32 bytes)</label><input type="text" id="name-len" value="0" min="0" max="32" step="1" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
         <div><label for="qty">Quantity per token</label><select id="qty"><option value="1">1–23 (NFT)</option><option value="2">24–255</option><option value="3">256–65,535</option><option value="5">65,536 to 4.29 billion</option><option value="9">Above 4.29 billion</option></select></div>
         <div><label for="datum">Datum</label><select id="datum"><option value="none">None</option><option value="hash">Datum hash (32 bytes)</option><option value="inline">Inline datum</option></select></div>
       </div>
-      <div><label for="datum-len">Inline datum length (CBOR bytes)</label><input type="number" id="datum-len" value="64" min="1" max="16000" step="1" inputmode="numeric"></div>
+      <div><label for="datum-len">Inline datum length (CBOR bytes)</label><input type="text" id="datum-len" value="64" min="1" max="16000" step="1" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
     </form>
     <p id="utxo-error" class="result error" role="alert" hidden></p>
     <div id="utxo-result" class="result" aria-live="polite">
@@ -237,9 +237,9 @@
     <p>Estimate rewards per epoch (5 days, 73 epochs per year). The yield is your assumption, not a quoted or guaranteed rate.</p>
     <form id="stake-form" novalidate>
       <div class="row">
-        <div><label for="stake">Staked ADA</label><input type="number" id="stake" value="10000" min="0" step="any" inputmode="decimal"></div>
-        <div><label for="yield">Estimated gross annual yield (%)</label><input type="number" id="yield" value="2.1" min="0" max="20" step="0.1" inputmode="decimal"></div>
-        <div><label for="margin">Stake pool margin (%)</label><input type="number" id="margin" value="1.0" min="0" max="100" step="0.1" inputmode="decimal"></div>
+        <div><label for="stake">Staked ADA</label><input type="text" id="stake" value="10000" min="0" step="any" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+        <div><label for="yield">Estimated gross annual yield (%)</label><input type="text" id="yield" value="2.1" min="0" max="20" step="0.1" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+        <div><label for="margin">Stake pool margin (%)</label><input type="text" id="margin" value="1.0" min="0" max="100" step="0.1" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
         <div><label for="compound">Compounding</label><select id="compound"><option value="yes">Yes</option><option value="no">No</option></select></div>
       </div>
     </form>
@@ -377,7 +377,12 @@ var Calc = (function () {
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var n = function (id) { var v = $(id).value.trim(); return v === "" ? NaN : Number(v); };
+  var n = function (id) {
+    var v = $(id).value.trim();
+    if (!/^[+-]?(?:(?:\d+(?:[.,]\d*)?)|(?:[.,]\d+))(?:e[+-]?\d+)?$/i.test(v)) return NaN;
+    var value = Number(v.replace(",", "."));
+    return Number.isFinite(value) ? value : NaN;
+  };
   var int = function (v) { return v.toLocaleString("en-US"); };
   var ada = function (lovelace) { return (lovelace / 1e6).toLocaleString("en-US", { minimumFractionDigits: 6, maximumFractionDigits: 6 }) + " ADA"; };
   var amt = function (v) { return v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + " ADA"; };
@@ -392,7 +397,9 @@ var Calc = (function () {
 
   function fee() {
     run("fee", function () {
-      var size = n("tx-size"), mem = n("ex-mem"), steps = n("ex-steps");
+      var size = n("tx-size");
+      var mem = $("ex-mem").value.trim() === "" ? 0 : n("ex-mem");
+      var steps = $("ex-steps").value.trim() === "" ? 0 : n("ex-steps");
       var r = Calc.fee(size, mem, steps);
       set("fee-lovelace", int(r.total) + " lovelace");
       set("fee-ada", ada(r.total));
@@ -401,6 +408,18 @@ var Calc = (function () {
       set("fee-step-script", "⌈" + int(mem) + " × 0.0577 + " + int(steps) + " × 0.0000721⌉ = " + int(r.scriptFee));
       set("fee-step-total", int(r.sizeFee) + " + " + int(r.constant) + " + " + int(r.scriptFee) + " = " + int(r.total));
       var price = n("ada-usd");
+      var hasPrice = $("ada-usd").value.trim() !== "";
+      if (hasPrice && (!Number.isFinite(price) || price < 0)) {
+        $("ada-usd").setAttribute("aria-invalid", "true");
+        $("ada-usd").setAttribute("aria-describedby", "fee-error");
+        throw new Error("ADA price in USD must be a number of at least 0.");
+      }
+      if (hasPrice && !Number.isFinite(r.total / 1e6 * price)) {
+        $("ada-usd").setAttribute("aria-invalid", "true");
+        $("ada-usd").setAttribute("aria-describedby", "fee-error");
+        throw new Error("ADA price in USD is too large.");
+      }
+      $("ada-usd").setAttribute("aria-invalid", "false");
       set("fee-usd", price > 0 && Number.isFinite(price) ? "$" + (r.total / 1e6 * price).toFixed(6) + " at your price of $" + price + " per ADA" : "Enter an ADA price to convert");
     });
   }

@@ -118,8 +118,10 @@
 
   <section id="cookies" aria-labelledby="h-cookies">
     <h2 id="h-cookies">3. Cookies and tracking</h2>
-    <p>rosaasen.github.io does not set its own cookies. We do not use analytics tools or advertising tracking, including Google Analytics or Meta Pixel. The pages make no external calls in order to calculate anything. The calculations take place locally in the browser.</p>
-    <p>Under section 3-15 of the Norwegian Electronic Communications Act, information may not be stored in or retrieved from the user’s equipment without information and consent, unless the storage is only needed to transmit a communication or is strictly necessary for a service the user has requested. Because we do not set our own cookies, we do not ask for such consent on the website.</p>
+    <p>The pages that measure ads use Google Ads measurement (AW-18631159804) to measure whether our ads lead to sales. The measurement uses Google Consent Mode v2. It is disabled by default: no advertising cookies are set before you press “Accept”. We do not use Google Analytics or Meta Pixel. The pages make no external calls in order to calculate anything. The calculations take place locally in the browser.</p>
+    <p>Under section 3-15 of the Norwegian Electronic Communications Act, information may not be stored in or retrieved from the user’s equipment without information and consent, unless the storage is only needed to transmit a communication or is strictly necessary for a service the user has requested. Therefore, the consent box at the bottom of the page asks whether you accept advertising cookies from Google Ads.</p>
+    <p>Your choice is stored locally in the browser under the key <code>rosaasen_ads_consent</code>, as “granted” or “denied”. The storage is needed to remember your choice. You can change your choice at any time.</p>
+    <p><button type="button" class="rs-endre-samtykke" data-endre-samtykke>Change consent choices</button></p>
     <p>Payment takes place on Stripe’s own page, buy.stripe.com. Stripe may use cookies there under its own terms. This does not happen on the pages of rosaasen.github.io.</p>
   </section>
 
@@ -175,5 +177,6 @@
   <div class="wrap">ROSÅSEN AS · Org. no. 938 915 741 · Vennesla · <a href="personvern-en.html" aria-current="page">Privacy Policy</a> · <a href="personvern.html" lang="nb" hreflang="nb">Norsk versjon</a> · <a href="kjopsvilkar-en.html">Terms of Purchase</a></div>
 </footer>
 <script src="hjelpebot.js" defer></script>
+<script src="samtykke.js?v=20261230" defer></script>
 </body>
 </html>

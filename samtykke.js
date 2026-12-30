@@ -3,6 +3,8 @@
   "use strict";
   var KEY = "rosaasen_ads_consent";
   var ID = "rosaasen-samtykke";
+  var EN = /^en/i.test(document.documentElement.lang || "");
+  var T = function (no, en) { return EN ? en : no; };
 
   function read() { try { return window.localStorage.getItem(KEY); } catch (e) { return null; } }
   function save(v) { try { window.localStorage.setItem(KEY, v); } catch (e) {} }
@@ -55,14 +57,14 @@
     b.hidden = true;
     var p = document.createElement("p");
     p.id = ID + "-tekst";
-    p.appendChild(document.createTextNode("Vi bruker Google Ads for å måle om annonser gir salg. Ingen annonse-cookies settes før du godtar. "));
+    p.appendChild(document.createTextNode(T("Vi bruker Google Ads for å måle om annonser gir salg. Ingen annonse-cookies settes før du godtar. ", "We use Google Ads to measure whether ads lead to sales. No advertising cookies are set before you accept. ")));
     var a = document.createElement("a");
-    a.href = "personvern.html";
-    a.textContent = "Personvern";
+    a.href = T("personvern.html", "personvern-en.html");
+    a.textContent = T("Personvern", "Privacy Policy");
     p.appendChild(a);
     var rad = document.createElement("div");
     rad.className = "rs-rad";
-    [["denied", "Avslå", "rs-avsla"], ["granted", "Godta", "rs-godta"]].forEach(function (d) {
+    [["denied", T("Avslå", "Decline"), "rs-avsla"], ["granted", T("Godta", "Accept"), "rs-godta"]].forEach(function (d) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = d[2];
