@@ -463,6 +463,7 @@
     ".rb-hb-root button{font:inherit;margin:0;width:auto;min-height:0;min-width:0;box-shadow:none;filter:none;text-transform:none;letter-spacing:normal;cursor:pointer}",
     ".rb-hb-root .rb-hb-open{background:#2f4a3a;color:#fff;border:1px solid #fff;border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px;min-height:40px;box-shadow:0 4px 14px rgba(0,0,0,.25)}",
     ".rb-hb-root .rb-hb-open{white-space:nowrap}",
+    ".rb-hb-root.rb-hb-away{pointer-events:none}",
     ".rb-hb-root.rb-hb-away .rb-hb-open{visibility:hidden}",
     ".rb-hb-root.rb-hb-mini .rb-hb-open{display:block;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;max-height:44px;padding:0;border-radius:50%;font-size:20px;line-height:1;text-align:center}",
     ".rb-hb-root.rb-hb-mini .rb-hb-full{display:none}",
