@@ -91,6 +91,14 @@
   function privacyLink() { return link(T("Personvern", "Privacy Policy"), T("/personvern.html", "/personvern-en.html")); }
   function product(k, withText) {
     var x = P[k], pr = EN ? x.p[1] : x.p[0], out = [x.n + " – " + pr + (withText === false ? "" : ": " + (EN ? x.en : x.no))];
+    if (k === "cs2" || k === "ada") {
+      pr = k === "cs2" ? "9 USD" : "19 USD";
+      out[0] = x.n + " – " + pr + (withText === false ? "" : ": " + (EN ? x.en : x.no));
+      out.push(T("Engangsbetaling i USD. Stripe-kassen kan vise prisen i USD eller norske kroner (NOK). Omregning til NOK kan inkludere et vekslingsgebyr som vises i kassen. Forbrukere har normalt 14 dagers angrerett. Den faller bort for digitalt innhold bare når leveringen starter etter ditt uttrykkelige samtykke og din erkjennelse av at angreretten faller bort, og du har fått bekreftelse.",
+        "One-time payment in USD. Stripe checkout may show the price in USD or Norwegian kroner (NOK). Conversion to NOK may include a currency conversion fee shown at checkout. Consumers normally have a 14-day right of withdrawal. For digital content, this right is lost only if delivery starts after your express consent and acknowledgment that the right is lost, and you receive confirmation."));
+      if (k === "ada") out.push(T("Bare for Cardano Preprod-testnettet; mainnet er blokkert. Widget og servermeldinger er på norsk. Ingen ekte lommebok er testet.", "Cardano Preprod testnet only; mainnet is blocked. Widget and server messages are in Norwegian. No real wallet has been tested."));
+      out.push(termsLink());
+    }
     out.push(link(T("Kjøp ", "Buy ") + "(" + pr + ")", x.u, true));
     return out;
   }
@@ -107,8 +115,8 @@
     return out;
   }
   function payment() {
-    return [T("Du betaler i Stripe Checkout med kort, eller Apple Pay / Google Pay når kassen viser det på enheten din. Kassen viser hvilke betalingsmåter som gjelder for deg, også om Vipps eller PayPal tilbys. Etter betaling viser Stripe en bekreftelsesside med lenke til umiddelbar digital nedlasting. Ingenting sendes i posten.",
-      "You pay in Stripe Checkout by card, or Apple Pay / Google Pay when the checkout offers it on your device. The checkout shows which payment methods apply to you, including whether Vipps or PayPal is offered. After payment, Stripe's confirmation page shows the link for instant digital download. Nothing is shipped."),
+    return [T("Du betaler i Stripe Checkout med kort, eller Apple Pay / Google Pay når kassen viser det på enheten din. Kassen viser hvilke betalingsmåter som gjelder for deg, også om Vipps eller PayPal tilbys. Etter betaling sender Stripe deg videre til nedlastingssiden vår for umiddelbar digital nedlasting. Ingenting sendes i posten.",
+      "You pay in Stripe Checkout by card, or Apple Pay / Google Pay when the checkout offers it on your device. The checkout shows which payment methods apply to you, including whether Vipps or PayPal is offered. After payment, Stripe redirects you to our download page for instant digital download. Nothing is shipped."),
       T("Får du ikke lastet ned? Skriv til oss med e-posten du brukte i kassen:", "Download not working? Email us from the address you used at checkout:"), link(MAIL, "mailto:" + MAIL)];
   }
   function refund() {
@@ -168,8 +176,8 @@
   }
   // HB-15: gateadressen skal bare stå i kjopsvilkar.html og personvern.html, så svaret lenker dit.
   function currency() {
-    return [T("Fem pakker er priset i norske kroner og fem i amerikanske dollar. Pris og valuta står ved hver pakke og i Stripe-kassen.",
-      "Prices are shown in US dollars on the English pages: CS2 Frametime Guide $9, EV Charger Holders $9, 3D Desk Pack $14, Finance & Habit System $14, ADA Pay Merchant Kit v1 $19. The Norwegian packs are priced in NOK. The price and currency are shown at checkout.")];
+    return [T("Fem pakker er priset i norske kroner og fem i amerikanske dollar. Pris og valuta står ved hver pakke og i Stripe-kassen. For pakker i USD kan kassen vise prisen i USD eller NOK; omregning til NOK kan inkludere et vekslingsgebyr som vises i kassen.",
+      "Prices are shown in US dollars on the English pages: CS2 Frametime Guide $9, EV Charger Holders $9, 3D Desk Pack $14, Finance & Habit System $14, ADA Pay Merchant Kit v1 $19. The Norwegian packs are priced in NOK. For packs priced in USD, Stripe checkout may show the price in USD or Norwegian kroner (NOK); conversion to NOK may include a currency conversion fee shown at checkout.")];
   }
   function terms() {
     return [T("Kjøpsvilkårene for ROSÅSEN AS:", "The Terms of Purchase:"), termsLink(),
