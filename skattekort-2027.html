@@ -113,6 +113,32 @@
 .angre-label input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; margin: .12rem 0 0; accent-color: #2f4a3a; }
 .angre-feil { color: #8a1c1c; font-weight: 700; font-size: .82rem; margin: .2rem 0 0 !important; }
 .angre-feil[hidden] { display: none; }
+
+/* FM-272: på 375×667 dekket Google Ads-samtykkeboksen kjøpsknappen. Kompakt topp, samtykkeboksen helt nederst, og pris, innhold og levering over bretten. */
+/* FM-272: kjøpsknappen vises i full farge før avkryssing (var 50 % gjennomsiktig og så utilgjengelig ut). Klikk uten avkryssing stoppes fortsatt, med feilmelding. */
+a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor: pointer; }
+.fm272-info { font-size: .88rem; line-height: 1.35; margin: .2rem 0 .1rem !important; }
+@media (max-width: 40rem) {
+  .top .bar { padding: .35rem 0 .3rem; gap: .2rem; }
+  .hero { padding-top: .3rem; padding-bottom: .25rem; }
+  .hero h1 { font-size: 1.5rem; margin-bottom: .15rem; }
+  .hero .lead { font-size: .9rem; line-height: 1.35; }
+  .fm210-topp { padding-top: .3rem; }
+  .fm210-boks { padding: .45rem .7rem .45rem; }
+  .fm210-gratis { font-size: .92rem; }
+  #rosaasen-samtykke { bottom: 6px !important; padding: 6px 10px !important; }
+  #rosaasen-samtykke p { margin: 0 0 5px !important; font-size: 13px !important; line-height: 1.3 !important; }
+  #rosaasen-samtykke button { min-height: 36px !important; }
+}
+/* FM-272: på bred skjerm lå angrerett-boksen (flex-basis 100 %) på samme linje som navn og knapp, så knappen havnet utenfor boksen. */
+@media (min-width: 40.01rem) {
+  .fm222-kjoprad { flex-wrap: wrap; }
+  .fm222-kjoprad .fm210-navn { flex: 1 1 100%; }
+}
+/* Lave skjermer (f.eks. 360×640): samtykkeboksen legges øverst, så den ikke dekker kjøpsknappen. */
+@media (max-width: 40rem) and (max-height: 41.5rem) {
+  #rosaasen-samtykke { top: 6px !important; bottom: auto !important; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -226,6 +252,7 @@
   <section class="fm210-topp" aria-label="Gratis kalkulator og Excel-pakken">
     <div class="fm210-boks">
       <p class="fm210-gratis"><a href="#form-skatt">Gratis kalkulator: regn ut skatt og trekk for 2027 ↓</a></p>
+        <p class="fm272-info">Du får en Excel-arbeidsbok med skattekort-sjekk og lønn måned for måned, og en bruksanvisning. Levering straks etter betaling.</p>
       <div class="fm222-kjoprad fm243-kjop">
         <p class="fm210-navn">Excel-pakken: skattekort-sjekk og måned for måned · <span class="fm210-pris" id="fm243-pris">199 kr</span></p>
         <div class="angre-boks"><label class="angre-label" for="angre-lonn-topp"><input type="checkbox" class="angre-samtykke" id="angre-lonn-topp" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
