@@ -152,7 +152,7 @@ window.ROSAASEN_TAKK = {
   <section class="hero">
     <p class="kicker" id="takk-kicker">Ordrebekreftelse</p>
     <h1 id="takk-h1">Nedlasting etter kjøp</h1>
-    <p class="lead" id="takk-lead">Har du nettopp betalt hos Stripe, sendes du hit automatisk med gyldig kvitteringslenke. Mangler du filen, bruk lenken i kvitteringen fra Stripe på e-post.</p>
+    <p class="lead" id="takk-lead">Etter betaling sender Stripe deg til denne siden, der du laster ned filen.</p>
   </section>
 
   <section id="levering" aria-labelledby="h-levering">
@@ -162,13 +162,14 @@ window.ROSAASEN_TAKK = {
       <p id="produkt-pris"></p>
       <p class="cta-row"><a class="btn" id="nedlasting" href="#" rel="noopener noreferrer" referrerpolicy="no-referrer">Last ned filen</a></p>
     </div>
-    <p id="levering-fallback">Finner du ikke filen på denne siden, bruk nedlastingslenken i kvitteringen fra Stripe på e-post, eller skriv til <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a> og oppgi e-postadressen du brukte ved kjøpet.</p>
-    <p id="kvittering-epost">Kvitteringen kommer fra Stripe på e-post etter fullført betaling.</p>
+    <p id="levering-mangler">Vi fant ingen gyldig nedlastingslenke på denne siden.</p>
+    <p id="levering-fallback">Har du betalt, men ser ikke filen eller får den ikke lastet ned? Betal ikke på nytt. Skriv til <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a> og oppgi produktnavnet, datoen for kjøpet og e-postadressen du brukte ved kjøpet, så sender vi deg nedlastingslenken.</p>
+    <p id="kvittering-epost">Stripe sender deg kvittering på e-post etter fullført betaling. Kvitteringen inneholder ikke filen eller nedlastingslenken, så last ned og lagre filen før du lukker denne siden.</p>
   </section>
 
   <section aria-labelledby="h-hjelp">
     <h2 id="h-hjelp">Trenger du hjelp?</h2>
-    <p>Finner du ikke kvitteringen eller filen, skriv til <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a> og oppgi e-postadressen du brukte ved kjøpet.</p>
+    <p>Finner du ikke kvitteringen? Sjekk søppelpostmappen, eller skriv til <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a> og oppgi e-postadressen du brukte ved kjøpet.</p>
     <p><a href="/">Tilbake til alle verktøy</a> · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></p>
   </section>
 </main>
@@ -204,10 +205,12 @@ window.ROSAASEN_TAKK = {
     link.setAttribute("rel", "noopener noreferrer");
     link.setAttribute("referrerpolicy", "no-referrer");
     box.hidden = false;
+    var missing = document.getElementById("levering-mangler");
+    if (missing) missing.hidden = true;
     if (kicker) kicker.textContent = "Kjøp fullført";
     if (h1) h1.textContent = "Takk for kjøpet";
     if (lead) {
-      lead.textContent = "Betalingen er registrert hos Stripe. Last ned filen under. Kvitteringen kommer også fra Stripe på e-post.";
+      lead.textContent = "Last ned filen med knappen under.";
     }
   }
 
@@ -250,7 +253,30 @@ window.ROSAASEN_TAKK = {
     var sid = (q.get("session_id") || "").trim();
     var hasValidSid = LIVE_SID_RE.test(sid);
 
-    if (!product || !hasValidSid) return;
+    if (sid.indexOf("cs_test_") === 0) {
+      document.getElementById("takk-kicker").textContent = "Testmodus";
+      document.getElementById("takk-h1").textContent = "Testbetaling";
+      document.getElementById("takk-lead").textContent = "Dette er en testbetaling – ingen fil leveres. Ekte kjøp viser nedlastingen her.";
+      document.getElementById("levering-mangler").hidden = true;
+      document.getElementById("kvittering-epost").hidden = true;
+      document.querySelector("title").textContent = "Testbetaling | ROSÅSEN AS";
+      return;
+    }
+
+    if (!product || !hasValidSid) {
+      var heading = document.getElementById("takk-h1");
+      var missingText = document.getElementById("levering-mangler");
+      heading.textContent = "Nedlastingen ble ikke funnet";
+      if (!sid) {
+        missingText.textContent = "Nedlastingslenken mangler kjøpsinformasjon, så denne siden kan ikke vise noen fil.";
+      } else if (!hasValidSid) {
+        missingText.textContent = "Nedlastingslenken er ugyldig eller ufullstendig, så denne siden kan ikke vise noen fil.";
+      } else {
+        missingText.textContent = "Vi fant ikke produktet som denne nedlastingslenken viser til, så denne siden kan ikke vise noen fil.";
+      }
+      document.getElementById("takk-lead").textContent = "Etter betaling sender Stripe deg til denne siden, der du laster ned filen. Hvis du har betalt, kan du kontakte oss under.";
+      return;
+    }
 
     showProduct(product);
 
