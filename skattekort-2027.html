@@ -117,6 +117,7 @@
 /* FM-272: på 375×667 dekket Google Ads-samtykkeboksen kjøpsknappen. Kompakt topp, samtykkeboksen helt nederst, og pris, innhold og levering over bretten. */
 /* FM-272: kjøpsknappen vises i full farge før avkryssing (var 50 % gjennomsiktig og så utilgjengelig ut). Klikk uten avkryssing stoppes fortsatt, med feilmelding. */
 a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor: pointer; }
+.fm272-kort { display: none; }
 .fm272-info { font-size: .88rem; line-height: 1.35; margin: .2rem 0 .1rem !important; }
 @media (max-width: 40rem) {
   .top .bar { padding: .35rem 0 .3rem; gap: .2rem; }
@@ -126,7 +127,6 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   .fm210-topp { padding-top: .3rem; }
   .fm210-boks { padding: .45rem .7rem .45rem; }
   .fm210-gratis { font-size: .92rem; }
-  #rosaasen-samtykke { bottom: 6px !important; padding: 6px 10px !important; }
   #rosaasen-samtykke p { margin: 0 0 5px !important; font-size: 13px !important; line-height: 1.3 !important; }
   #rosaasen-samtykke button { min-height: 36px !important; }
 }
@@ -135,9 +135,18 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   .fm222-kjoprad { flex-wrap: wrap; }
   .fm222-kjoprad .fm210-navn { flex: 1 1 100%; }
 }
-/* Lave skjermer (f.eks. 360×640): samtykkeboksen legges øverst, så den ikke dekker kjøpsknappen. */
-@media (max-width: 40rem) and (max-height: 41.5rem) {
-  #rosaasen-samtykke { top: 6px !important; bottom: auto !important; }
+/* FM-272 P2-3: smale skjermer under 340 px. Kortere ingress og infolinje, så kjøpsknappen kommer over bretten. */
+@media (max-width: 21.24rem) {
+  .hero .lead { font-size: .84rem; line-height: 1.3; }
+  .fm272-info { font-size: .82rem; line-height: 1.3; }
+  .fm272-lang { display: none; }
+  .fm272-kort { display: inline; }
+  .fm210-gratis { font-size: .86rem; }
+  .fm210-navn { font-size: .98rem; }
+  .top .bar { padding: .25rem 0 .2rem; }
+  .hero h1 { font-size: 1.35rem; }
+  .fm210-boks .angre-label { font-size: .76rem; }
+  .fm210-boks a.btn[href*="buy.stripe.com"] { min-height: 2.75rem; padding-top: .55rem; padding-bottom: .55rem; }
 }
 </style>
 <script type="application/ld+json">
@@ -189,7 +198,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       "name": "Hva koster Excel-pakken?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "199 kr, engangsbetaling. Du får en arbeidsbok med fem faner, bruksanvisning (PDF) og LES_MEG.txt. Du betaler i Stripe Checkout. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen."
+        "text": "199 kr, engangsbetaling. Du får en arbeidsbok med fem faner, bruksanvisning (PDF) og LES_MEG.txt. Du betaler i Stripe Checkout. Rett etter betaling sendes du til en nedlastingsside."
       }
     }
   ]
@@ -214,8 +223,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
     gtag('set', 'url_passthrough', false);
   })();
 </script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18631159804"></script>
+<!-- Google tag (gtag.js) lastes av samtykke.js bare etter samtykke (FM-272 P1-2) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -246,13 +254,13 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   <section class="hero">
     <p class="kicker">Skatt 2027</p>
     <h1>Skattekort 2027 og 6G</h1>
-    <p class="lead">Sjekk skattekortet ditt for 2027 gratis: regn ut skatt og skattetrekk her, uten innlogging. Vil du se om skattekortet trekker riktig gjennom året, går Excel-pakken dypere.</p>
+    <p class="lead"><span class="fm272-lang">Sjekk skattekortet ditt for 2027 gratis: regn ut skatt og skattetrekk her, uten innlogging. Vil du se om skattekortet trekker riktig gjennom året, går Excel-pakken dypere.</span><span class="fm272-kort">Gratis: regn ut skatt og skattetrekk for 2027, uten innlogging.</span></p>
   </section>
 
   <section class="fm210-topp" aria-label="Gratis kalkulator og Excel-pakken">
     <div class="fm210-boks">
       <p class="fm210-gratis"><a href="#form-skatt">Gratis kalkulator: regn ut skatt og trekk for 2027 ↓</a></p>
-        <p class="fm272-info">Du får en Excel-arbeidsbok med skattekort-sjekk og lønn måned for måned, og en bruksanvisning. Levering straks etter betaling.</p>
+        <p class="fm272-info"><span class="fm272-lang">Du får en Excel-arbeidsbok med skattekort-sjekk og lønn måned for måned, og en bruksanvisning. Rett etter betaling sendes du til en nedlastingsside.</span><span class="fm272-kort">Excel-arbeidsbok med skattekort-sjekk og bruksanvisning. Rett etter betaling sendes du til en nedlastingsside.</span></p>
       <div class="fm222-kjoprad fm243-kjop">
         <p class="fm210-navn">Excel-pakken: skattekort-sjekk og måned for måned · <span class="fm210-pris" id="fm243-pris">199 kr</span></p>
         <div class="angre-boks"><label class="angre-label" for="angre-lonn-topp"><input type="checkbox" class="angre-samtykke" id="angre-lonn-topp" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
@@ -329,7 +337,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       <p class="note">Pakken viser alle tolv månedene, med bonus, ferietrekk, feriepenger og halv skatt i november eller desember. Endring av skattekort gjør du selv på skatteetaten.no.</p>
       <div class="angre-boks"><label class="angre-label" for="angre-lonn-eks"><input type="checkbox" class="angre-samtykke" id="angre-lonn-eks" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
             <a class="btn" id="cta-lonn-eks" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
-      <p class="fm228-trygg">Engangskjøp, ikke abonnement · Vipps, kort eller Klarna hos Stripe · Nedlastingslenke på Stripes bekreftelsesside etter betaling · <a href="#kjop-lonn">Se hele innholdet</a></p>
+      <p class="fm228-trygg">Engangskjøp, ikke abonnement · Vipps, kort eller Klarna hos Stripe · Rett etter betaling sendes du til en nedlastingsside · <a href="#kjop-lonn">Se hele innholdet</a></p>
     </section>
 
     <section class="cta-blokk result kjop-pakke" id="kjop-lonn" aria-labelledby="h-kjop-lonn">
@@ -368,7 +376,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       <ul class="kjop-trygg">
         <li>Engangskjøp, ingen abonnement</li>
         <li>Betaling hos Stripe med Vipps, kort eller Klarna</li>
-        <li>Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen</li>
+        <li>Rett etter betaling sendes du til en nedlastingsside.</li>
         <li>Selger: ROSÅSEN AS, org.nr. 938 915 741, Vennesla</li>
         <li>Norsk support på e-post: <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a></li>
         <li><a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></li>
@@ -420,7 +428,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
     <details><summary>Er kalkulatoren gratis?</summary><p>Ja. Kalkulatoren er gratis og regner i nettleseren din, uten innlogging.</p></details>
     <details><summary>Hva regner kalkulatoren ut?</summary><p>Årsoverslag for skatt med trinnskatt og trygdeavgift, skattetrekk fordelt på 10,5 trekkmåneder og 6G-grensen, for 2027 og 2026. Tallene er veiledende.</p></details>
     <details><summary>Kan jeg endre skattekortet her?</summary><p>Nei. Skattekortet endrer du selv på skatteetaten.no.</p></details>
-    <details><summary>Hva koster Excel-pakken?</summary><p>199 kr, engangsbetaling. Du får en arbeidsbok med fem faner, bruksanvisning (PDF) og LES_MEG.txt. Du betaler i Stripe Checkout. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen.</p></details>
+    <details><summary>Hva koster Excel-pakken?</summary><p>199 kr, engangsbetaling. Du får en arbeidsbok med fem faner, bruksanvisning (PDF) og LES_MEG.txt. Du betaler i Stripe Checkout. Rett etter betaling sendes du til en nedlastingsside.</p></details>
   </section>
   <section class="relatert" aria-labelledby="h-rel">
     <h2 id="h-rel">Relaterte verktøy og apper</h2>
@@ -492,7 +500,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       a.textContent = "Kjøp Excel-pakken (199 kr)";
       var p3 = document.createElement("p");
       p3.className = "fm228-trygg";
-      p3.textContent = "Engangskjøp, ikke abonnement · Vipps, kort eller Klarna hos Stripe · Nedlastingslenke på Stripes bekreftelsesside";
+      p3.textContent = "Engangskjøp, ikke abonnement · Vipps, kort eller Klarna hos Stripe · Rett etter betaling sendes du til en nedlastingsside.";
       var mer = document.createElement("a");
       mer.className = "fm228-mer";
       mer.href = "#fm228-eksempel";

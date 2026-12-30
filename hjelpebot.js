@@ -619,6 +619,9 @@
       for (var j = 0; j < consents.length; j++) {
         if (shown(consents[j])) list.push(consents[j].getBoundingClientRect());
       }
+      // FM-272 P2-2: hjelpeknappen skal ikke dekke Google Ads-samtykkeboksen.
+      var ads = document.getElementById("rosaasen-samtykke");
+      if (ads && shown(ads)) list.push(ads.getBoundingClientRect());
       return list;
     }
 
