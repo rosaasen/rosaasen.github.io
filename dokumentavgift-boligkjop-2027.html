@@ -27,6 +27,9 @@
   .faq details { border-bottom: 1px solid var(--line); padding: .6rem 0; }
   .faq details p { margin: .5rem 0 0; max-width: 68ch; }
   #sammenligning td, #sammenligning th { white-space: normal; }
+  #form-dok fieldset, #form-dok legend, #form-dok .row > *, #form-dok input:not([type="radio"]):not([type="checkbox"]), #form-dok select { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  #form-dok .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  @media (max-width: 359.98px) { #form-dok .row { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <script type="application/ld+json">
 {

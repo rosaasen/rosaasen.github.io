@@ -211,6 +211,24 @@ window.ROSAASEN_TAKK = {
     }
   }
 
+  // Duplikatnøkkel og konvertering lagres/sendes bare etter samtykke.
+  function adsConsentGranted() {
+    try { return window.localStorage.getItem("rosaasen_ads_consent") === "granted"; } catch (e) { return false; }
+  }
+  function whenAdsConsent(fn) {
+    var done = false;
+    function run() {
+      if (done || !adsConsentGranted()) return;
+      done = true;
+      document.removeEventListener("rosaasen-ads-consent", run);
+      window.removeEventListener("storage", run);
+      fn();
+    }
+    if (adsConsentGranted()) { run(); return; }
+    document.addEventListener("rosaasen-ads-consent", run);
+    window.addEventListener("storage", run);
+  }
+
   function conversionAlreadySent(key) {
     try { if (window.localStorage.getItem(key) === "1") return true; } catch (e) {}
     try { if (window.sessionStorage.getItem(key) === "1") return true; } catch (e) {}
@@ -237,6 +255,7 @@ window.ROSAASEN_TAKK = {
     showProduct(product);
 
     var key = "rosaasen_ads_kjop_" + slug + ":" + sid;
+    whenAdsConsent(function () {
     if (conversionAlreadySent(key)) return;
     markConversionSent(key);
     gtag("event", "conversion", {
@@ -244,6 +263,7 @@ window.ROSAASEN_TAKK = {
       value: product.price,
       currency: product.currency,
       transaction_id: sid
+    });
     });
   } catch (e) {}
 })();

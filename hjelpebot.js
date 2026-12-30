@@ -462,7 +462,14 @@
     ".rb-hb-root [hidden]{display:none!important}",
     ".rb-hb-root button{font:inherit;margin:0;width:auto;min-height:0;min-width:0;box-shadow:none;filter:none;text-transform:none;letter-spacing:normal;cursor:pointer}",
     ".rb-hb-root .rb-hb-open{background:#2f4a3a;color:#fff;border:1px solid #fff;border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px;min-height:40px;box-shadow:0 4px 14px rgba(0,0,0,.25)}",
+    ".rb-hb-root .rb-hb-open{white-space:nowrap}",
     ".rb-hb-root.rb-hb-away .rb-hb-open{visibility:hidden}",
+    ".rb-hb-root.rb-hb-mini .rb-hb-open{display:block;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;max-height:44px;padding:0;border-radius:50%;font-size:20px;line-height:1;text-align:center}",
+    ".rb-hb-root.rb-hb-mini .rb-hb-full{display:none}",
+    ".rb-hb-root .rb-hb-icon{display:none}",
+    ".rb-hb-root.rb-hb-mini .rb-hb-icon{display:inline}",
+    ".rb-hb-end{display:block;margin:1.25rem 0 0;}",
+    ".rb-hb-end button{background:#2f4a3a;color:#fff;border:1px solid #2f4a3a;border-radius:999px;padding:9px 16px;font:600 14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;min-height:44px;width:auto;cursor:pointer}",
     ".rb-hb-root .rb-hb-panel{display:flex;flex-direction:column;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100vh - 24px));background:#fffdf9;border:1px solid #cfc6b6;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.28);overflow:hidden}",
     ".rb-hb-root .rb-hb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 14px;background:#2f4a3a;color:#fff;font-weight:700}",
     ".rb-hb-root .rb-hb-x{background:transparent;color:#fff;border:0;font-size:24px;line-height:1;width:40px;height:40px;padding:0;border-radius:8px}",
@@ -490,6 +497,14 @@
     var root = el("div", "rb-hb-root");
     var open = el("button", "rb-hb-open", T("Lurer du på noe?", "Need help?"));
     open.id = "rb-hb-open";
+    var helpLabel = open.textContent;
+    open.textContent = "";
+    var fullLabel = el("span", "rb-hb-full", helpLabel);
+    var iconLabel = el("span", "rb-hb-icon", "?");
+    iconLabel.setAttribute("aria-hidden", "true");
+    open.appendChild(fullLabel); open.appendChild(iconLabel);
+    open.setAttribute("aria-label", helpLabel);
+    open.setAttribute("title", helpLabel);
     open.setAttribute("aria-controls", "rb-hb-panel");
     open.type = "button"; open.setAttribute("aria-expanded", "false"); open.setAttribute("aria-haspopup", "dialog");
     var panel = el("div", "rb-hb-panel"); panel.hidden = true;
@@ -507,6 +522,20 @@
     form.appendChild(input); form.appendChild(send);
     [head, log, quick, form].forEach(function (n) { panel.appendChild(n); });
     root.appendChild(open); root.appendChild(panel); document.body.appendChild(root); document.body.classList.add("rb-hb-has-help");
+    // Fast knapp i vanlig flyt nederst, slik at hjelpen alltid kan nås.
+    var endWrap = el("div", "rb-hb-end");
+    var endOpen = el("button", "", helpLabel);
+    endOpen.id = "rb-hb-end-open";
+    endOpen.type = "button";
+    endOpen.setAttribute("aria-controls", "rb-hb-panel");
+    endOpen.setAttribute("aria-haspopup", "dialog");
+    endWrap.appendChild(endOpen);
+    var mainEl = document.querySelector("main");
+    var footEl = document.querySelector("body > footer, footer");
+    if (mainEl) mainEl.appendChild(endWrap);
+    else if (footEl) footEl.parentNode.insertBefore(endWrap, footEl);
+    else document.body.insertBefore(endWrap, root);
+    var returnFocus = open;
 
     function say(blocks, me) {
       var m = el("div", "rb-hb-msg" + (me ? " rb-hb-me" : ""));
@@ -553,14 +582,22 @@
     var greeted = false;
     function show(v) {
       panel.hidden = !v;
+      root.classList.remove("rb-hb-mini", "rb-hb-away");
       root.style.top = ""; root.style.bottom = ""; root.style.left = ""; root.style.right = ""; open.hidden = v; open.setAttribute("aria-expanded", String(v));
       if (v && !greeted) {
         greeted = true;
         say([T("Hei! " + page[1] + " Hva lurer du på?", "Hi! " + (page[2] || "You're on a ROSÅSEN AS page.") + " How can I help?")]);
       }
-      if (v) x.focus(); else { open.focus(); if (typeof queue === "function") queue(); }
+      if (v) x.focus(); else {
+        if (typeof avoid === "function") avoid(); else if (typeof queue === "function") queue();
+        if (root.classList.contains("rb-hb-away")) {
+          endOpen.focus({ preventScroll: returnFocus !== endOpen });
+        } else if (returnFocus === endOpen) endOpen.focus({ preventScroll: true });
+        else open.focus({ preventScroll: true });
+      }
     }
-    open.addEventListener("click", function () { show(true); });
+    open.addEventListener("click", function () { returnFocus = open; show(true); });
+    endOpen.addEventListener("click", function () { returnFocus = endOpen; show(true); });
     x.addEventListener("click", function () { show(false); });
     function focusables() {
       return Array.prototype.filter.call(panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'), function (n) {
@@ -591,7 +628,7 @@
       ask(q, function () { return answer(q); });
     });
 
-    // Hjelpeknappen er alltid synlig. Den flyttes bare hvis den ellers dekker en kjøpsboks.
+    // Hjelpeknappen flyttes for ikke å dekke kjøp, samtykke, tekst eller kontroller. Uten ledig plass blir den et ikon eller skjules; en fast hjelpeknapp står nederst.
     var pending = false;
     var PAD = 4;
     function shown(elm) {
@@ -627,70 +664,126 @@
 
     function avoid() {
       pending = false;
-      root.classList.remove("rb-hb-away");
+      root.classList.remove("rb-hb-away", "rb-hb-mini");
       if (!panel.hidden) return;
       var areas = purchaseAreas();
-      var spots = [
-        { bottom: "12px", right: "12px" },
-        { bottom: "12px", left: "12px" },
-        { top: "12px", right: "12px" },
-        { top: "12px", left: "12px" }
-      ];
-      for (var y = 72; y < window.innerHeight - 100; y += 52) {
-        spots.push({ top: y + "px", right: "12px" });
-        spots.push({ top: y + "px", left: "12px" });
-      }
-      function place(sp) {
-        root.style.top = sp.top || "auto";
-        root.style.bottom = sp.bottom || "auto";
-        root.style.left = sp.left || "auto";
-        root.style.right = sp.right || "auto";
-      }
-      function intersection(r, b) {
-        var w = Math.min(r.right + PAD, b.right) - Math.max(r.left - PAD, b.left);
-        var hh = Math.min(r.bottom + PAD, b.bottom) - Math.max(r.top - PAD, b.top);
-        return w > 0 && hh > 0 ? w * hh : 0;
-      }
-      place(spots[0]);
-      var defaultRect = open.getBoundingClientRect();
-      var defaultOverlap = 0;
-      for (var d = 0; d < areas.length; d++) defaultOverlap += intersection(defaultRect, areas[d]);
-      var best = spots[0];
-      if (defaultOverlap > 0) {
-        var other = [];
-        var controls = document.querySelectorAll('a[href], button, input, select, textarea, summary, label');
-        for (var c = 0; c < controls.length; c++) {
-          var control = controls[c];
-          if (root.contains(control) || !shown(control)) continue;
-          var cr = control.getBoundingClientRect();
-          if (cr.bottom > 0 && cr.top < window.innerHeight && cr.width > 0) other.push(cr);
+      var W = document.documentElement.clientWidth || window.innerWidth;
+      var H = window.innerHeight;
+      var obstacles = [];
+      function visibleRect(r) { return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W; }
+      function clipped(r, elm) {
+        var out = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+        for (var a = elm; a && a !== document.body; a = a.parentElement) {
+          var cs = getComputedStyle(a);
+          if (/(auto|scroll|hidden|clip)/.test(cs.overflowX + " " + cs.overflowY)) {
+            var ar = a.getBoundingClientRect();
+            out.left = Math.max(out.left, ar.left); out.right = Math.min(out.right, ar.right);
+            out.top = Math.max(out.top, ar.top); out.bottom = Math.min(out.bottom, ar.bottom);
+          }
         }
-        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        var node;
-        while ((node = walker.nextNode())) {
-          if (!node.nodeValue || !/\S/.test(node.nodeValue)) continue;
-          var parent = node.parentElement;
-          if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE)$/.test(parent.tagName) || root.contains(parent)) continue;
-          var pr = parent.getBoundingClientRect();
-          if (pr.bottom <= 0 || pr.top >= window.innerHeight || !shown(parent)) continue;
-          var range = document.createRange();
-          range.selectNodeContents(node);
-          var rects = range.getClientRects();
-          for (var q = 0; q < rects.length; q++) other.push(rects[q]);
-        }
-        var bestScore = Infinity;
-        for (var i = 0; i < spots.length; i++) {
-          place(spots[i]);
-          var r = open.getBoundingClientRect();
-          var overlap = 0, secondary = 0;
-          for (var j = 0; j < areas.length; j++) overlap += intersection(r, areas[j]);
-          for (var k = 0; k < other.length; k++) secondary += intersection(r, other[k]);
-          var score = overlap * 10000 + secondary;
-          if (score < bestScore) { best = spots[i]; bestScore = score; }
-          if (score === 0) break;
+        out.width = out.right - out.left; out.height = out.bottom - out.top;
+        return out;
+      }
+      var skip = ".skip, script, style, noscript, template, title";
+      var controls = document.querySelectorAll('a[href], button, input:not([type="hidden"]), select, textarea, summary, label, img, svg, canvas, video, iframe, table, #rosaasen-samtykke');
+      for (var c = 0; c < controls.length; c++) {
+        var control = controls[c];
+        if (root.contains(control) || control.closest(skip)) continue;
+        var cr = control.getBoundingClientRect();
+        if (!visibleRect(cr) || !shown(control)) continue;
+        cr = clipped(cr, control.parentElement);
+        if (visibleRect(cr)) obstacles.push(cr);
+      }
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var node;
+      var cache = new Map();
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue || !/\S/.test(node.nodeValue)) continue;
+        var parent = node.parentElement;
+        if (!parent || root.contains(parent) || parent.closest(skip)) continue;
+        var pr = parent.getBoundingClientRect();
+        if (!visibleRect(pr)) continue;
+        var ok = cache.get(parent);
+        if (ok === undefined) { ok = shown(parent); cache.set(parent, ok); }
+        if (!ok) continue;
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        var rects = range.getClientRects();
+        for (var q = 0; q < rects.length; q++) {
+          if (!visibleRect(rects[q])) continue;
+          var tr = clipped(rects[q], parent);
+          if (visibleRect(tr)) obstacles.push(tr);
         }
       }
-      place(best);
+      function hits(r, list, pad) {
+        for (var j = 0; j < list.length; j++) {
+          var b = list[j];
+          var w = Math.min(r.right + pad, b.right) - Math.max(r.left - pad, b.left);
+          var hh = Math.min(r.bottom + pad, b.bottom) - Math.max(r.top - pad, b.top);
+          if (w > 0 && hh > 0) return true;
+        }
+        return false;
+      }
+      function find(mini) {
+        root.classList.toggle("rb-hb-mini", mini);
+        var size = open.getBoundingClientRect();
+        var bw = size.width, bh = size.height;
+        var xs = [W - 12 - bw, 12];
+        var extra = [W - 4 - bw, 4, (W - bw) / 2];
+        var ys = [H - 12 - bh, 12];
+        for (var y = H - 12 - bh - 12; y > 4; y -= 12) ys.push(y);
+        ys.push(4);
+        // Foretrekk høyre og venstre kant, nedenfra og opp.
+        var orders = [xs, extra];
+        for (var o = 0; o < orders.length; o++) {
+          for (var i = 0; i < ys.length; i++) {
+            var yy = o === 0 && i === 1 ? 12 : ys[i];
+            // Ingen grunn til å dekke toppen før flere posisjoner lenger ned er prøvd.
+            for (var k = 0; k < orders[o].length; k++) {
+              var xx = orders[o][k];
+              if (xx < 0 || yy < 0 || xx + bw > W || yy + bh > H) continue;
+              var r = { left: xx, top: yy, right: xx + bw, bottom: yy + bh };
+              if (!hits(r, areas, PAD) && !hits(r, obstacles, 2)) return { x: xx, y: yy };
+            }
+          }
+        }
+        if (mini) {
+          // Sjekk også nøyaktige mellomrom mellom tekstlinjer.
+          var exact = [];
+          var all = areas.concat(obstacles);
+          for (var z = 0; z < all.length; z++) {
+            exact.push(all[z].bottom + 2, all[z].top - bh - 2);
+          }
+          exact.sort(function (a, b) { return b - a; });
+          for (var ei = 0; ei < exact.length; ei++) {
+            var ey = exact[ei];
+            if (ey < 4 || ey + bh > H - 4) continue;
+            var exs = [W - 4 - bw, 4, (W - bw) / 2];
+            for (var ek = 0; ek < exs.length; ek++) {
+              var ex = exs[ek];
+              var er = { left: ex, top: ey, right: ex + bw, bottom: ey + bh };
+              if (!hits(er, areas, PAD) && !hits(er, obstacles, 1.5)) return { x: ex, y: ey };
+            }
+          }
+        }
+        return null;
+      }
+      var found = find(false);
+      if (!found) found = find(true);
+      if (found) {
+        root.style.left = found.x + "px"; root.style.top = found.y + "px";
+        root.style.right = "auto"; root.style.bottom = "auto";
+        var actual = open.getBoundingClientRect();
+        if (actual.left < 0 || actual.top < 0 || actual.right > W + 0.5 || actual.bottom > H + 0.5 ||
+            hits(actual, areas, 0) || hits(actual, obstacles, 0)) found = null;
+      }
+      if (!found) {
+        // Ingen ledig plass: skjul den flytende knappen. Hjelpen finnes fortsatt nederst på siden.
+        root.classList.remove("rb-hb-mini");
+        root.classList.add("rb-hb-away");
+        root.style.left = "auto"; root.style.top = "auto";
+        root.style.right = "12px"; root.style.bottom = "12px";
+      }
     }
     function queue() { if (!pending) { pending = true; requestAnimationFrame(avoid); } }
     addEventListener("scroll", queue, { passive: true });

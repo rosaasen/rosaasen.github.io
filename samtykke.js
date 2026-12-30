@@ -123,6 +123,7 @@
     if (v !== "granted") deleteAdsCookies();
     apply(v);
     hide();
+    if (v === "granted") document.dispatchEvent(new Event("rosaasen-ads-consent"));
   }
 
   window.rosaasenResetConsent = function () { show(true); };

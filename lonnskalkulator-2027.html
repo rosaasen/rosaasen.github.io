@@ -75,6 +75,17 @@
   .top nav { flex-wrap: wrap; overflow-x: visible; -webkit-mask-image: none; mask-image: none; }
   .top nav a:last-child { margin-right: 0; }
 }
+/* P2-B: smale skjermer, ingen sideveis scrolling */
+.row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.row > *, .row input, .row select { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.row label { overflow-wrap: anywhere; }
+@media (max-width: 359.98px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 360px) and (max-width: 499.98px) {
+  /* Én kolonne også her, så lange ord som «Fagforeningskontingent» ikke deles. */
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
