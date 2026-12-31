@@ -232,6 +232,15 @@ window.ROSAASEN_TAKK = {
     window.addEventListener("storage", run);
   }
 
+  var STRIPE_REFERRER_ORIGINS = ["https://checkout.stripe.com", "https://buy.stripe.com"];
+  function komFraStripe() {
+    try {
+      var ref = document.referrer || "";
+      if (!ref) return false;
+      return STRIPE_REFERRER_ORIGINS.indexOf(new URL(ref).origin) !== -1;
+    } catch (e) { return false; }
+  }
+
   function conversionAlreadySent(key) {
     try { if (window.localStorage.getItem(key) === "1") return true; } catch (e) {}
     try { if (window.sessionStorage.getItem(key) === "1") return true; } catch (e) {}
@@ -279,6 +288,12 @@ window.ROSAASEN_TAKK = {
     }
 
     showProduct(product);
+
+    // FM-276 (AB-36/P0-2): Ads-konvertering bare når siden er nådd fra Stripe.
+    // Målt 31.12.2026: ekte redirect fra Checkout Session gir document.referrer "https://checkout.stripe.com/",
+    // ekte redirect fra Payment Link (buy.stripe.com) gir "https://buy.stripe.com/".
+    // Oppdiktet cs_live_ (adresselinje, bokmerke, lenke fra annet nettsted) har tom eller annen referrer og telles ikke.
+    if (!komFraStripe()) return;
 
     var key = "rosaasen_ads_kjop_" + slug + ":" + sid;
     whenAdsConsent(function () {

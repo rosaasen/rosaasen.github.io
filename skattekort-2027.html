@@ -148,6 +148,13 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   .fm210-boks .angre-label { font-size: .76rem; }
   .fm210-boks a.btn[href*="buy.stripe.com"] { min-height: 2.75rem; padding-top: .55rem; padding-bottom: .55rem; }
 }
+/* FM-276: gratis svar på infosøket «skattekort 2027» øverst; kjøpsknappen til 199 kr-pakken under svaret. */
+.fm276-svar p { margin: 0 0 .3rem; }
+.fm276-svar p:last-child { margin-bottom: 0; }
+@media (max-width: 40rem) {
+  .hero .lead.fm276-svar { font-size: .86rem; line-height: 1.32; }
+  .fm210-gratis { display: none; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -254,7 +261,10 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   <section class="hero">
     <p class="kicker">Skatt 2027</p>
     <h1>Skattekort 2027 og 6G</h1>
-    <p class="lead"><span class="fm272-lang">Sjekk skattekortet ditt for 2027 gratis: regn ut skatt og skattetrekk her, uten innlogging. Vil du se om skattekortet trekker riktig gjennom året, går Excel-pakken dypere.</span><span class="fm272-kort">Gratis: regn ut skatt og skattetrekk for 2027, uten innlogging.</span></p>
+    <div class="lead fm276-svar" id="fm276-svar">
+      <p>Skattekortet er et elektronisk dokument som viser hvor mye skatt arbeidsgiveren din skal trekke av lønnen. Skattekortet for 2027 ble tilgjengelig 15. desember 2026 og brukes første gang i januar 2027.</p>
+      <p>Du ser og endrer det ved å logge inn hos <a href="https://www.skatteetaten.no/person/skatt/skattekort/bestille-endre/" rel="noopener">Skatteetaten</a>. <a href="#form-skatt">Den gratis kalkulatoren</a> regner ut skatt og trekk for 2027, så du kan sammenligne med skattekortet ditt.</p>
+    </div>
   </section>
 
   <section class="fm210-topp" aria-label="Gratis kalkulator og Excel-pakken">
