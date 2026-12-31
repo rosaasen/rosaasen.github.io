@@ -262,6 +262,25 @@ window.ROSAASEN_TAKK = {
     var sid = (q.get("session_id") || "").trim();
     var hasValidSid = LIVE_SID_RE.test(sid);
 
+    // AB-37 P1-2: gjenopprett nedlastingen bare ved ny lasting i samme fane.
+    // Gjenoppretting sender aldri konvertering.
+    var STORE = "rosaasen_takk_nedlasting";
+    var restored = false;
+    function storeDelete() { try { window.sessionStorage.removeItem(STORE); } catch (e) {} }
+    if (!q.has("session_id")) {
+      try {
+        var nav = window.performance && window.performance.getEntriesByType ? window.performance.getEntriesByType("navigation")[0] : null;
+        var saved = JSON.parse(window.sessionStorage.getItem(STORE) || "null");
+        if (nav && nav.type === "reload" && saved && product && saved.slug === slug &&
+            typeof saved.sid === "string" && LIVE_SID_RE.test(saved.sid)) {
+          sid = saved.sid;
+          hasValidSid = true;
+          restored = true;
+        }
+      } catch (e) {}
+    }
+    storeDelete();
+
     if (sid.indexOf("cs_test_") === 0) {
       document.getElementById("takk-kicker").textContent = "Testmodus";
       document.getElementById("takk-h1").textContent = "Testbetaling";
@@ -288,6 +307,8 @@ window.ROSAASEN_TAKK = {
     }
 
     showProduct(product);
+    try { window.sessionStorage.setItem(STORE, JSON.stringify({ slug: slug, sid: sid })); } catch (e) {}
+    if (restored) return;
 
     // FM-276 (AB-36/P0-2): Ads-konvertering bare når siden er nådd fra Stripe.
     // Målt 31.12.2026: ekte redirect fra Checkout Session gir document.referrer "https://checkout.stripe.com/",
@@ -306,7 +327,76 @@ window.ROSAASEN_TAKK = {
       transaction_id: sid
     });
     });
-  } catch (e) {}
+  } catch (e) {
+  } finally {
+    try { translateEnglish(); } catch (e) {}
+  }
+
+  function translateEnglish() {
+    var q0 = new URLSearchParams(typeof window.__ROSAASEN_TAKK_SEARCH === "string" ? window.__ROSAASEN_TAKK_SEARCH : (window.location.search || ""));
+    var k = (q0.get("p") || "").trim();
+    if (!k || !Object.prototype.hasOwnProperty.call(PRODUCTS, k) || PRODUCTS[k].lang !== "en") return;
+    var pr = PRODUCTS[k];
+    document.documentElement.lang = "en";
+    document.title = "Thank you for your purchase | ROSÅSEN AS";
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.content = "Thank you for your purchase from ROSÅSEN AS.";
+    var mail = '<a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a>';
+    var texts = {
+      "Hopp til innhold": "Skip to content",
+      "Alle verktøy": "All tools",
+      "Skattekort": "Tax card",
+      "Boliglån": "Mortgage",
+      "Budsjettmal": "Budget template",
+      "Lønn": "Salary",
+      "Faktura": "Invoice",
+      "Apper": "Apps",
+      "Ordrebekreftelse": "Order confirmation",
+      "Nedlasting etter kjøp": "Download after purchase",
+      "Etter betaling sender Stripe deg til denne siden, der du laster ned filen.": "After payment, Stripe takes you to this page, where you can download the file.",
+      "Nedlasting": "Download",
+      "Last ned filen": "Download the file",
+      "Vi fant ingen gyldig nedlastingslenke på denne siden.": "We couldn't find a valid download link on this page.",
+      "Stripe sender deg kvittering på e-post etter fullført betaling. Kvitteringen inneholder ikke filen eller nedlastingslenken, så last ned og lagre filen før du lukker denne siden.": "Stripe emails you a receipt after your payment is complete. The receipt does not contain the file or the download link, so download and save the file before closing this page.",
+      "Trenger du hjelp?": "Need help?",
+      "Tilbake til alle verktøy": "Back to all tools",
+      "Kjøpsvilkår": "Terms of purchase",
+      "Personvern": "Privacy",
+      "Testmodus": "Test mode",
+      "Testbetaling": "Test payment",
+      "Dette er en testbetaling – ingen fil leveres. Ekte kjøp viser nedlastingen her.": "This is a test payment – no file is delivered. A real purchase shows the download here.",
+      "Nedlastingen ble ikke funnet": "Download not found",
+      "Nedlastingslenken mangler kjøpsinformasjon, så denne siden kan ikke vise noen fil.": "The download link is missing purchase information, so this page cannot show a file.",
+      "Nedlastingslenken er ugyldig eller ufullstendig, så denne siden kan ikke vise noen fil.": "The download link is invalid or incomplete, so this page cannot show a file.",
+      "Vi fant ikke produktet som denne nedlastingslenken viser til, så denne siden kan ikke vise noen fil.": "We couldn't find the product this download link refers to, so this page cannot show a file.",
+      "Etter betaling sender Stripe deg til denne siden, der du laster ned filen. Hvis du har betalt, kan du kontakte oss under.": "After payment, Stripe takes you to this page, where you can download the file. If you have paid, you can contact us below.",
+      "Kjøp fullført": "Purchase complete",
+      "Takk for kjøpet": "Thank you for your purchase",
+      "Last ned filen med knappen under.": "Download the file using the button below."
+    };
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && node.parentElement.closest("script,style")) continue;
+      var t = node.nodeValue.trim();
+      if (Object.prototype.hasOwnProperty.call(texts, t)) node.nodeValue = node.nodeValue.replace(t, texts[t]);
+    }
+    var test = (q0.get("session_id") || "").trim().indexOf("cs_test_") === 0;
+    if (test) document.title = "Test payment | ROSÅSEN AS";
+    var nav = document.querySelector("header nav");
+    if (nav) nav.setAttribute("aria-label", "Calculators");
+    if (!document.getElementById("produkt").hidden) {
+      document.getElementById("produkt-pris").textContent = "Price: " + priceLabel(pr);
+      document.getElementById("nedlasting").textContent = "Download " + pr.name;
+    }
+    document.getElementById("levering-fallback").innerHTML = "Have you paid but can't see or download the file? Don't pay again. Write to " + mail + " with the product name, the date of purchase and the email address you used for the purchase, and we'll send you the download link.";
+    var help = document.querySelector('section[aria-labelledby="h-hjelp"] p');
+    if (help) help.innerHTML = "Can't find your receipt? Check your spam folder, or write to " + mail + " with the email address you used for the purchase.";
+    document.querySelectorAll('a[href="kjopsvilkar.html"]').forEach(function (a) { a.setAttribute("href", "kjopsvilkar-en.html"); });
+    document.querySelectorAll('a[href="personvern.html"]').forEach(function (a) { a.setAttribute("href", "personvern-en.html"); });
+    var foot = document.querySelector("footer .wrap");
+    if (foot && foot.firstChild) foot.firstChild.nodeValue = foot.firstChild.nodeValue.replace("Org.nr", "Org. no.");
+  }
 })();
 </script>
 <script src="samtykke.js" defer></script>

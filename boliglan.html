@@ -76,7 +76,7 @@
       "name": "Hva koster Excel-pakken?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "299 kr, engangsbetaling. Privatøkonomi og Boliglån 2027 har seks faner, bruksanvisning (PDF) og README. Du betaler i Stripe Checkout. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen."
+        "text": "299 kr, engangsbetaling. Privatøkonomi og Boliglån 2027 har seks faner, bruksanvisning (PDF) og README. Du betaler i Stripe Checkout. Rett etter betaling sendes du til vår nedlastingsside. Kvitteringen på e-post inneholder ikke filen."
       }
     }
   ]
@@ -122,6 +122,13 @@
 .angre-label input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; margin: .12rem 0 0; accent-color: #2f4a3a; }
 .angre-feil { color: #8a1c1c; font-weight: 700; font-size: .82rem; margin: .2rem 0 0 !important; }
 .angre-feil[hidden] { display: none; }
+/* AB-37 P2-2: produktnavn, § 22 n-samtykke og kjøpsknapp på hver sin rad innenfor boksen. */
+.fm210-topp { width: 100%; max-width: 44rem; box-sizing: border-box; }
+.fm210-boks { width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+.fm222-kjoprad { flex-wrap: wrap; align-items: flex-start; gap: .35rem; }
+.fm222-kjoprad > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.fm222-kjoprad .fm210-navn { flex: 1 1 100%; }
+a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor: pointer; }
 </style>
 <!-- Google Consent Mode v2: standard avslått til brukeren velger -->
 <script>
@@ -236,7 +243,7 @@
       </p>
       <ul class="kjop-trygg">
         <li>Selger: ROSÅSEN AS, org.nr. 938 915 741, Vennesla</li>
-        <li>Betaling hos Stripe. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen.</li>
+        <li>Betaling hos Stripe. Rett etter betaling sendes du til vår nedlastingsside. Kvitteringen på e-post inneholder ikke filen.</li>
         <li>Norsk support på e-post: <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a></li>
         <li><a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a></li>
       </ul>
@@ -253,7 +260,7 @@
     <details><summary>Hvordan beregnes terminbeløpet?</summary><p>Kalkulatoren regner annuitetslån: renten per måned er nominell rente delt på 12, og terminbeløpet er likt hver måned så lenge renten er fast.</p></details>
     <details><summary>Hvor stort er rentefradraget?</summary><p>22 % av rentene, som skatt på alminnelig inntekt.</p></details>
     <details><summary>Hva sparer jeg på ekstra avdrag?</summary><p>Legg inn ekstra avdrag i kalkulatoren, så viser den spart rente og kortere løpetid. Tallene er veiledende, og banken kan runde annerledes.</p></details>
-    <details><summary>Hva koster Excel-pakken?</summary><p>299 kr, engangsbetaling. Privatøkonomi og Boliglån 2027 har seks faner, bruksanvisning (PDF) og README. Du betaler i Stripe Checkout. Etter betaling viser Stripe en bekreftelsesside med lenke til nedlastingen.</p></details>
+    <details><summary>Hva koster Excel-pakken?</summary><p>299 kr, engangsbetaling. Privatøkonomi og Boliglån 2027 har seks faner, bruksanvisning (PDF) og README. Du betaler i Stripe Checkout. Rett etter betaling sendes du til vår nedlastingsside. Kvitteringen på e-post inneholder ikke filen.</p></details>
   </section>
   <section class="relatert" aria-labelledby="h-rel">
     <h2 id="h-rel">Relaterte verktøy og apper</h2>
@@ -262,7 +269,7 @@
       <a class="rel-kort" href="skattekort-2027.html"><strong>Skattekort 2027</strong><span>Skatt, trinnskatt og skattetrekk</span></a>
       <a class="rel-kort" href="dokumentavgift-boligkjop-2027.html"><strong>Dokumentavgift</strong><span>Hva boligkjøpet koster</span></a>
       <a class="rel-kort" href="lonnskalkulator-2027.html"><strong>Lønnskalkulator 2027</strong><span>Brutto til netto</span></a>
-      <a class="rel-kort" href="https://norskprove-trener.apps.grok.bot" target="_blank" rel="noopener"><strong>Norskprøve-trener (app)</strong><span>Øv til Norskprøven A2–B2</span></a>
+      <a class="rel-kort" href="norskprove.html"><strong>Norskprøve-trener</strong><span>Øv til Norskprøven A2–B2</span></a>
       <a class="rel-kort" href="https://klagehjelpen.apps.grok.bot" target="_blank" rel="noopener"><strong>Klagehjelpen (app)</strong><span>Ferdig klagebrev med lovhenvisninger</span></a>
       <a class="rel-kort" href="https://teoriproven-b.apps.grok.bot" target="_blank" rel="noopener"><strong>Teoriprøven klasse B (app)</strong><span>Øv til teoriprøven</span></a>
     </div>
