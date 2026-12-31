@@ -91,6 +91,7 @@
 .fm228-tilbud ul { margin: .2rem 0 .6rem; padding-left: 1.15rem; }
 .fm228-tilbud li { margin: .15rem 0; }
 .fm228-tilbud .btn { display: block; width: 100%; text-align: center; }
+.fm228-tilbud .fm277-innhold { font-weight: 600; }
 .fm228-tilbud .fm228-mer { display: inline-block; margin-top: .45rem; font-size: .95rem; }
 .fm228-trygg { color: var(--muted); font-size: .88rem; margin: .45rem 0 0 !important; }
 .fm228-eks { margin-top: 1.25rem; max-width: 44rem; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid #b5651d; border-radius: var(--radius); padding: 1rem 1.1rem; }
@@ -496,11 +497,9 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       p1.textContent = "Trekker skattekortet ditt riktig i " + year + "?";
       var p2 = document.createElement("p");
       p2.textContent = "Kalkulatoren har regnet " + skatt + " i skatt" + (netto ? " og " + netto + " netto i en vanlig måned" : "") + ". Den vet ikke hva skattekortet ditt faktisk trekker.";
-      var ul = document.createElement("ul");
-      ["Skattekort-sjekk: forventet restskatt eller penger tilbake, og trekkprosenten som gir riktig skatt.",
-       "Utbetalt lønn januar–desember med feriepenger, ferietrekk og halv skatt.",
-       "Pendler- og reisefradrag regnet fra km, og gjeldsrenter, fagforening og foreldrefradrag hver for seg."
-      ].forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+      var ul = document.createElement("p");
+      ul.className = "fm277-innhold";
+      ul.textContent = "Excel-pakken (199 kr): skattekort-sjekk med restskatt eller penger tilbake, og lønn måned for måned.";
       var a = document.createElement("a");
       a.className = "btn";
       a.id = "cta-lonn-etter";
@@ -515,7 +514,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       mer.className = "fm228-mer";
       mer.href = "#fm228-eksempel";
       mer.textContent = "Se eksempel fra pakken ↓";
-      d.appendChild(p1); d.appendChild(p2); d.appendChild(ul); d.appendChild(a); d.appendChild(p3); d.appendChild(mer);
+      d.appendChild(p1); d.appendChild(ul); d.appendChild(a); d.appendChild(p3); d.appendChild(mer);
       return d;
     }
     var busy = false;
@@ -548,6 +547,13 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
     }
     new MutationObserver(update).observe(out, { childList: true, subtree: true, characterData: true, attributes: true });
     var form = document.getElementById("form-skatt");
+    /* FM-277: etter trykk på «Beregn skatt» flyttes resultatet og tilbudet øverst, så kjøpsknappen i tilbudet blir synlig uten scrolling. Bare ved innsending, ikke ved endring i feltene. */
+    if (form) { form.addEventListener("submit", function () { setTimeout(function () {
+      var head = document.getElementById("r-skatt");
+      if (!head || out.hidden || /error/.test(out.className)) return;
+      var y = head.getBoundingClientRect().top + window.pageYOffset - 8;
+      window.scrollTo(0, Math.max(0, y));
+    }, 60); }); }
     if (form) { form.addEventListener("input", update); form.addEventListener("change", update); form.addEventListener("submit", function () { setTimeout(update, 0); }); }
     update();
   }
