@@ -5,7 +5,7 @@
   window.__rbKjop = true;
   var EN = /^en/i.test(document.documentElement.lang || "");
   var T = function (no, en) { return EN ? en : no; };
-  var SEL = 'a[href*="buy.stripe.com"]';
+  var SEL = 'a[href*="buy.stripe.com"], a[data-href*="buy.stripe.com"]';
   var map = new WeakMap();
   var counter = 0;
 
@@ -18,13 +18,14 @@
     ".rb-kjop .rb-kjop-feil{display:block;margin:.2rem 0 0;color:var(--error,#8a2b1e);font-size:.84rem;font-weight:700}",
     ".rb-kjop [hidden]{display:none!important}",
     ".angre-boks{scroll-margin-top:1rem}",
-    'a[href*="buy.stripe.com"][aria-disabled="true"]{opacity:.5;cursor:not-allowed;filter:none;box-shadow:none}',
+    'a[href*="buy.stripe.com"][aria-disabled="true"],a[data-href*="buy.stripe.com"][aria-disabled="true"]{opacity:.5;cursor:not-allowed;filter:none;box-shadow:none}',
     ".calc-feil{color:var(--error,#8a2b1e);font-weight:600;margin:.4rem 0}",
     'input[aria-invalid="true"]{border-color:var(--error,#8a2b1e)!important}',
     "button:disabled{opacity:.5;cursor:not-allowed}"
   ].join("");
 
   function isStripe(a) { return a && a.getAttribute && (a.getAttribute("href") || "").indexOf("buy.stripe.com") >= 0; }
+  function target(a) { return a.getAttribute("data-href") || a.getAttribute("href") || ""; }
   function code(url) { return String(url).split("buy.stripe.com/")[1].split(/[?#]/)[0].replace(/[^a-zA-Z0-9_-]/g, ""); }
 
   function create(link) {
@@ -93,13 +94,23 @@
       map.set(a, box);
       var cb = box.querySelector('input[type="checkbox"]');
       var ok = !!(cb && cb.checked);
+      /* Kjøpslenker med data-href får Stripe-adresse først etter avkryssing. */
+      var dest = a.getAttribute("data-href");
+      if (dest) {
+        if (ok) {
+          var cur = a.getAttribute("href") || "";
+          if (cur !== dest && cur.indexOf(dest + "?") !== 0) a.setAttribute("href", dest);
+        } else if (a.hasAttribute("href")) {
+          a.removeAttribute("href");
+        }
+      }
       if (a.getAttribute("aria-disabled") !== String(!ok)) a.setAttribute("aria-disabled", String(!ok));
       if (cb) {
         var desc = a.getAttribute("aria-describedby") || "";
         if (desc.split(/\s+/).indexOf(cb.id) < 0) a.setAttribute("aria-describedby", (desc ? desc + " " : "") + cb.id);
       }
       if (!box.id) {
-        var anchor = "kjopssamtykke-" + code(a.getAttribute("href"));
+        var anchor = "kjopssamtykke-" + code(target(a));
         if (!document.getElementById(anchor)) box.id = anchor;
         else {
           var k = 2;
@@ -116,7 +127,7 @@
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       if (a.closest(".rb-hb-root")) continue;
-      if (code(a.getAttribute("href")) !== want) continue;
+      if (code(target(a)) !== want) continue;
       var box = map.get(a);
       if (box && box.getClientRects().length) return box;
     }
@@ -641,7 +652,7 @@
     }
     function purchaseAreas() {
       var list = [];
-      var links = document.querySelectorAll('a[href*="buy.stripe.com"]');
+      var links = document.querySelectorAll('a[href*="buy.stripe.com"], a[data-href*="buy.stripe.com"]');
       for (var i = 0; i < links.length; i++) {
         var a = links[i];
         if (root.contains(a) || !shown(a)) continue;
@@ -686,7 +697,7 @@
         return out;
       }
       var skip = ".skip, script, style, noscript, template, title";
-      var controls = document.querySelectorAll('a[href], button, input:not([type="hidden"]), select, textarea, summary, label, img, svg, canvas, video, iframe, table, #rosaasen-samtykke');
+      var controls = document.querySelectorAll('a[href], a[data-href], button, input:not([type="hidden"]), select, textarea, summary, label, img, svg, canvas, video, iframe, table, #rosaasen-samtykke');
       for (var c = 0; c < controls.length; c++) {
         var control = controls[c];
         if (root.contains(control) || control.closest(skip)) continue;

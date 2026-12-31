@@ -20,6 +20,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <style>
+/* AB-39: samme grunnstil som a.btn[href*="buy.stripe.com"] i styles.css, før og etter samtykke. */
+a.btn[data-href*="buy.stripe.com"] { font-size: 1.05rem; padding: .8rem 1.4rem; min-height: 3rem; }
+@media (max-width: 34rem) { a.btn[data-href*="buy.stripe.com"] { display: block; width: 100%; } }
+</style>
+<style>
 /* FM-210: bare denne siden. Kompakt topp med gratis kalkulator og 199 kr-pakken. */
 .fm210-topp { margin: 0; padding: .8rem 0 0; }
 .fm210-boks { background: var(--surface); border: 2px solid #b5651d; border-radius: var(--radius); padding: .7rem .9rem .75rem; max-width: 44rem; }
@@ -117,7 +122,7 @@
 
 /* FM-272: på 375×667 dekket Google Ads-samtykkeboksen kjøpsknappen. Kompakt topp, samtykkeboksen helt nederst, og pris, innhold og levering over bretten. */
 /* FM-272: kjøpsknappen vises i full farge før avkryssing (var 50 % gjennomsiktig og så utilgjengelig ut). Klikk uten avkryssing stoppes fortsatt, med feilmelding. */
-a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor: pointer; }
+a[href*="buy.stripe.com"][aria-disabled="true"], a[data-href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor: pointer; }
 .fm272-kort { display: none; }
 .fm272-info { font-size: .88rem; line-height: 1.35; margin: .2rem 0 .1rem !important; }
 @media (max-width: 40rem) {
@@ -147,7 +152,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   .top .bar { padding: .25rem 0 .2rem; }
   .hero h1 { font-size: 1.35rem; }
   .fm210-boks .angre-label { font-size: .76rem; }
-  .fm210-boks a.btn[href*="buy.stripe.com"] { min-height: 2.75rem; padding-top: .55rem; padding-bottom: .55rem; }
+  .fm210-boks a.btn[href*="buy.stripe.com"], .fm210-boks a.btn[data-href*="buy.stripe.com"] { min-height: 2.75rem; padding-top: .55rem; padding-bottom: .55rem; }
 }
 /* FM-276: gratis svar på infosøket «skattekort 2027» øverst; kjøpsknappen til 199 kr-pakken under svaret. */
 .fm276-svar p { margin: 0 0 .3rem; }
@@ -164,6 +169,37 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   #r-skatt { font-size: 1.25rem; line-height: 1.25; }
   .fm228-tilbud { margin-top: .6rem; padding: .6rem .75rem; }
   .fm228-tilbud .fm277-innhold { font-size: .92rem; line-height: 1.3; }
+}
+.fm278-intro-kort, .fm278-mini { display: none; }
+.fm278-noscript { font-weight: 700; font-size: .86rem !important; margin: .35rem 0 0 !important; }
+/* AB-39: smale skjermer, kortere ingress og mindre avstand. */
+@media (max-width: 22.5rem) {
+  .fm278-intro-lang, .fm272-info .fm272-lang, .fm272-info .fm272-kort { display: none; }
+  .fm278-intro-kort { display: block; }
+  .fm278-mini { display: inline; }
+  .top .bar { flex-direction: row; align-items: center; flex-wrap: nowrap; gap: .5rem; padding: .2rem 0; }
+  .top .bar .brand { font-size: .85rem; white-space: nowrap; flex: 0 0 auto; }
+  .top nav { min-width: 0; gap: 0 .15rem; }
+  .top nav a { font-size: .8rem; padding: .25rem .25rem !important; }
+  .back + .hero, .hero { padding-top: .15rem; padding-bottom: .15rem; }
+  .hero h1 { font-size: 1.3rem; line-height: 1.2; margin: 0 0 .15rem; }
+  .hero .lead.fm276-svar { font-size: .85rem; line-height: 1.28; margin: 0; }
+  .fm276-svar p { margin: 0; }
+  .fm210-topp { padding-top: .2rem; }
+  .fm210-boks { padding: .35rem .6rem .4rem; }
+  .fm272-info { font-size: .8rem; line-height: 1.25; margin: 0 !important; }
+  .fm222-kjoprad.fm243-kjop { gap: .2rem; margin-top: .2rem; padding-top: .25rem; }
+  .fm210-boks p.fm210-navn { font-size: .88rem; line-height: 1.25; margin: 0 !important; }
+  .fm210-boks .angre-label { font-size: .75rem; line-height: 1.22; }
+  a.btn[data-href*="buy.stripe.com"], .fm210-boks a.btn[data-href*="buy.stripe.com"], .fm210-boks a.btn[href*="buy.stripe.com"] { font-size: .98rem; min-height: 2.65rem; padding: .45rem .7rem; }
+  #rosaasen-samtykke { padding: 3px 8px !important; }
+  #rosaasen-samtykke .rs-inner { flex-wrap: nowrap !important; gap: 4px !important; }
+  #rosaasen-samtykke p { flex: 1 1 auto !important; font-size: 11.5px !important; line-height: 1.2 !important; }
+  #rosaasen-samtykke button { min-width: 0 !important; min-height: 32px !important; padding: 3px 6px !important; font-size: 12px !important; }
+}
+@media (min-width: 22.501rem) and (max-width: 40rem) {
+  .fm210-boks p.fm210-navn { font-size: .95rem; line-height: 1.25; }
+  .fm210-boks .angre-label { font-size: .77rem; line-height: 1.22; }
 }
 </style>
 <script type="application/ld+json">
@@ -272,20 +308,25 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
     <p class="kicker">Skatt 2027</p>
     <h1>Skattekort 2027 og 6G</h1>
     <div class="lead fm276-svar" id="fm276-svar">
+      <div class="fm278-intro-lang">
       <p>Skattekortet viser hvor mye skatt arbeidsgiveren din skal trekke av lønnen. Skattekortet for 2027 ble tilgjengelig 15. desember 2026 og brukes første gang i januar 2027.</p>
       <p>Du ser og endrer det ved å logge inn hos <a href="https://www.skatteetaten.no/person/skatt/skattekort/bestille-endre/" rel="noopener">Skatteetaten</a>. <a href="#form-skatt">Den gratis kalkulatoren</a> regner ut skatt og trekk for 2027, så du kan sammenligne med skattekortet ditt.</p>
+      </div>
+      <p class="fm278-intro-kort">Skattekortet viser hvor mye skatt arbeidsgiveren skal trekke. Skattekortet for 2027 brukes fra januar 2027. Se og endre det hos <a href="https://www.skatteetaten.no/person/skatt/skattekort/bestille-endre/" rel="noopener">Skatteetaten</a>, eller bruk <a href="#form-skatt">den gratis kalkulatoren</a>.</p>
     </div>
   </section>
 
   <section class="fm210-topp" aria-label="Gratis kalkulator og Excel-pakken">
     <div class="fm210-boks">
       <p class="fm210-gratis"><a href="#form-skatt">Gratis kalkulator: regn ut skatt og trekk for 2027 ↓</a></p>
-        <p class="fm272-info"><span class="fm272-lang">Betalt Excel-pakke: arbeidsbok med skattekort-sjekk, lønn måned for måned og bruksanvisning. Rett etter betaling sendes du til en nedlastingsside.</span><span class="fm272-kort">Betalt Excel-pakke (199 kr): arbeidsbok med skattekort-sjekk og bruksanvisning. Rett etter betaling sendes du til en nedlastingsside.</span></p>
+        <p class="fm272-info"><span class="fm272-lang">Betalt Excel-pakke: arbeidsbok med skattekort-sjekk, lønn måned for måned og bruksanvisning. Rett etter betaling sendes du til en nedlastingsside.</span><span class="fm272-kort">Betalt Excel-pakke (199 kr): arbeidsbok med skattekort-sjekk og bruksanvisning. Rett etter betaling sendes du til en nedlastingsside.</span><span class="fm278-mini">Betalt Excel-pakke: arbeidsbok og bruksanvisning. Rett etter betaling sendes du til en nedlastingsside.</span></p>
       <div class="fm222-kjoprad fm243-kjop">
         <p class="fm210-navn">Excel-pakken: skattekort-sjekk og måned for måned · <span class="fm210-pris" id="fm243-pris">199 kr</span></p>
-        <div class="angre-boks"><label class="angre-label" for="angre-lonn-topp"><input type="checkbox" class="angre-samtykke" id="angre-lonn-topp" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
-                <a class="btn" id="cta-lonn-topp" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
+        <p class="fm278-toppnote" style="font-size:.8rem;line-height:1.2;margin:0!important;flex:0 0 100%">Veiledende estimat, uten garanti.</p>
+        <div class="angre-boks"><label class="angre-label" for="angre-lonn-topp"><input type="checkbox" class="angre-samtykke" id="angre-lonn-topp" required aria-required="true"><span>Jeg samtykker uttrykkelig til umiddelbar levering av det digitale innholdet og erkjenner at jeg mister 14 dagers angrerett når leveringen starter. <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
+                <a class="btn" id="cta-lonn-topp" data-href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" role="link" tabindex="0" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
       </div>
+      <noscript><p class="fm278-noscript">JavaScript må være slått på for å kjøpe pakken.</p></noscript>
       <p class="fm243-eks"><a href="#fm228-eksempel">Se eksempel fra Excel-pakken ↓</a></p>
     </div>
   </section>
@@ -355,8 +396,8 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       </table>
       </div>
       <p class="note">Pakken viser alle tolv månedene, med bonus, ferietrekk, feriepenger og halv skatt i november eller desember. Endring av skattekort gjør du selv på skatteetaten.no.</p>
-      <div class="angre-boks"><label class="angre-label" for="angre-lonn-eks"><input type="checkbox" class="angre-samtykke" id="angre-lonn-eks" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
-            <a class="btn" id="cta-lonn-eks" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a>
+      <div class="angre-boks"><label class="angre-label" for="angre-lonn-eks"><input type="checkbox" class="angre-samtykke" id="angre-lonn-eks" required aria-required="true"><span>Jeg samtykker uttrykkelig til umiddelbar levering av det digitale innholdet og erkjenner at jeg mister 14 dagers angrerett når leveringen starter. <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
+            <a class="btn" id="cta-lonn-eks" data-href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" role="link" tabindex="0" target="_blank" rel="noopener">Kjøp Excel-pakken (199 kr)</a><noscript><span class="fm278-noscript">JavaScript må være slått på for å kjøpe pakken.</span></noscript>
       <p class="fm228-trygg">Engangskjøp, ikke abonnement · Vipps, kort eller Klarna hos Stripe · Rett etter betaling sendes du til en nedlastingsside · <a href="#kjop-lonn">Se hele innholdet</a></p>
     </section>
 
@@ -389,9 +430,9 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
         <li><code>LES_MEG.txt</code> – kort bruksanvisning</li>
       </ul>
       <p class="note">Standard .xlsx uten makroer. Testet i LibreOffice Calc. Du fyller bare ut de lyseblå cellene. Veiledende beregning for lønnstakere, ikke en skattemelding. Ingen garanti for skattebeløpet. Kontroller tallene hos <a href="https://www.skatteetaten.no/person/skatt/skattekort/bestille-endre/" rel="noopener">Skatteetaten</a>.</p>
-      <div class="angre-boks"><label class="angre-label" for="angre-lonn"><input type="checkbox" class="angre-samtykke" id="angre-lonn" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
+      <div class="angre-boks"><label class="angre-label" for="angre-lonn"><input type="checkbox" class="angre-samtykke" id="angre-lonn" required aria-required="true"><span>Jeg samtykker uttrykkelig til umiddelbar levering av det digitale innholdet og erkjenner at jeg mister 14 dagers angrerett når leveringen starter. <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
       <p class="cta-row">
-        <a class="btn" id="cta-lonn" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Lønn, Skatt &amp; Skattekort 2027 (199 kr)</a>
+        <a class="btn" id="cta-lonn" data-href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" role="link" tabindex="0" target="_blank" rel="noopener">Kjøp Lønn, Skatt &amp; Skattekort 2027 (199 kr)</a><noscript><span class="fm278-noscript">JavaScript må være slått på for å kjøpe pakken.</span></noscript>
       </p>
       <ul class="kjop-trygg">
         <li>Engangskjøp, ingen abonnement</li>
@@ -522,7 +563,9 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       var a = document.createElement("a");
       a.className = "btn";
       a.id = "cta-lonn-etter";
-      a.href = STRIPE;
+      a.setAttribute("data-href", STRIPE);
+      a.setAttribute("role", "link");
+      a.setAttribute("tabindex", "0");
       a.target = "_blank";
       a.rel = "noopener";
       a.textContent = "Kjøp Excel-pakken (199 kr)";
@@ -586,7 +629,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
 /* P1-3: kjøpslenker til Stripe krever avkrysset angrerett-samtykke ved den knappen. */
 (function () {
   "use strict";
-  var TEXT = "Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n).";
+  var TEXT = "Jeg samtykker uttrykkelig til umiddelbar levering av det digitale innholdet og erkjenner at jeg mister 14 dagers angrerett når leveringen starter.";
   var n = 0;
   function makeBox() {
     n += 1;
@@ -631,7 +674,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
     return null;
   }
   function ensureBoxes() {
-    var links = document.querySelectorAll('a[href*="buy.stripe.com"]');
+    var links = document.querySelectorAll('a[href*="buy.stripe.com"], a[data-href*="buy.stripe.com"]');
     for (var i = 0; i < links.length; i++) {
       var link = links[i];
       if (boxFor(link)) continue;
@@ -642,7 +685,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   function block(e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    var link = t.closest('a[href*="buy.stripe.com"]');
+    var link = t.closest('a[href*="buy.stripe.com"], a[data-href*="buy.stripe.com"]');
     if (!link) return;
     ensureBoxes();
     var box = boxFor(link);
@@ -656,6 +699,15 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
     }
     if (cb) cb.focus();
   }
+  /* Tastatur: kjøpsknapp uten href er ikke en vanlig lenke. Enter virker som et klikk. */
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    var t = e.target;
+    if (t && t.matches && t.matches('a[data-href*="buy.stripe.com"]') && !t.hasAttribute("href")) {
+      e.preventDefault();
+      t.click();
+    }
+  });
   document.addEventListener("click", block, true);
   document.addEventListener("auxclick", block, true);
   document.addEventListener("change", function (e) {
