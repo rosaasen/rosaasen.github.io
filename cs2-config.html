@@ -257,18 +257,19 @@ details p, details ul { max-width: 68ch; }
   <section class="hero">
     <p class="kicker">Counter-Strike 2 · Free tool</p>
     <h1>CS2 config tool: eDPI, 4:3 stretched, launch options and autoexec.cfg</h1>
+    <section class="fm248-topp" aria-label="CS2 Frametime Guide 2027">
+      <div class="fm248-boks fm268-salg">
+        <p class="fm268-price">CS2 Frametime Guide 2027 · 9 USD</p>
+        <p class="fm268-info">Optional paid guide for Windows 11: PDF guides (main guide in English) and a read-only diagnostic script. <a href="#guide">See full contents</a>.</p>
+        <p class="fm268-info fm268-withdrawal">Consumers normally have 14 days to withdraw. You lose this right only if digital delivery starts after your express consent and acknowledgment, and you receive confirmation. <a href="kjopsvilkar-en.html#angrerett" hreflang="en">Terms of Purchase</a>.</p>
+        <p class="fm268-info">The Terms of Service and Privacy Policy linked in Stripe checkout are in Norwegian. Read them in English: <a href="kjopsvilkar-en.html">Terms of Purchase</a> · <a href="personvern-en.html">Privacy Policy</a>.</p>
+            <a class="btn" id="cta-guide-topp" data-href="https://buy.stripe.com/3cI7sL0rz5xc7CJ2LG1Jm06" role="link" tabindex="0" target="_blank" rel="noopener noreferrer">Get the guide (9 USD)</a><noscript><span>JavaScript must be enabled to buy this pack.</span></noscript>
+        <p class="fm268-info fm268-currency">One-time payment in USD. Stripe checkout may show the price in USD or Norwegian kroner (NOK); conversion to NOK may include a currency conversion fee shown at checkout.</p>
+      </div>
+    </section>
     <p class="lead">Four small calculators that update as you type. Work out your eDPI and cm/360, set up stretched 4:3 without black bars, build a short launch options string and download a commented <code>autoexec.cfg</code>. Everything runs in your browser; nothing is sent anywhere.</p>
   </section>
 
-  <section class="fm248-topp" aria-label="CS2 Frametime Guide 2027">
-    <div class="fm248-boks fm268-salg">
-      <p class="fm268-price">CS2 Frametime Guide 2027 · 9 USD</p>
-      <p class="fm268-info">Optional paid guide for Windows 11: PDF guides (main guide in English) and a read-only diagnostic script. <a href="#guide">See full contents</a>.</p>
-      <p class="fm268-info fm268-currency">One-time payment in USD. Stripe checkout may show the price in USD or Norwegian kroner (NOK); conversion to NOK may include a currency conversion fee shown at checkout.</p>
-      <p class="fm268-info fm268-withdrawal">Consumers normally have 14 days to withdraw. You lose this right only if digital delivery starts after your express consent and acknowledgment, and you receive confirmation. <a href="kjopsvilkar-en.html#angrerett" hreflang="en">Terms of Purchase</a>.</p>
-          <a class="btn" id="cta-guide-topp" href="https://buy.stripe.com/3cI7sL0rz5xc7CJ2LG1Jm06" target="_blank" rel="noopener noreferrer">Get the guide (9 USD)</a>
-    </div>
-  </section>
 
 
   <!-- 1. eDPI -->
@@ -463,7 +464,7 @@ details p, details ul { max-width: 68ch; }
             <option value="0">0 (no cap)</option>
             <option value="240">240</option>
             <option value="300">300</option>
-            <option value="400" selected>400 (CS2 default)</option>
+            <option value="400" selected>400</option>
             <option value="500">500</option>
             <option value="600">600</option>
             <option value="custom">Custom…</option>
@@ -494,8 +495,8 @@ details p, details ul { max-width: 68ch; }
           <label for="vm">Viewmodel and bob</label>
           <select id="vm">
             <option value="none">Leave viewmodel as is</option>
-            <option value="classic" selected>Classic preset, older bob</option>
-            <option value="desktop">Desktop preset, older bob</option>
+            <option value="classic" selected>Classic viewmodel</option>
+            <option value="desktop">Desktop viewmodel</option>
           </select>
         </div>
       </div>
@@ -535,7 +536,8 @@ details p, details ul { max-width: 68ch; }
       <p><strong>Delivery:</strong> instant digital download after payment; Stripe redirects you to our download page. The receipt Stripe emails you does not contain the file or a download link. If you have paid and the file is missing, do not pay again. Write to <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a> with the product name and the email address you used at checkout. Nothing is shipped. Sold by ROSÅSEN AS, org.nr. 938 915 741.</p>
       <p class="purchase-details">Price: 9 USD, one-time payment. Stripe checkout may offer payment in US dollars (USD) or Norwegian kroner (NOK). Conversion to NOK may include a currency conversion fee, which is shown at checkout.</p>
       <p class="purchase-details">Consumers normally have a 14-day right of withdrawal. For digital content, this right is lost only if delivery starts after your express consent and acknowledgment that the right is lost, and you receive confirmation. <a href="kjopsvilkar-en.html#angrerett" hreflang="en">Terms of Purchase</a>.</p>
-      <p><a class="btn" id="cta-guide" href="https://buy.stripe.com/3cI7sL0rz5xc7CJ2LG1Jm06" target="_blank" rel="noopener noreferrer">Get CS2 Frametime Guide 2027 (9 USD)</a></p>
+      <p class="fm268-info">The Terms of Service and Privacy Policy linked in Stripe checkout are in Norwegian. Read them in English: <a href="kjopsvilkar-en.html">Terms of Purchase</a> · <a href="personvern-en.html">Privacy Policy</a>.</p>
+      <p><a class="btn" id="cta-guide" data-href="https://buy.stripe.com/3cI7sL0rz5xc7CJ2LG1Jm06" role="link" tabindex="0" target="_blank" rel="noopener noreferrer">Get CS2 Frametime Guide 2027 (9 USD)</a><noscript><span>JavaScript must be enabled to buy this pack.</span></noscript></p>
     </div>
   </section>
 
@@ -891,7 +893,6 @@ details p, details ul { max-width: 68ch; }
         L.push("viewmodel_offset_y 2");
         L.push("viewmodel_offset_z -2");
       }
-      L.push("cl_usenewbob 0   // older, flatter weapon bob while moving");
     }
     L.push("");
     L.push("// --- Binds ---");
@@ -1003,5 +1004,17 @@ details p, details ul { max-width: 68ch; }
 })();
 </script>
 <script src="hjelpebot.js" defer></script>
+<script>
+/* Space aktiverer kjøpsknappen på samme vilkår som klikk og Enter. */
+document.addEventListener("keydown", function (e) {
+  if (e.key !== " " && e.key !== "Spacebar") return;
+  var a = e.target;
+  if (!a || !a.matches || !a.matches('a[data-href*="buy.stripe.com"]')) return;
+  e.preventDefault();
+  if (e.repeat) return;
+  var cb = document.getElementById(a.getAttribute("aria-describedby") || "");
+  if (cb && cb.checked && a.getAttribute("href") && a.getAttribute("data-href")) a.click();
+});
+</script>
 </body>
 </html>
