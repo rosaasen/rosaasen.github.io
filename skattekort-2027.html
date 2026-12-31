@@ -156,6 +156,15 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   .hero .lead.fm276-svar { font-size: .86rem; line-height: 1.32; }
   .fm210-gratis { display: none; }
 }
+/* FM-278: kompakt topp og veiledende resultat. */
+.fm278-veiledende { font-size: .86rem !important; line-height: 1.3; color: var(--ink); margin: 0 0 .5rem !important; }
+@media (max-width: 40rem) {
+  .fm272-info { margin: .1rem 0 0 !important; }
+  .fm222-kjoprad.fm243-kjop { margin-top: .25rem; padding-top: .3rem; }
+  #r-skatt { font-size: 1.25rem; line-height: 1.25; }
+  .fm228-tilbud { margin-top: .6rem; padding: .6rem .75rem; }
+  .fm228-tilbud .fm277-innhold { font-size: .92rem; line-height: 1.3; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -190,7 +199,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       "name": "Hva regner kalkulatoren ut?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Årsoverslag for skatt med trinnskatt og trygdeavgift, skattetrekk fordelt på 10,5 trekkmåneder og 6G-grensen, for 2027 og 2026. Tallene er veiledende."
+        "text": "Årsoverslag for skatt med trinnskatt og trygdeavgift, skattetrekk fordelt på 10,5 trekkmåneder og 6G-grensen, for 2027 og 2026. Tallene er veiledende estimater uten garanti. Kontroller tallene hos Skatteetaten."
       }
     },
     {
@@ -263,7 +272,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
     <p class="kicker">Skatt 2027</p>
     <h1>Skattekort 2027 og 6G</h1>
     <div class="lead fm276-svar" id="fm276-svar">
-      <p>Skattekortet er et elektronisk dokument som viser hvor mye skatt arbeidsgiveren din skal trekke av lønnen. Skattekortet for 2027 ble tilgjengelig 15. desember 2026 og brukes første gang i januar 2027.</p>
+      <p>Skattekortet viser hvor mye skatt arbeidsgiveren din skal trekke av lønnen. Skattekortet for 2027 ble tilgjengelig 15. desember 2026 og brukes første gang i januar 2027.</p>
       <p>Du ser og endrer det ved å logge inn hos <a href="https://www.skatteetaten.no/person/skatt/skattekort/bestille-endre/" rel="noopener">Skatteetaten</a>. <a href="#form-skatt">Den gratis kalkulatoren</a> regner ut skatt og trekk for 2027, så du kan sammenligne med skattekortet ditt.</p>
     </div>
   </section>
@@ -271,7 +280,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   <section class="fm210-topp" aria-label="Gratis kalkulator og Excel-pakken">
     <div class="fm210-boks">
       <p class="fm210-gratis"><a href="#form-skatt">Gratis kalkulator: regn ut skatt og trekk for 2027 ↓</a></p>
-        <p class="fm272-info"><span class="fm272-lang">Betalt Excel-pakke (199 kr): du får en Excel-arbeidsbok med skattekort-sjekk og lønn måned for måned, og en bruksanvisning. Rett etter betaling sendes du til en nedlastingsside.</span><span class="fm272-kort">Betalt Excel-pakke (199 kr): arbeidsbok med skattekort-sjekk og bruksanvisning. Rett etter betaling sendes du til en nedlastingsside.</span></p>
+        <p class="fm272-info"><span class="fm272-lang">Betalt Excel-pakke: arbeidsbok med skattekort-sjekk, lønn måned for måned og bruksanvisning. Rett etter betaling sendes du til en nedlastingsside.</span><span class="fm272-kort">Betalt Excel-pakke (199 kr): arbeidsbok med skattekort-sjekk og bruksanvisning. Rett etter betaling sendes du til en nedlastingsside.</span></p>
       <div class="fm222-kjoprad fm243-kjop">
         <p class="fm210-navn">Excel-pakken: skattekort-sjekk og måned for måned · <span class="fm210-pris" id="fm243-pris">199 kr</span></p>
         <div class="angre-boks"><label class="angre-label" for="angre-lonn-topp"><input type="checkbox" class="angre-samtykke" id="angre-lonn-topp" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
@@ -283,7 +292,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
 
   <section class="tool" aria-labelledby="h-kalk">
     <h2 id="h-kalk">Kalkulator</h2>
-    <p class="fm222-kalkintro">Legg inn lønn og eventuelle fradrag. Satsene er de samme som i ENK vs. AS-kalkulatoren.</p>
+    <p class="fm222-kalkintro">Legg inn lønn og eventuelle fradrag. Kalkulatoren gir et veiledende estimat, uten garanti for skattebeløpet. Kontroller tallene hos <a href="https://www.skatteetaten.no/person/skatt/skattekort/bestille-endre/" rel="noopener">Skatteetaten</a>.</p>
     <form id="form-skatt" novalidate>
       <label for="year">Inntektsår</label>
       <select id="year" name="year">
@@ -319,8 +328,8 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
     </form>
     <div id="ut-skatt" class="result" role="status" aria-live="polite" hidden></div>
     <section class="fm228-eks" id="fm228-eksempel" aria-labelledby="h-fm228-eks">
-      <h2 id="h-fm228-eks">Eksempel fra Excel-pakken: trekker skattekortet riktig?</h2>
-      <p>Den gratis kalkulatoren gir årsskatt og et estimat av trekket. Den spør ikke hva skattekortet ditt faktisk trekker. Excel-pakken sammenligner beregnet skatt med trekket ditt og viser forventet restskatt eller penger tilbake, og hvilken trekkprosent som gir riktig skatt.</p>
+      <h2 id="h-fm228-eks">Eksempel fra Excel-pakken: sammenlign med skattekortet ditt</h2>
+      <p>Den gratis kalkulatoren gir årsskatt og et estimat av trekket. Den spør ikke hva skattekortet ditt faktisk trekker. Excel-pakken sammenligner beregnet skatt med trekket ditt og viser et estimat av restskatt eller penger tilbake og en veiledende trekkprosent.</p>
       <p class="note">Eksempelet står i bruksanvisningen i pakken og er regnet på nytt i LibreOffice Calc 26.12.2026: inntektsår 2027, årslønn 600 000 kr, feriepenger 61 200 kr, gjeldsrenter 80 000 kr, 35 km én vei til jobb, 230 arbeidsdager, skattekort med 32 % trekk, halv skatt i desember.</p>
       <div class="tablewrap">
       <table class="fm228-diff">
@@ -330,7 +339,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
           <tr><th scope="row">Reisefradrag (35 km én vei)</th><td class="n">18 590 kr</td></tr>
           <tr><th scope="row">Trekk i året med 32 %</th><td class="n">168 615 kr</td></tr>
           <tr class="fm228-svar"><th scope="row">Resultat</th><td class="n">45 076 kr tilbake</td></tr>
-          <tr class="fm228-svar"><th scope="row">Trekkprosent som gir riktig skatt</th><td class="n">23,4 %</td></tr>
+          <tr class="fm228-svar"><th scope="row">Veiledende trekkprosent</th><td class="n">23,4 %</td></tr>
         </tbody>
       </table>
       </div>
@@ -357,7 +366,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       <p class="kjop-pris"><strong>199 kr</strong> · engangskjøp, ingen abonnement</p>
       <h3>Dette gjør Excel-pakken som den gratis kalkulatoren ikke gjør</h3>
       <ul>
-        <li>Skattekort-sjekk: skriv inn trekkprosenten på skattekortet ditt, og få forventet restskatt eller penger tilbake og trekkprosenten som gir riktig skatt. Har du lønnsslipp, kan du legge inn forskuddstrekk betalt hittil og antall utbetalinger.</li>
+        <li>Skattekort-sjekk: skriv inn trekkprosenten på skattekortet ditt, og få et estimat av restskatt eller penger tilbake og en veiledende trekkprosent. Har du lønnsslipp, kan du legge inn forskuddstrekk betalt hittil og antall utbetalinger.</li>
         <li>Måned for måned januar–desember: månedslønn, bonus, ferietrekk, trekkfrie feriepenger, forskuddstrekk og netto utbetalt, med halv skatt i november eller desember.</li>
         <li>Pendler- og reisefradrag regnet fra km én vei, arbeidsdager, bom/ferge og besøksreiser, med skattebesparelsen. Fradraget går automatisk inn i skatteberegningen.</li>
         <li>Fradrag hver for seg: gjeldsrenter, fagforeningskontingent (begrenset til maksbeløpet), foreldrefradrag etter antall barn og andre fradrag.</li>
@@ -372,14 +381,14 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
             <li><code>Oversikt</code> – nøkkeltall for valgt år, skattekort-sjekk og to diagrammer</li>
             <li><code>Inndata_og_Skatt</code> – lønn, feriepenger, fradrag og full skatteberegning med trinnskatt trinn 1–5</li>
             <li><code>Pendler_og_Reise</code> – reisefradrag for pendlere, som går automatisk inn i skatteberegningen</li>
-            <li><code>Manedslonn_og_Ferie</code> – utbetalt lønn januar–desember med ferietrekk, feriepenger og halv skatt, og skattekort-sjekk med anbefalt trekkprosent</li>
+            <li><code>Manedslonn_og_Ferie</code> – utbetalt lønn januar–desember med ferietrekk, feriepenger og halv skatt, og skattekort-sjekk med veiledende trekkprosent</li>
             <li><code>Satser_2026_2027</code> – satser for 2026 og 2027 med kilde og dato</li>
           </ul>
         </li>
         <li><code>Bruksanvisning_Lonn_Skatt_og_Skattekort_2027.pdf</code> – bruksanvisning på 2 sider med satser og kilder</li>
         <li><code>LES_MEG.txt</code> – kort bruksanvisning</li>
       </ul>
-      <p class="note">Standard .xlsx uten makroer. Testet i LibreOffice Calc. Du fyller bare ut de lyseblå cellene. Veiledende beregning for lønnstakere, ikke en skattemelding.</p>
+      <p class="note">Standard .xlsx uten makroer. Testet i LibreOffice Calc. Du fyller bare ut de lyseblå cellene. Veiledende beregning for lønnstakere, ikke en skattemelding. Ingen garanti for skattebeløpet. Kontroller tallene hos <a href="https://www.skatteetaten.no/person/skatt/skattekort/bestille-endre/" rel="noopener">Skatteetaten</a>.</p>
       <div class="angre-boks"><label class="angre-label" for="angre-lonn"><input type="checkbox" class="angre-samtykke" id="angre-lonn" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
       <p class="cta-row">
         <a class="btn" id="cta-lonn" href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" target="_blank" rel="noopener">Kjøp Lønn, Skatt &amp; Skattekort 2027 (199 kr)</a>
@@ -437,7 +446,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   <section class="faq" aria-labelledby="h-faq">
     <h2 id="h-faq">Spørsmål om skattekort 2027</h2>
     <details><summary>Er kalkulatoren gratis?</summary><p>Ja. Kalkulatoren er gratis og regner i nettleseren din, uten innlogging.</p></details>
-    <details><summary>Hva regner kalkulatoren ut?</summary><p>Årsoverslag for skatt med trinnskatt og trygdeavgift, skattetrekk fordelt på 10,5 trekkmåneder og 6G-grensen, for 2027 og 2026. Tallene er veiledende.</p></details>
+    <details><summary>Hva regner kalkulatoren ut?</summary><p>Årsoverslag for skatt med trinnskatt og trygdeavgift, skattetrekk fordelt på 10,5 trekkmåneder og 6G-grensen, for 2027 og 2026. Tallene er veiledende estimater uten garanti. Kontroller tallene hos Skatteetaten.</p></details>
     <details><summary>Kan jeg endre skattekortet her?</summary><p>Nei. Skattekortet endrer du selv på skatteetaten.no.</p></details>
     <details><summary>Hva koster Excel-pakken?</summary><p>199 kr, engangsbetaling. Du får en arbeidsbok med fem faner, bruksanvisning (PDF) og LES_MEG.txt. Du betaler i Stripe Checkout. Rett etter betaling sendes du til en nedlastingsside.</p></details>
   </section>
@@ -494,12 +503,22 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       d.id = "fm228-tilbud";
       var p1 = document.createElement("p");
       p1.className = "fm228-t";
-      p1.textContent = "Trekker skattekortet ditt riktig i " + year + "?";
+      p1.textContent = "Sammenlign med skattekortet ditt for " + year;
       var p2 = document.createElement("p");
       p2.textContent = "Kalkulatoren har regnet " + skatt + " i skatt" + (netto ? " og " + netto + " netto i en vanlig måned" : "") + ". Den vet ikke hva skattekortet ditt faktisk trekker.";
       var ul = document.createElement("p");
       ul.className = "fm277-innhold";
-      ul.textContent = "Excel-pakken (199 kr): skattekort-sjekk med restskatt eller penger tilbake, og lønn måned for måned.";
+      ul.textContent = "Excel-pakken (199 kr): estimat av restskatt eller penger tilbake, og lønn måned for måned.";
+      var veiledende = document.createElement("p");
+      veiledende.className = "fm278-veiledende";
+      veiledende.id = "fm278-veiledende-resultat";
+      veiledende.appendChild(document.createTextNode("Veiledende estimat, uten garanti. Kontroller tallene hos "));
+      var sl = document.createElement("a");
+      sl.href = "https://www.skatteetaten.no/person/skatt/skattekort/bestille-endre/";
+      sl.rel = "noopener";
+      sl.textContent = "Skatteetaten";
+      veiledende.appendChild(sl);
+      veiledende.appendChild(document.createTextNode("."));
       var a = document.createElement("a");
       a.className = "btn";
       a.id = "cta-lonn-etter";
@@ -514,7 +533,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       mer.className = "fm228-mer";
       mer.href = "#fm228-eksempel";
       mer.textContent = "Se eksempel fra pakken ↓";
-      d.appendChild(p1); d.appendChild(ul); d.appendChild(a); d.appendChild(p3); d.appendChild(mer);
+      d.appendChild(veiledende); d.appendChild(p1); d.appendChild(ul); d.appendChild(a); d.appendChild(p3); d.appendChild(mer);
       return d;
     }
     var busy = false;
@@ -531,11 +550,11 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
           return;
         }
         var netto = txt("r-netto-mnd");
-        var s = "Du har regnet ut " + m[2] + " i skatt for " + m[1];
+        var s = "Estimert skatt: " + m[2] + " for " + m[1];
         if (netto) s += ". Netto utbetalt i en vanlig måned er " + netto;
         var trinn = txt("r-trinn");
         if (trinn) s += ", og trinnskatten er " + trinn;
-        s += ". Excel-pakken sjekker i tillegg om skattekortet ditt trekker riktig, og viser forventet restskatt eller penger tilbake og trekkprosenten som gir riktig skatt.";
+        s += ". Excel-pakken gir i tillegg et veiledende estimat av restskatt eller penger tilbake og en veiledende trekkprosent, basert på tallene du legger inn.";
         if (dyn.textContent !== s) dyn.textContent = s;
         var head = document.getElementById("r-skatt");
         if (head && (!old || old.previousElementSibling !== head)) {
