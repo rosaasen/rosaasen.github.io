@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>ada-pay-widget: static Preprod demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+<header>
+  <p class="badge">STATIC PREPROD DEMO</p>
+  <h1>ada-pay-widget</h1>
+  <p>The real <code>&lt;ada-pay-widget&gt;</code> element running against an in-browser mock of the server API. There is no backend and no chain lookup: payments, confirmations, receipts and refunds are simulated, and the exchange rate is fixed. Widget labels are in Norwegian.</p>
+  <p class="warn">Do not send tADA to the address shown. It is a placeholder that nobody holds a key for.</p>
+  <p><a href="https://github.com/rosaasen/ada-pay-widget">Source on GitHub</a></p>
+</header>
+<section id="merchant-kit" aria-labelledby="kit-title">
+  <h2 id="kit-title">ADA Pay Merchant Kit v1 — $19 USD</h2>
+  <p class="muted">One-time purchase, instant digital ZIP download. Sold by ROSÅSEN AS.</p>
+  <p class="kit-warn"><strong>Preprod / Cardano testnet only — mainnet is not supported</strong> (hard-blocked in code).</p>
+  <p>The ZIP contains:</p>
+  <ul class="kit-list">
+    <li>Full TypeScript source (<code>&lt;ada-pay-widget&gt;</code> + Koios Preprod backend + offline E2E tests)</li>
+    <li>Copy-paste embed snippet (<code>examples/embed-snippet.html</code>)</li>
+    <li>HMAC-SHA256 webhook receiver example (<code>examples/webhook-receiver.mjs</code>)</li>
+    <li><code>.env.example</code></li>
+    <li><code>PREPROD-TO-MAINNET.md</code> checklist</li>
+    <li><strong>MIT license</strong></li>
+  </ul>
+  <div class="kit-consent"><label for="kit-consent"><input type="checkbox" id="kit-consent" required aria-required="true"><span>I expressly consent to immediate delivery of the digital content and acknowledge that I lose my 14-day right of withdrawal once delivery begins.</span></label><p id="kit-consent-error" role="alert" hidden>Check this box before going to payment.</p></div>
+  <p class="kit-cta"><a class="kit-buy" id="kit-buy" data-href="https://buy.stripe.com/4gMeVd3DL0cS5uBfys1Jm0a" role="link" tabindex="0" aria-disabled="true" aria-describedby="kit-consent" target="_blank" rel="noopener">Buy ADA Pay Merchant Kit v1 — $19 USD</a><noscript><span>JavaScript must be enabled to buy this pack.</span></noscript></p>
+  <p class="muted">Payment and download are handled by Stripe Checkout, which opens in a new tab. Estimate network fees first with the <a href="https://rosaasen.github.io/cardano-fee-staking-calculator.html">Cardano fee and staking calculator</a>.</p>
+  <p class="muted">Terms: <a href="https://rosaasen.github.io/kjopsvilkar-en.html">Terms of Purchase</a>. Section 6 has an exception for files delivered with their own open-source license, such as the MIT license in this kit: the license file applies. If you check the box above, you consent to immediate delivery and waive the 14-day right of withdrawal once delivery begins.</p>
+</section>
+<nav id="products" aria-label="Products"></nav>
+<main>
+  <section aria-label="Checkout"><div id="checkout"></div></section>
+  <section aria-label="Seller side">
+    <h2>Transaction metadata (CIP-30, label 674)</h2>
+    <pre id="metadata">-</pre>
+    <h2>Manual review</h2>
+    <p>Payments that do not match exactly are never approved automatically. Use "Simuler avvik" in the widget to create a case.</p>
+    <ul id="review"></ul>
+    <p id="review-empty" class="muted">No open cases.</p>
+    <h2>Webhook events (simulated)</h2>
+    <ul id="log"></ul>
+    <p id="log-empty" class="muted">No events yet.</p>
+  </section>
+</main>
+<section id="builder" aria-labelledby="builder-title">
+  <h2 id="builder-title">Copy-paste embed builder</h2>
+  <p>Fill in your values and copy the snippet into your product page. The price is not part of the snippet: the server owns it, so a visitor cannot change it. Put the product line in your server catalogue. This project runs on Cardano <strong>Preprod</strong> only.</p>
+  <div class="builder">
+    <div class="fields">
+      <label>API base URL<input id="b-api" type="url" value="https://pay.example.com" spellcheck="false" autocomplete="off"></label>
+      <label>Product ID<input id="b-id" value="pdf-guide" spellcheck="false" autocomplete="off" maxlength="64"></label>
+      <label>Amount (NOK)<input id="b-amount" inputmode="decimal" value="99" autocomplete="off"></label>
+      <label>Product title<input id="b-title" value="PDF guide" autocomplete="off" maxlength="80"></label>
+      <label>Theme<select id="b-theme"><option value="light">light</option><option value="dark">dark</option></select></label>
+      <label>Wallet button label<input id="b-label" value="Pay with Cardano wallet" autocomplete="off" maxlength="60"></label>
+      <p id="b-error" class="warn" role="alert" hidden></p>
+    </div>
+    <div class="output">
+      <h3>HTML for your page</h3>
+      <pre><code id="b-snippet"></code></pre>
+      <p class="copy"><button type="button" id="b-copy">Copy snippet</button> <span id="b-copied" role="status"></span></p>
+      <h3>Server catalogue entry</h3>
+      <pre><code id="b-product"></code></pre>
+    </div>
+    <div class="preview">
+      <h3>Preview (simulated, fixed rate)</h3>
+      <p class="muted">The wallet button label shows in the wallet box of the widget.</p>
+      <div id="b-preview"></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>Paid setup and integration (storefront integration, escrow and receipt setup, mainnet adaptation) is offered by ROSÅSEN AS. Open an issue at <a href="https://github.com/rosaasen/ada-pay-widget/issues">github.com/rosaasen/ada-pay-widget/issues</a> or contact <a href="https://github.com/rosaasen">@rosaasen</a>.</p>
+  <p class="muted">MIT license. Copyright (c) 2026 ROSÅSEN AS.</p>
+</footer>
+<script src="./ada-pay-widget.js"></script>
+<script src="./demo.js"></script>
+</body>
+</html>
