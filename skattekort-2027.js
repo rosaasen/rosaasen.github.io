@@ -86,11 +86,12 @@
       if (business === 0) { trygdLonn = trygd(pi, t.trygdLonn, t); trygdTotal = trygdLonn; }
       else if (salary === 0) { trygdNaering = trygd(pi, t.trygdNaering, t); trygdTotal = trygdNaering; }
       else {
-        // Blandet inntekt: samlet trygdeavgift fordeles etter andel lønn/næring (forenklet).
-        var rl = trygd(pi, t.trygdLonn, t), rn = trygd(pi, t.trygdNaering, t);
-        trygdLonn = rl * salary / pi;
-        trygdNaering = rn * business / pi;
-        trygdTotal = trygdLonn + trygdNaering;
+        // Blandet inntekt: full avgift per inntektstype, deretter felles 25 %-tak.
+        var fullLonn = salary * t.trygdLonn, fullNaering = business * t.trygdNaering;
+        var full = fullLonn + fullNaering;
+        trygdTotal = Math.min(full, Math.max(0, pi - t.nedre) * t.opptrapping);
+        trygdLonn = full > 0 ? trygdTotal * fullLonn / full : 0;
+        trygdNaering = trygdTotal - trygdLonn;
       }
     }
     var total = skattAlm + trinn.sum + trygdTotal;
