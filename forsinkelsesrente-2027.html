@@ -203,6 +203,13 @@ h1, h2, h3, .seo-stat, .seo-out, .sources, .tool label { overflow-wrap: anywhere
 <script>
       function fmt2(n){return n.toLocaleString("nb-NO",{minimumFractionDigits:2,maximumFractionDigits:2})+" kr";}
       function calcFors(){
+        if(!document.getElementById("fr-forfall").value || !document.getElementById("fr-betalt").value){
+          document.getElementById("fo-dager").textContent = "–";
+          document.getElementById("fo-rente").textContent = "–";
+          document.getElementById("fo-komp").textContent = "–";
+          document.getElementById("fo-tot").textContent = "Fyll inn begge datoene.";
+          return;
+        }
         var belop = Math.max(0, Number(document.getElementById("fr-belop").value)||0);
         var satsInput = document.getElementById("fr-sats").value.trim();
     var sats = satsInput === "" ? 12.5 : Math.max(0, Number(satsInput));
@@ -218,7 +225,7 @@ h1, h2, h3, .seo-stat, .seo-out, .sources, .tool label { overflow-wrap: anywhere
     var frVed = function(t){var x=frSatser[0];frSatser.forEach(function(r){if(frUtc(r[0])<=t)x=r;});return x;};
     if(dager > 0){
     rente = 0;
-    var frStart=frUtc(frFra),frSlutt=frUtc(frTil),frKutt=[frStart,frSlutt];
+    var frStart=frUtc(frFra)+86400000,frSlutt=frUtc(frTil)+86400000,frKutt=[frStart,frSlutt];
     frSatser.forEach(function(r){var t=frUtc(r[0]);if(t>frStart&&t<frSlutt&&frKutt.indexOf(t)<0)frKutt.push(t);});
     for(var frY=new Date(frStart).getUTCFullYear()+1;frY<=new Date(frSlutt).getUTCFullYear();frY++){
     var frNytt=Date.UTC(frY,0,1);if(frNytt>frStart&&frNytt<frSlutt&&frKutt.indexOf(frNytt)<0)frKutt.push(frNytt);

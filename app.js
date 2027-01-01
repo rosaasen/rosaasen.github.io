@@ -277,16 +277,21 @@ const PRODUCTS = {
     var nettoLonn = S - skattLonn(S, t);
     var divRate = t.selskap * t.oppjustering;
     var behov = Math.max(0, W - nettoLonn);
-    var utbytte = Math.min(etter, behov / (1 - divRate));
-    var nettoUtbytte = utbytte * (1 - divRate);
+    var ubrukt = Math.max(0, t.personfradrag - Math.max(0, S - Math.min(S * t.minstPct, t.minstMaks)));
+    var skattefrittUtbytte = ubrukt / t.oppjustering;
+    var bruttoBehov = behov <= skattefrittUtbytte ? behov : skattefrittUtbytte + (behov - skattefrittUtbytte) / (1 - divRate);
+    var utbytte = Math.min(etter, bruttoBehov);
+    var utbytteskatt = Math.max(0, utbytte * t.oppjustering - ubrukt) * t.selskap;
+    var nettoUtbytte = utbytte - utbytteskatt;
     var beholdt = etter - utbytte;
     var privat = nettoLonn + nettoUtbytte;
     return {
       lonn: S, aga: aga, selskapsskatt: selskapsskatt, utbytte: utbytte,
-      nettoLonn: nettoLonn, nettoUtbytte: nettoUtbytte,
+      nettoLonn: nettoLonn, nettoUtbytte: nettoUtbytte, utbytteskatt: utbytteskatt,
+      restPersonfradrag: Math.max(0, ubrukt - utbytte * t.oppjustering),
       privat: privat, beholdt: beholdt, total: privat + beholdt,
       dekket: privat >= W - 1,
-      skatt: aga + selskapsskatt + skattLonn(S, t) + utbytte * divRate
+      skatt: aga + selskapsskatt + skattLonn(S, t) + utbytteskatt
     };
   }
 
@@ -356,8 +361,10 @@ const PRODUCTS = {
 
     var diff = as.total - enk.total;
     // M1: beholdt overskudd i AS er bare skattlagt med 22 %. Tas det ut som utbytte senere, kommer 37,84 % utbytteskatt.
-    var latentUtbytteskatt = as.beholdt * DIVRATE;
-    var asEtterUtbytte = as.privat + as.beholdt * (1 - DIVRATE);
+    var minstLonn = Math.min(as.lonn * t.minstPct, t.minstMaks);
+    var ubruktPersonfradrag = Math.max(0, t.personfradrag - Math.max(0, as.lonn - minstLonn));
+    var latentUtbytteskatt = Math.max(0, as.beholdt * t.oppjustering - as.restPersonfradrag) * t.selskap;
+    var asEtterUtbytte = as.privat + as.beholdt - latentUtbytteskatt;
     as.latentUtbytteskatt = latentUtbytteskatt;
     as.totalEtterUtbytte = asEtterUtbytte;
     var diffEtter = asEtterUtbytte - enk.total;
@@ -402,7 +409,7 @@ const PRODUCTS = {
       reasons.push("Samlet verdi før utbytteskatt på det som står igjen i AS (privat uttak + det som blir stående): ENK " + krTxt(enk.total) + " kr, AS " + krTxt(as.total) + " kr.");
     }
     // M1: alltid vis verdien etter senere utbytteskatt.
-    reasons.push("Hvis det som står igjen i AS tas ut som utbytte senere (37,84 % utbytteskatt, uten skjermingsfradrag): AS " + krTxt(asEtterUtbytte) + " kr mot ENK " + krTxt(enk.total) + " kr" +
+    reasons.push("Hvis det som står igjen i AS tas ut som utbytte senere (37,84 % utbytteskatt, etter ubrukt personfradrag og uten skjermingsfradrag): AS " + krTxt(asEtterUtbytte) + " kr mot ENK " + krTxt(enk.total) + " kr" +
       (Math.abs(diffEtter) < 0.5 ? " (likt)." : ", altså " + krTxt(Math.abs(diffEtter)) + " kr " + (diffEtter > 0 ? "mer" : "mindre") + " i AS.") +
       " I ENK er alt ferdig beskattet privat.");
     if (rec === "AS" && diffEtter < -10000) {
@@ -586,7 +593,7 @@ const PRODUCTS = {
         ["Til privat etter skatt", kr(k.privat), kr(a.privat)],
         ["Blir stående etter skatt", kr(k.beholdt), kr(a.beholdt)],
         ["Samlet verdi før utbytteskatt på det som står igjen i AS", kr(k.total), kr(a.total)],
-        ["Latent utbytteskatt 37,84 % på det som står igjen i AS", "– (ferdig beskattet privat)", kr(a.latentUtbytteskatt)],
+        ["Latent utbytteskatt på det som står igjen i AS (37,84 %, etter ubrukt personfradrag)", "– (ferdig beskattet privat)", kr(a.latentUtbytteskatt)],
         ["Samlet verdi hvis beholdt i AS tas ut som utbytte senere", kr(k.total), kr(a.totalEtterUtbytte)],
         ["Ønsket uttak dekket", k.dekket ? "Ja" : "Nei", a.dekket ? "Ja" : "Nei"],
         ["Sykepenger", "80 % fra dag 17", "100 % fra dag 1 av lønnen (som ansatt)"],
