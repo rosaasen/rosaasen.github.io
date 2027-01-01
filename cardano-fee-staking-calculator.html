@@ -131,6 +131,7 @@
 .fm248-boks.fm268-salg > p.fm268-info { grid-column: 1 / -1; }
 .fm248-boks.fm268-salg > .btn { grid-column: 1 / -1; margin-top: .25rem; justify-self: start; }
 </style>
+<noscript><style>a[data-href*="buy.stripe.com"]{opacity:.5;cursor:not-allowed}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -159,7 +160,7 @@
         <p class="fm268-info fm268-withdrawal">Consumers normally have 14 days to withdraw. You lose this right only if digital delivery starts after your express consent and acknowledgment, and you receive confirmation. <a href="kjopsvilkar-en.html#angrerett" hreflang="en">Terms of Purchase</a>.</p>
         <p class="fm268-info">The Terms of Service and Privacy Policy linked in Stripe checkout are in Norwegian. Read them in English: <a href="kjopsvilkar-en.html">Terms of Purchase</a> · <a href="personvern-en.html">Privacy Policy</a>.</p>
             <a class="btn" id="cta-kit-topp" data-href="https://buy.stripe.com/4gMeVd3DL0cS5uBfys1Jm0a" role="link" tabindex="0" target="_blank" rel="noopener noreferrer">Buy the Preprod kit (19 USD)</a><noscript><span>JavaScript must be enabled to buy this pack.</span></noscript>
-        <p class="fm268-info ab49-get"><strong>For 19 USD you get:</strong> TypeScript source and the &lt;ada-pay-widget&gt; checkout, webhook examples, demo, tests, README.md and MIT LICENSE.</p>
+        <p class="fm268-info ab49-get"><strong>For 19 USD you get:</strong> TypeScript source and the &lt;ada-pay-widget&gt; checkout, webhook examples, demo, tests, README.md and MIT LICENSE. Requires Node.js 24 or later and internet access for <code>npm ci</code>.</p>
         <p class="fm268-info fm268-currency">One-time payment in USD. Stripe checkout may show the price in USD or Norwegian kroner (NOK); conversion to NOK may include a currency conversion fee shown at checkout.</p>
       </div>
     </section>
@@ -271,13 +272,14 @@
       <div class="card">
         <h3>ADA Pay Merchant Kit v1</h3>
         <p><strong>19 USD one-time.</strong> A Cardano <strong>Preprod (testnet)</strong> merchant starter kit, MIT license: <code>&lt;ada-pay-widget&gt;</code> checkout element, HMAC-SHA256 webhook verifier, SQLite invoice state, SHA-256 receipt UI and an offline E2E test suite.</p>
-        <p>Mainnet is not included and is blocked in code. Widget labels and server messages are in Norwegian. No real wallet has been tested.</p>
+        <p>Mainnet is not included and is blocked in code. Requires Node.js 24 or later and internet access for <code>npm ci</code>. Widget labels and server messages are in Norwegian. No real wallet has been tested.</p>
         <p><strong>You get:</strong> a ZIP file (about 307 kB) with TypeScript source, an English README and a Preprod-to-Mainnet guide (mainnet changes are yours to make and test). <strong>Delivery:</strong> digital download after payment; Stripe redirects you to our download page. The receipt Stripe emails you does not contain the file or a download link. If you have paid and the file is missing, do not pay again. Write to <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a> with the product name and the email address you used at checkout. Nothing is shipped. Sold by ROSÅSEN AS, org.nr. 938 915 741.</p>
         <p>Consumers normally have a 14-day right of withdrawal. For digital content, this right is lost only if delivery starts after your express consent and acknowledgment that the right is lost, and you receive confirmation. <a href="kjopsvilkar-en.html#angrerett" hreflang="en">Terms of Purchase</a>.</p>
         <p class="purchase-details">Price: 19 USD, one-time payment. Stripe checkout may offer payment in US dollars (USD) or Norwegian kroner (NOK). Conversion to NOK may include a currency conversion fee, which is shown at checkout.</p>
         <p class="fm268-info">The Terms of Service and Privacy Policy linked in Stripe checkout are in Norwegian. Read them in English: <a href="kjopsvilkar-en.html">Terms of Purchase</a> · <a href="personvern-en.html">Privacy Policy</a>.</p>
         <div><a class="btn" id="cta-kit" data-href="https://buy.stripe.com/4gMeVd3DL0cS5uBfys1Jm0a" role="link" tabindex="0" target="_blank" rel="noopener noreferrer">Buy the Preprod kit (19 USD)</a><noscript><span>JavaScript must be enabled to buy this pack.</span></noscript></div>
         <p><a href="https://rosaasen.github.io/ada-pay-widget/">Try the open-source widget demo</a></p>
+        <p>Most of the TypeScript source is also available free under MIT in the <a href="https://github.com/rosaasen/ada-pay-widget">public ada-pay-widget repository</a>. This kit also includes the webhook receiver and embed examples in <code>examples/</code> and a Preprod-to-Mainnet guide.</p>
       </div>
     </div>
   </section>

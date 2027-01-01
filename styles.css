@@ -171,6 +171,9 @@ p, li { text-wrap: pretty; }
     -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); mask-image: linear-gradient(90deg, #000 90%, transparent); }
   .top nav a { white-space: nowrap; flex: none; }
   .top nav a:last-child { margin-right: 2rem; }
+  body:has(main.legal) .top nav { flex-wrap: wrap; overflow-x: visible; -webkit-mask-image: none; mask-image: none; }
+  body:has(main.legal) .top nav a { white-space: normal; }
+  body:has(main.legal) .top nav a:last-child { margin-right: 0; }
   .hero { padding-top: 1.75rem; }
   section { padding: 2rem 0; }
 }
