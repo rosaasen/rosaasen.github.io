@@ -101,7 +101,7 @@ h1, h2, h3, .seo-stat, .seo-out, .sources, .tool label { overflow-wrap: anywhere
       "name": "Hva er forsinkelsesrenten fra 1. januar 2027?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "12,50 % per år for 1. halvår 2027, fastsatt av Finanstilsynet 21. desember 2026."
+        "text": "12,50 % per år for 1. halvår 2027, fastsatt av Finanstilsynet 17. desember 2026 (FOR-2026-12-17-2976)."
       }
     },
     {
@@ -109,7 +109,7 @@ h1, h2, h3, .seo-stat, .seo-out, .sources, .tool label { overflow-wrap: anywhere
       "name": "Kan jeg kreve 420 kr standardkompensasjon av privatpersoner?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nei. Standardkompensasjonen på 420 kr gjelder kun når kunden er næringsdrivende eller offentlig myndighet (ikke forbrukere)."
+        "text": "Nei. Standardkompensasjonen på 420 kr gjelder når kunden er næringsdrivende, offentlig myndighet eller en annen juridisk person (ikke forbrukere)."
       }
     }
   ]
@@ -164,7 +164,7 @@ h1, h2, h3, .seo-stat, .seo-out, .sources, .tool label { overflow-wrap: anywhere
     
     <details class="sources">
       <summary>Kilder og beregningsgrunnlag</summary>
-      <p class="note">Finanstilsynet (<a href="https://www.finanstilsynet.no/analyser-og-statistikk/forsinkelsesrente-og-standardkompensasjon" rel="noopener">finanstilsynet.no</a>, publisert 21.12.2026, lest 01.01.2027): forsinkelsesrente 12,50 % fra 01.01.2027 (1. halvår 2027) og standardkompensasjon 420 kr ved forsinket betaling mellom næringsdrivende. Ny sats fastsettes 1. juli 2027. Beregnet med 365 dager/år.</p>
+      <p class="note">Finanstilsynet (<a href="https://www.finanstilsynet.no/analyser-og-statistikk/forsinkelsesrente-og-standardkompensasjon" rel="noopener">finanstilsynet.no</a>, publisert 21.12.2026, lest 01.01.2027): forsinkelsesrente 12,50 % fra 01.01.2027 (1. halvår 2027) og standardkompensasjon 420 kr ved forsinket betaling mellom næringsdrivende. Forskrift FOR-2026-12-17-2976, fastsatt 17.12.2026 og kunngjort 18.12.2026: <a href="https://lovdata.no/dokument/LTI/forskrift/2026-12-17-2976" rel="noopener">https://lovdata.no/dokument/LTI/forskrift/2026-12-17-2976</a>. Denne satsen gjelder til og med 30.06.2027. Ny sats gjelder fra 01.07.2027. Beregnet per kalenderdag med 365 dager i vanlige år og 366 dager i skuddår. Kalkulatoren bruker 12,00 % for 1. halvår 2026, 12,25 % for 2. halvår 2026 og 12,50 % for 1. halvår 2027, og deler perioden når satsen endres. Standardkompensasjonen beregnes med beløpet som gjaldt ved forfall (430 kr i 2. halvår 2026 og 420 kr i 1. halvår 2027). Skriv inn en egen sats for å bruke samme sats i hele perioden. Også en egen sats beregnes per kalenderdag, med 365 dager i vanlige år og 366 dager i skuddår. Tøm satsfeltet for å gå tilbake til automatisk beregning. Kalkulatoren støtter krav med forfall fra 01.01.2024.</p>
     </details>
   </section>
 
@@ -181,8 +181,8 @@ h1, h2, h3, .seo-stat, .seo-out, .sources, .tool label { overflow-wrap: anywhere
   <section class="faq" aria-labelledby="h-faq">
     <h2 id="h-faq">Vanlige spørsmål</h2>
     
-      <details><summary>Hva er forsinkelsesrenten fra 1. januar 2027?</summary><p>12,50 % per år for 1. halvår 2027, fastsatt av Finanstilsynet 21. desember 2026.</p></details>
-      <details><summary>Kan jeg kreve 420 kr standardkompensasjon av privatpersoner?</summary><p>Nei. Standardkompensasjonen på 420 kr gjelder kun når kunden er næringsdrivende eller offentlig myndighet (ikke forbrukere).</p></details>
+      <details><summary>Hva er forsinkelsesrenten fra 1. januar 2027?</summary><p>12,50 % per år for 1. halvår 2027, fastsatt av Finanstilsynet 17. desember 2026 (FOR-2026-12-17-2976).</p></details>
+      <details><summary>Kan jeg kreve 420 kr standardkompensasjon av privatpersoner?</summary><p>Nei. Standardkompensasjonen på 420 kr gjelder når kunden er næringsdrivende, offentlig myndighet eller en annen juridisk person (ikke forbrukere).</p></details>
     
   </section>
 
@@ -204,18 +204,48 @@ h1, h2, h3, .seo-stat, .seo-out, .sources, .tool label { overflow-wrap: anywhere
       function fmt2(n){return n.toLocaleString("nb-NO",{minimumFractionDigits:2,maximumFractionDigits:2})+" kr";}
       function calcFors(){
         var belop = Math.max(0, Number(document.getElementById("fr-belop").value)||0);
-        var sats = Math.max(0, Number(document.getElementById("fr-sats").value)||12.5);
+        var satsInput = document.getElementById("fr-sats").value.trim();
+    var sats = satsInput === "" ? 12.5 : Math.max(0, Number(satsInput));
+    if(!Number.isFinite(sats)) sats = 12.5;
         var d1 = new Date(document.getElementById("fr-forfall").value + "T12:00:00");
         var d2 = new Date(document.getElementById("fr-betalt").value + "T12:00:00");
         var dager = Math.max(0, Math.round((d2.getTime() - d1.getTime()) / 86400000));
         var rente = belop * (sats / 100) * (dager / 365);
+    var frAuto = !document.getElementById("fr-sats").dataset.manuell || satsInput === "" || !Number.isFinite(Number(satsInput));
+    var frSatser = [["2024-01-01",12.50,470],["2024-07-01",12.50,460],["2025-01-01",12.50,470],["2025-07-01",12.25,460],["2026-01-01",12.00,460],["2026-07-01",12.25,430],["2027-01-01",12.50,420]];
+    var frUtc = function(v){return Date.parse(v + "T00:00:00Z");};
+    var frFra = document.getElementById("fr-forfall").value, frTil = document.getElementById("fr-betalt").value;
+    var frVed = function(t){var x=frSatser[0];frSatser.forEach(function(r){if(frUtc(r[0])<=t)x=r;});return x;};
+    if(dager > 0){
+    rente = 0;
+    var frStart=frUtc(frFra),frSlutt=frUtc(frTil),frKutt=[frStart,frSlutt];
+    frSatser.forEach(function(r){var t=frUtc(r[0]);if(t>frStart&&t<frSlutt&&frKutt.indexOf(t)<0)frKutt.push(t);});
+    for(var frY=new Date(frStart).getUTCFullYear()+1;frY<=new Date(frSlutt).getUTCFullYear();frY++){
+    var frNytt=Date.UTC(frY,0,1);if(frNytt>frStart&&frNytt<frSlutt&&frKutt.indexOf(frNytt)<0)frKutt.push(frNytt);
+    }
+    frKutt.sort(function(a,b){return a-b;});
+    for(var frI=0;frI<frKutt.length-1;frI++){
+    var frAar=new Date(frKutt[frI]).getUTCFullYear();
+    var frAnt=(frAar%4===0&&(frAar%100!==0||frAar%400===0))?366:365;
+    rente += belop * (frAuto ? frVed(frKutt[frI])[1] : sats) / 100 * ((frKutt[frI+1]-frKutt[frI])/86400000) / frAnt;
+    }
+    }
+        if(dager > 0 && frFra < "2024-01-01"){
+         document.getElementById("fo-dager").textContent = dager + " dager";
+         document.getElementById("fo-rente").textContent = "–";
+         document.getElementById("fo-komp").textContent = "–";
+         document.getElementById("fo-tot").textContent = "Kalkulatoren støtter forfall fra 01.01.2024.";
+         return;
+        }
         var b2b = document.getElementById("fr-b2b").checked;
-        var komp = (b2b && dager > 0) ? 420 : 0;
+        var frKomp = (dager > 0) ? frVed(frUtc(frFra))[2] : 420;
+    var komp = (b2b && dager > 0) ? (frKomp === null ? 420 : frKomp) : 0;
         document.getElementById("fo-dager").textContent = dager + " dager";
         document.getElementById("fo-rente").textContent = fmt2(rente);
         document.getElementById("fo-komp").textContent = fmt2(komp);
         document.getElementById("fo-tot").textContent = fmt2(belop + rente + komp);
       }
+      document.getElementById("fr-sats").addEventListener("input", function(){if(this.value.trim()==="") delete this.dataset.manuell; else this.dataset.manuell="1";});
       document.getElementById("f-fors").addEventListener("submit", function(e){e.preventDefault(); calcFors();});
       document.getElementById("f-fors").addEventListener("input", calcFors);
       document.getElementById("f-fors").addEventListener("change", calcFors);

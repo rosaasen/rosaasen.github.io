@@ -181,7 +181,7 @@ td.num, th.num { text-align: right; white-space: nowrap; }
           </tbody>
         </table>
       </div>
-      <p class="note">Sone 1a: 10,6 % gjelder til differansen mot 14,1 % (3,5 prosentenheter av avgiftsgrunnlaget) når fribeløpet på 850 000 kr per foretak. Det skjer ved et avgiftsgrunnlag på ca. 24,29 mill. kr. Over dette er satsen 14,1 %. For vanlige eierlønninger gir sone 1a derfor 10,6 %.</p>
+      <p class="note">Sone 1a: I 2027 er arbeidsgiveravgiften 10,6 % så lenge fordelen av den reduserte satsen ikke overstiger 850 000 kr. Fordelen er differansen mellom avgiften med 14,1 % og avgiften med 10,6 %, altså 3,5 % av avgiftsgrunnlaget. Grensen på 850 000 kr gjelder for arbeidsgiveren samlet med resten av konsernet. All bagatellmessig støtte, både redusert arbeidsgiveravgift og annen slik støtte, regnes med i den samme grensen. Hvis arbeidsgiveren ikke har fått annen bagatellmessig støtte, er grensen nådd ved et avgiftsgrunnlag på ca. 24,29 mill. kr. For avgiftsgrunnlaget over grensen er satsen 14,1 %. For vanlige eierlønninger gir sone 1a derfor 10,6 %.</p>
       <p class="note">Utbytte: 1 − 0,78 × (1 − 0,3784) = 51,5152 %, altså 51,5 % samlet skatt på overskudd som tas ut som utbytte, før skjermingsfradrag. Skjermingsfradraget er inngangsverdi × skjermingsrente og kan ikke gi negativ utbytteskatt. Personfradraget gis i alminnelig inntekt. Den delen av personfradraget som lønnen ikke bruker (personfradrag minus lønn etter minstefradrag), trekkes fra det oppjusterte utbyttet før 22 % skatt. Derfor er utbytteskatten lavere, og marginalskatten på utbytte 22 %, når lønnen er lav og utbyttet ikke bruker opp det ubrukte personfradraget. Ubrukt skjerming kan fremføres, men fremføring er ikke med i beregningen.</p>
       <p class="note">Pensjon: 18,1 % av pensjonsgivende inntekt opptil 7,1 ganger gjennomsnittlig grunnbeløp legges i pensjonsbeholdningen hvert år (NAV). Lønn over 7,1G og utbytte gir ingen ekstra opptjening i folketrygden. Sykepenger og foreldrepenger dekker inntekt opptil 6G, her regnet med grunnbeløpet fra 1. mai.</p>
       <p class="note">Forutsetninger: klasse 1, ingen annen inntekt eller andre fradrag, bosatt utenfor tiltakssonen (der er skatten på alminnelig inntekt 18,5 % i stedet for 22 %). Bruttolønn er årslønn inkludert feriepenger. Hele overskuddet etter selskapsskatt deles ut som utbytte. OTP vises som opptjent pensjon og er ikke med i netto i hånda. Ekstra arbeidsgiveravgift på lønn over 750 000 kr er ikke med; den ble avviklet fra 2025.</p>
@@ -519,7 +519,7 @@ td.num, th.num { text-align: right; white-space: nowrap; }
     var Y = YEARS[aar];
     $("g-status").textContent = Y.gBekreftet
       ? "2026: 136 549 kr fra 01.05.2026 (NAV). Pensjonsopptjening bruker gjennomsnittlig grunnbeløp, 134 419 kr for 2026."
-      : "2027: grunnbeløpet fastsettes i mai 2027 og er ikke bekreftet for 2027 ennå. 142 011 kr er et anslag (136 549 kr + 4,0 % anslått lønnsvekst). Du kan endre tallet.";
+      : "2027: 1G er 136 549 kr fra 01.05.2026 til 30.04.2027. Ny 1G fra 01.05.2027 er ikke fastsatt. 142 011 kr er et anslag for 1G fra 01.05.2027 (ikke bekreftet, 136 549 kr + 4,0 % anslått lønnsvekst). Du kan endre tallet.";
     if (L.feil.length) {
       ut.className = "result error";
       ut.innerHTML = "<p>" + L.feil.map(esc).join(" ") + "</p>";
