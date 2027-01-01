@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timelønn til årslønn: kalkulator begge veier (1 950 timer) | ROSÅSEN AS</title>
+<meta name="description" content="Regn om timelønn til årslønn og månedslønn – eller årslønn til timelønn – med 37,5 t/uke (1 950 timer) eller 40 t/uke, pluss overtidstillegg.">
+<link rel="canonical" href="https://rosaasen.github.io/timelonn-til-arslonn.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Timelønn til årslønn: kalkulator begge veier (1 950 timer)">
+<meta property="og:description" content="Regn om timelønn til årslønn og månedslønn – eller årslønn til timelønn – med 37,5 t/uke (1 950 timer) eller 40 t/uke, pluss overtidstillegg.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/timelonn-til-arslonn.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+.angre-boks { flex: 1 0 100%; width: 100%; box-sizing: border-box; margin: .45rem 0 .45rem; }
+.angre-label { display: flex; gap: .45rem; align-items: flex-start; font-size: .84rem; line-height: 1.35; font-weight: 500; color: var(--ink); cursor: pointer; }
+.angre-label input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; margin: .15rem 0 0; accent-color: #2f4a3a; }
+.angre-feil { color: #8a1c1c; font-weight: 700; font-size: .84rem; margin: .25rem 0 0 !important; }
+.angre-feil[hidden] { display: none; }
+.seo-buy { background: #fff; border: 2px solid #2f4a3a; border-radius: 12px; padding: 1rem 1.1rem; margin: 1.25rem 0; }
+.seo-buy h2 { margin-top: 0; font-size: 1.18rem; }
+.seo-buy .pris-badge { display: inline-block; background: #e8efe9; color: #1f3a2a; font-weight: 700; padding: .15rem .55rem; border-radius: 6px; font-size: .9rem; margin-left: .35rem; }
+.seo-buy .btn-buy { display: inline-block; background: #2f4a3a; color: #fff; text-decoration: none; font-weight: 700; padding: .68rem 1.15rem; border-radius: 8px; cursor: pointer; border: 0; font-size: .96rem; }
+.seo-buy .btn-buy:hover { background: #23382c; }
+.seo-out { background: #f8f5ee; border: 1px solid #d9d1c3; border-radius: 10px; padding: .95rem 1rem; margin-top: 1rem; }
+.seo-out h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.seo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin-top: .5rem; }
+.seo-stat { background: #fff; border: 1px solid #e2dbd0; border-radius: 8px; padding: .6rem .75rem; }
+.seo-stat span { display: block; font-size: .78rem; color: #555; }
+.seo-stat strong { font-size: 1.1rem; color: #1f1d1a; }
+.seo-note { font-size: .84rem; color: #4a4640; margin-top: .6rem; }
+.quiz-q { background: #fff; border: 1px solid #e2dbd0; border-radius: 8px; padding: .75rem; margin-bottom: .6rem; }
+.quiz-q label { display: block; margin: .25rem 0; font-weight: 400; cursor: pointer; }
+@media (max-width: 560px) {
+  .seo-buy .btn-buy { width: 100%; text-align: center; box-sizing: border-box; }
+}
+</style>
+
+<!-- Google Consent Mode v2: standard avslått til brukeren velger -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var saved = null;
+    try { saved = window.localStorage.getItem('rosaasen_ads_consent'); } catch (e) {}
+    var granted = saved === 'granted';
+    gtag('consent', 'default', {
+      ad_storage: granted ? 'granted' : 'denied',
+      ad_user_data: granted ? 'granted' : 'denied',
+      ad_personalization: granted ? 'granted' : 'denied',
+      analytics_storage: granted ? 'granted' : 'denied',
+      wait_for_update: 500
+    });
+    gtag('set', 'ads_data_redaction', !granted);
+    gtag('set', 'url_passthrough', false);
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18631159804');
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="skattekort-2027.html">Skattekort</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="norskprove.html">Norskprøve</a>
+      <a href="teoriproven-b.html">Teoriprøven</a>
+    </nav>
+  </div>
+</header>
+<main id="innhold" class="wrap">
+  <section class="hero">
+    <p class="kicker">Lønn · Brutto omregning</p>
+    <h1>Timelønn til årslønn – og omvendt</h1>
+    <p class="lead">Regn ut årslønn, månedslønn og overtidssats fra timelønn, eller finn eksakt timelønn fra fast årslønn.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Gratis kalkulator</h2>
+    
+      <form id="f-tl" novalidate>
+        <div class="row">
+          <div>
+            <label for="tl-vei">Hva vil du regne om?</label>
+            <select id="tl-vei">
+              <option value="time">Fra timelønn til årslønn</option>
+              <option value="aar">Fra årslønn til timelønn</option>
+            </select>
+          </div>
+          <div>
+            <label for="tl-belop" id="tl-label">Timelønn brutto (kr)</label>
+            <input type="number" id="tl-belop" value="310" min="0" step="10">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="tl-timer">Årstimer (normalt årsverk)</label>
+            <select id="tl-timer">
+              <option value="1950">1 950 timer (37,5 t/uke – standard i Norge)</option>
+              <option value="2080">2 080 timer (40 t/uke)</option>
+              <option value="1850">1 850 timer (35,5 t/uke – skift/turnus)</option>
+            </select>
+          </div>
+          <div>
+            <label for="tl-ot">Overtidstillegg (%)</label>
+            <select id="tl-ot">
+              <option value="40">40 % (lovens minimum, aml. § 10-6)</option>
+              <option value="50">50 % (vanlig tariff)</option>
+              <option value="100">100 % (helg/helligdag)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn">Beregn lønn</button>
+      </form>
+      <div class="seo-out" id="ut-tl" aria-live="polite">
+        <h3>Brutto lønn</h3>
+        <div class="seo-grid">
+          <div class="seo-stat"><span>Timelønn</span><strong id="tl-r-time">–</strong></div>
+          <div class="seo-stat"><span>Månedslønn (÷ 12)</span><strong id="tl-r-mnd">–</strong></div>
+          <div class="seo-stat"><span>Årslønn brutto</span><strong id="tl-r-aar">–</strong></div>
+          <div class="seo-stat"><span>Overtid per time</span><strong id="tl-r-ot">–</strong></div>
+        </div>
+      </div>
+    
+    <details class="sources">
+      <summary>Kilder og beregningsgrunnlag</summary>
+      <p class="note">Standard årsverk 1 950 timer (37,5 timer/uke × 52 uker). Lovens minste overtidstillegg er 40 % etter arbeidsmiljøloven § 10-6 (11) (lovdata.no, lest 01.01.2027). Kun bruttolønn – ingen skatt eller trekk er beregnet her.</p>
+    </details>
+  </section>
+
+  <section class="seo-buy" aria-labelledby="h-kjop">
+    
+    <h2 id="h-kjop">Lønn, Skatt & Skattekort 2027 (Excel-pakke) <span class="pris-badge">199 kr</span></h2>
+    <p>Vil du se hva du faktisk sitter igjen med etter skatt, overtid, feriepenger og fradrag i 2027? Få hele lønns- og skattekortpakken ferdig satt opp.</p>
+    <ul><li>Brutto til netto lønnsberegning med oppdaterte 2027-satser</li><li>Feriepenger, skattetrekk over 10,5 måneder og overtidseffekt</li><li>Ferdig Excel-pakke + PDF-veiledning – engangskjøp</li></ul>
+    <p class="seo-note">Engangsbetaling i Stripe Checkout. Rett etter betaling sendes du til nedlastingssiden. Kvitteringen på e-post inneholder ikke filen.</p>
+    <p><a class="btn-buy" data-href="https://buy.stripe.com/14A28rb6d4t8cX3cmg1Jm04" role="link" tabindex="0">Kjøp Lønn, Skatt & Skattekort 2027 – 199 kr</a><noscript><span> JavaScript må være slått på for å kjøpe pakken.</span></noscript></p>
+  
+  </section>
+
+  <section class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Vanlige spørsmål</h2>
+    
+      <details><summary>Hvor mange timer er et årsverk i Norge?</summary><p>Med 37,5 timers arbeidsuke regnes 1 950 timer per år (162,5 timer/mnd) ved omregning mellom timelønn og årslønn, inkludert feriepengegrunnlag.</p></details>
+      <details><summary>Hva er lovpålagt overtidstillegg?</summary><p>Arbeidsmiljøloven § 10-6 krever minst 40 % tillegg for overtidsarbeid. Mange tariffavtaler gir 50 % og 100 %.</p></details>
+    
+  </section>
+
+  <section class="relatert" aria-labelledby="h-rel">
+    <h2 id="h-rel">Relaterte verktøy og apper</h2>
+    <div class="cards">
+      
+      <a class="rel-kort" href="lonnskalkulator-2027.html"><strong>Lønnskalkulator 2027</strong><span>Brutto til netto etter skatt</span></a>
+      <a class="rel-kort" href="skattekort-2027.html"><strong>Skattekort 2027</strong><span>Trinnskatt og trekkprosent</span></a>
+      <a class="rel-kort" href="feriepenger.html"><strong>Feriepengekalkulator</strong><span>10,2 % eller 12 %</span></a>
+    
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a> · Kontakt: <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a></div>
+</footer>
+<script>
+      function fmt(n){return Math.round(n).toLocaleString("nb-NO")+" kr";}
+      function calcTl(){
+        var vei = document.getElementById("tl-vei").value;
+        var belop = Math.max(0, Number(document.getElementById("tl-belop").value)||0);
+        var timer = Number(document.getElementById("tl-timer").value)||1950;
+        var otPct = Number(document.getElementById("tl-ot").value)||40;
+        var time, aar;
+        if(vei === "time"){ time = belop; aar = belop * timer; }
+        else { aar = belop; time = belop / timer; }
+        document.getElementById("tl-r-time").textContent = time.toLocaleString("nb-NO",{minimumFractionDigits:2,maximumFractionDigits:2}) + " kr/t";
+        document.getElementById("tl-r-mnd").textContent = fmt(aar / 12);
+        document.getElementById("tl-r-aar").textContent = fmt(aar);
+        document.getElementById("tl-r-ot").textContent = (time * (1 + otPct/100)).toLocaleString("nb-NO",{minimumFractionDigits:2,maximumFractionDigits:2}) + " kr/t";
+      }
+      document.getElementById("tl-vei").addEventListener("change", function(){
+        var vei = this.value;
+        document.getElementById("tl-label").textContent = vei === "time" ? "Timelønn brutto (kr)" : "Årslønn brutto (kr)";
+        document.getElementById("tl-belop").value = vei === "time" ? "310" : "600000";
+        calcTl();
+      });
+      document.getElementById("f-tl").addEventListener("submit", function(e){e.preventDefault(); calcTl();});
+      document.getElementById("f-tl").addEventListener("input", calcTl);
+      document.getElementById("f-tl").addEventListener("change", calcTl);
+      calcTl();
+    </script>
+<script src="hjelpebot.js" defer></script>
+<script src="samtykke.js" defer></script>
+
+
+</body>
+</html>

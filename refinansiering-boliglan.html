@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refinansiering av boliglån: kalkulator for hva du sparer | ROSÅSEN AS</title>
+<meta name="description" content="Regn ut hvor mye du sparer per måned og totalt ved å flytte eller refinansiere boliglånet, og hvor raskt etableringsgebyret er tjent inn.">
+<link rel="canonical" href="https://rosaasen.github.io/refinansiering-boliglan.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Refinansiering av boliglån: kalkulator for hva du sparer">
+<meta property="og:description" content="Regn ut hvor mye du sparer per måned og totalt ved å flytte eller refinansiere boliglånet, og hvor raskt etableringsgebyret er tjent inn.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosaasen.github.io/refinansiering-boliglan.html">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="ROSÅSEN AS">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+.angre-boks { flex: 1 0 100%; width: 100%; box-sizing: border-box; margin: .45rem 0 .45rem; }
+.angre-label { display: flex; gap: .45rem; align-items: flex-start; font-size: .84rem; line-height: 1.35; font-weight: 500; color: var(--ink); cursor: pointer; }
+.angre-label input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; margin: .15rem 0 0; accent-color: #2f4a3a; }
+.angre-feil { color: #8a1c1c; font-weight: 700; font-size: .84rem; margin: .25rem 0 0 !important; }
+.angre-feil[hidden] { display: none; }
+.seo-buy { background: #fff; border: 2px solid #2f4a3a; border-radius: 12px; padding: 1rem 1.1rem; margin: 1.25rem 0; }
+.seo-buy h2 { margin-top: 0; font-size: 1.18rem; }
+.seo-buy .pris-badge { display: inline-block; background: #e8efe9; color: #1f3a2a; font-weight: 700; padding: .15rem .55rem; border-radius: 6px; font-size: .9rem; margin-left: .35rem; }
+.seo-buy .btn-buy { display: inline-block; background: #2f4a3a; color: #fff; text-decoration: none; font-weight: 700; padding: .68rem 1.15rem; border-radius: 8px; cursor: pointer; border: 0; font-size: .96rem; }
+.seo-buy .btn-buy:hover { background: #23382c; }
+.seo-out { background: #f8f5ee; border: 1px solid #d9d1c3; border-radius: 10px; padding: .95rem 1rem; margin-top: 1rem; }
+.seo-out h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.seo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin-top: .5rem; }
+.seo-stat { background: #fff; border: 1px solid #e2dbd0; border-radius: 8px; padding: .6rem .75rem; }
+.seo-stat span { display: block; font-size: .78rem; color: #555; }
+.seo-stat strong { font-size: 1.1rem; color: #1f1d1a; }
+.seo-note { font-size: .84rem; color: #4a4640; margin-top: .6rem; }
+.quiz-q { background: #fff; border: 1px solid #e2dbd0; border-radius: 8px; padding: .75rem; margin-bottom: .6rem; }
+.quiz-q label { display: block; margin: .25rem 0; font-weight: 400; cursor: pointer; }
+@media (max-width: 560px) {
+  .seo-buy .btn-buy { width: 100%; text-align: center; box-sizing: border-box; }
+}
+</style>
+
+<!-- Google Consent Mode v2: standard avslått til brukeren velger -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var saved = null;
+    try { saved = window.localStorage.getItem('rosaasen_ads_consent'); } catch (e) {}
+    var granted = saved === 'granted';
+    gtag('consent', 'default', {
+      ad_storage: granted ? 'granted' : 'denied',
+      ad_user_data: granted ? 'granted' : 'denied',
+      ad_personalization: granted ? 'granted' : 'denied',
+      analytics_storage: granted ? 'granted' : 'denied',
+      wait_for_update: 500
+    });
+    gtag('set', 'ads_data_redaction', !granted);
+    gtag('set', 'url_passthrough', false);
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18631159804');
+</script>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">ROSÅSEN AS</a>
+    <nav aria-label="Kalkulatorer">
+      <a href="/">Alle verktøy</a>
+      <a href="skattekort-2027.html">Skattekort</a>
+      <a href="boliglan.html">Boliglån</a>
+      <a href="norskprove.html">Norskprøve</a>
+      <a href="teoriproven-b.html">Teoriprøven</a>
+    </nav>
+  </div>
+</header>
+<main id="innhold" class="wrap">
+  <section class="hero">
+    <p class="kicker">Boliglån · Refinansiering</p>
+    <h1>Refinansiering av boliglån – regn ut besparelsen</h1>
+    <p class="lead">Sammenlign dagens boliglånsrente med et nytt tilbud, inkludert etablerings- og tinglysingsgebyr. Se når byttet lønner seg.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="h-kalk">
+    <h2 id="h-kalk">Gratis kalkulator</h2>
+    
+      <form id="f-ref" novalidate>
+        <div class="row">
+          <div><label for="rf-lan">Restgjeld på boliglånet (kr)</label><input type="number" id="rf-lan" value="3500000" min="0" step="50000"></div>
+          <div><label for="rf-aar">Gjenværende løpetid (år)</label><input type="number" id="rf-aar" value="22" min="1" max="35" step="1"></div>
+        </div>
+        <div class="row">
+          <div><label for="rf-gammel">Dagens rente (%)</label><input type="number" id="rf-gammel" value="5.75" min="0.5" max="15" step="0.05"></div>
+          <div><label for="rf-ny">Ny rente ved refinansiering (%)</label><input type="number" id="rf-ny" value="5.25" min="0.5" max="15" step="0.05"></div>
+        </div>
+        <label for="rf-gebyr">Engangsgebyr ved bytte (etablering + tinglysing, kr)</label>
+        <input type="number" id="rf-gebyr" value="2500" min="0" step="500">
+        <button type="submit" class="btn">Beregn besparelse</button>
+      </form>
+      <div class="seo-out" id="ut-ref" aria-live="polite">
+        <h3>Besparelse ved refinansiering</h3>
+        <div class="seo-grid">
+          <div class="seo-stat"><span>Spart per måned (før skatt)</span><strong id="rf-mnd">–</strong></div>
+          <div class="seo-stat"><span>Spart per år (før skatt)</span><strong id="rf-ar">–</strong></div>
+          <div class="seo-stat"><span>Netto spart over løpetiden</span><strong id="rf-tot">–</strong></div>
+          <div class="seo-stat"><span>Gebyr tjent inn etter</span><strong id="rf-bt">–</strong></div>
+        </div>
+      </div>
+    
+    <details class="sources">
+      <summary>Kilder og beregningsgrunnlag</summary>
+      <p class="note">Annuitetsberegning med månedlig termin (nominell rente / 12). Tinglysingsgebyr for pantedokument i grunnboken er 581 kr fra 01.01.2027 (Kartverket, lest 31.12.2026); etableringsgebyr varierer per bank. Tallene er før 22 % rentefradrag.</p>
+    </details>
+  </section>
+
+  <section class="seo-buy" aria-labelledby="h-kjop">
+    
+    <h2 id="h-kjop">Privatøkonomi & Boliglån 2027 (Excel-pakke) <span class="pris-badge">299 kr</span></h2>
+    <p>Få full kontroll på boliglånet, ekstra avdrag og hele husholdningsbudsjettet for 2027.</p>
+    <ul><li>Sammenlign rentetilbud og se effekt av ekstra avdrag</li><li>Komplett 12-måneders budsjettmal for 2027</li><li>PDF-veiledning og ferdige formler uten låsing</li></ul>
+    <p class="seo-note">Engangsbetaling i Stripe Checkout. Rett etter betaling sendes du til nedlastingssiden. Kvitteringen på e-post inneholder ikke filen.</p>
+    <p><a class="btn-buy" data-href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" role="link" tabindex="0">Kjøp Privatøkonomi & Boliglån 2027 – 299 kr</a><noscript><span> JavaScript må være slått på for å kjøpe pakken.</span></noscript></p>
+  
+  </section>
+
+  <section class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Vanlige spørsmål</h2>
+    
+      <details><summary>Hvor mye renteforskjell må til for at bankbytte lønner seg?</summary><p>På et lån på 3,5 mill. kr gir bare 0,25 prosentpoeng lavere rente rundt 500–600 kr lavere terminbeløp i måneden. Da er et gebyr på 2 500 kr tjent inn på 4–5 måneder.</p></details>
+      <details><summary>Må jeg bytte bank for å få lavere rente?</summary><p>Ikke alltid. Mange får lavere rente bare ved å hente inn et konkret tilbud fra en annen bank og be egen bank matche det.</p></details>
+    
+  </section>
+
+  <section class="relatert" aria-labelledby="h-rel">
+    <h2 id="h-rel">Relaterte verktøy og apper</h2>
+    <div class="cards">
+      
+      <a class="rel-kort" href="boliglan.html"><strong>Boliglånskalkulator</strong><span>Annuitet og ekstra avdrag</span></a>
+      <a class="rel-kort" href="hvor-mye-kan-jeg-lane.html"><strong>Hvor mye kan jeg låne?</strong><span>5× inntekt og egenkapital</span></a>
+      <a class="rel-kort" href="sparekalkulator.html"><strong>Sparekalkulator</strong><span>Invester det du sparer</span></a>
+    
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">ROSÅSEN AS · Org.nr 938 915 741 · Vennesla · <a href="kjopsvilkar.html">Kjøpsvilkår</a> · <a href="personvern.html">Personvern</a> · Kontakt: <a href="mailto:rosasen.h2q1@agentmail.to">rosasen.h2q1@agentmail.to</a></div>
+</footer>
+<script>
+      function fmt(n){return Math.round(n).toLocaleString("nb-NO")+" kr";}
+      function pmtR(r, n, pv){ if(r===0) return pv/n; return pv*r/(1-Math.pow(1+r,-n)); }
+      function calcRef(){
+        var lan = Math.max(0, Number(document.getElementById("rf-lan").value)||0);
+        var aar = Math.max(1, Number(document.getElementById("rf-aar").value)||20);
+        var g = Math.max(0, Number(document.getElementById("rf-gammel").value)||5.75)/100/12;
+        var ny = Math.max(0, Number(document.getElementById("rf-ny").value)||5.25)/100/12;
+        var gebyr = Math.max(0, Number(document.getElementById("rf-gebyr").value)||0);
+        var n = aar * 12;
+        var p1 = pmtR(g, n, lan);
+        var p2 = pmtR(ny, n, lan);
+        var diffMnd = p1 - p2;
+        var totSpart = diffMnd * n - gebyr;
+        document.getElementById("rf-mnd").textContent = fmt(diffMnd) + "/mnd";
+        document.getElementById("rf-ar").textContent = fmt(diffMnd * 12) + "/år";
+        document.getElementById("rf-tot").textContent = fmt(totSpart);
+        document.getElementById("rf-bt").textContent = diffMnd > 0 ? (Math.ceil(gebyr / diffMnd) + " mnd") : "Lønner seg ikke";
+      }
+      document.getElementById("f-ref").addEventListener("submit", function(e){e.preventDefault(); calcRef();});
+      document.getElementById("f-ref").addEventListener("input", calcRef);
+      calcRef();
+    </script>
+<script src="hjelpebot.js" defer></script>
+<script src="samtykke.js" defer></script>
+
+
+</body>
+</html>
