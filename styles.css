@@ -180,8 +180,8 @@ button:not(.rb-hb-root button), .btn { transition: background-color .15s, box-sh
 button[type="submit"]:hover, .btn:not(.secondary):hover { filter: none; background: var(--accent-dark); box-shadow: 0 3px 10px rgba(47,74,58,.28); }
 .btn { text-align: center; max-width: 100%; }
 .btn.secondary:hover { background: #ece5d8; filter: none; }
-a.btn[href*="buy.stripe.com"] { font-size: 1.05rem; padding: .8rem 1.4rem; min-height: 3rem; }
-@media (max-width: 34rem) { a.btn[href*="buy.stripe.com"] { display: block; width: 100%; } .cta-row > a.btn { width: 100%; margin-left: 0; } }
+a.btn[href*="buy.stripe.com"], a.btn[data-href*="buy.stripe.com"] { font-size: 1.05rem; padding: .8rem 1.4rem; min-height: 3rem; }
+@media (max-width: 34rem) { a.btn[href*="buy.stripe.com"], a.btn[data-href*="buy.stripe.com"] { display: block; width: 100%; } .cta-row > a.btn { width: 100%; margin-left: 0; } }
 .cards { gap: 1.1rem; }
 .card { padding: 1.25rem; transition: border-color .15s, box-shadow .15s; }
 .card:hover, .card:focus-within { border-color: var(--accent); box-shadow: 0 6px 18px rgba(31,29,26,.09); }
@@ -212,3 +212,4 @@ a.btn[href*="buy.stripe.com"] { font-size: 1.05rem; padding: .8rem 1.4rem; min-h
 .foot { margin-top: 2rem; }
 @media (max-width: 40rem) { .foot, footer { padding-bottom: 4.5rem; } }
 @media print { .relatert, .faq, .chips { display: none !important; } }
+a[data-href*="buy.stripe.com"]:not(.btn):not([href]) { text-decoration: underline; cursor: pointer; }

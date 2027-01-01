@@ -128,7 +128,7 @@
 .fm222-kjoprad { flex-wrap: wrap; align-items: flex-start; gap: .35rem; }
 .fm222-kjoprad > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .fm222-kjoprad .fm210-navn { flex: 1 1 100%; }
-a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor: pointer; }
+a[href*="buy.stripe.com"][aria-disabled="true"], a[data-href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor: pointer; }
 </style>
 <!-- Google Consent Mode v2: standard avslått til brukeren velger -->
 <script>
@@ -189,7 +189,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       <div class="fm222-kjoprad">
         <p class="fm210-navn">Excel-pakken: Privatøkonomi og Boliglån 2027 · <span class="fm210-pris">299 kr</span></p>
         <div class="angre-boks"><label class="angre-label" for="angre-bolig-topp"><input type="checkbox" class="angre-samtykke" id="angre-bolig-topp" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
-                <a class="btn" id="cta-bolig-topp" href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" target="_blank" rel="noopener">Kjøp nå (299 kr)</a>
+                <a class="btn" id="cta-bolig-topp" data-href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" role="link" tabindex="0" target="_blank" rel="noopener">Kjøp nå (299 kr)</a><noscript><span> JavaScript må være slått på for å kjøpe pakken.</span></noscript>
       </div>
     </div>
   </section>
@@ -219,7 +219,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       <h2 id="h-kjop-privat">Privatøkonomi og Boliglån 2027</h2>
       <p class="kjop-pris"><strong>299 kr</strong> · engangsbetaling, ingen abonnement</p>
       <div class="angre-boks"><label class="angre-label" for="angre-bolig-hurtig"><input type="checkbox" class="angre-samtykke" id="angre-bolig-hurtig" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
-      <p class="cta-row kjop-hurtig"><a class="btn" href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" target="_blank" rel="noopener">Kjøp nå (299 kr)</a></p>
+      <p class="cta-row kjop-hurtig"><a class="btn" data-href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" role="link" tabindex="0" target="_blank" rel="noopener">Kjøp nå (299 kr)</a><noscript><span> JavaScript må være slått på for å kjøpe pakken.</span></noscript></p>
       <h3>Dette får du i pakken</h3>
       <p>ZIP-filen <code>Privatokonomi_og_Boliglan_2027_ROSASEN.zip</code> med tre filer:</p>
       <ul class="kjop-filer">
@@ -239,7 +239,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
       <p class="note">Standard .xlsx uten makroer. Testet i LibreOffice Calc.</p>
       <div class="angre-boks"><label class="angre-label" for="angre-bolig-privat"><input type="checkbox" class="angre-samtykke" id="angre-bolig-privat" required aria-required="true"><span>Jeg ber om umiddelbar levering av digitalt innhold og samtykker til at angreretten faller bort (angrerettloven § 22 bokstav n). <a href="kjopsvilkar.html">Kjøpsvilkår</a></span></label><p class="angre-feil" role="alert" hidden>Kryss av i boksen før du går til betaling.</p></div>
       <p class="cta-row">
-        <a class="btn" id="cta-privat" href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" target="_blank" rel="noopener">Kjøp Privatøkonomi og Boliglån 2027 (299 kr)</a>
+        <a class="btn" id="cta-privat" data-href="https://buy.stripe.com/14AcN55LT6BgbSZfys1Jm01" role="link" tabindex="0" target="_blank" rel="noopener">Kjøp Privatøkonomi og Boliglån 2027 (299 kr)</a><noscript><span> JavaScript må være slått på for å kjøpe pakken.</span></noscript>
       </p>
       <ul class="kjop-trygg">
         <li>Selger: ROSÅSEN AS, org.nr. 938 915 741, Vennesla</li>
@@ -383,7 +383,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
     return null;
   }
   function ensureBoxes() {
-    var links = document.querySelectorAll('a[href*="buy.stripe.com"]');
+    var links = document.querySelectorAll('a[href*="buy.stripe.com"], a[data-href*="buy.stripe.com"]');
     for (var i = 0; i < links.length; i++) {
       var link = links[i];
       if (boxFor(link)) continue;
@@ -394,7 +394,7 @@ a[href*="buy.stripe.com"][aria-disabled="true"] { opacity: 1 !important; cursor:
   function block(e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    var link = t.closest('a[href*="buy.stripe.com"]');
+    var link = t.closest('a[href*="buy.stripe.com"], a[data-href*="buy.stripe.com"]');
     if (!link) return;
     ensureBoxes();
     var box = boxFor(link);
